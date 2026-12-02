@@ -24,7 +24,7 @@ NAV = [
 
 # ---- money settings: fill these in to switch each one on. Empty = hidden. ----
 ADSENSE_CLIENT = os.environ.get('ADSENSE_CLIENT', '')      # e.g. ca-pub-1234567890123456
-EXNESS_LINK = os.environ.get('EXNESS_LINK', '')            # Exness partner (affiliate) link
+EXNESS_LINK = os.environ.get('EXNESS_LINK', 'https://one.toexness.com/a/wpzfpj1h5m')            # Exness partner (affiliate) link
 TRADINGVIEW_LINK = os.environ.get('TRADINGVIEW_LINK', '')  # TradingView partner link
 
 AFF_NOTE = '<p class="small" style="margin:8px 0 0">Affiliate link: we may earn a commission if you sign up. It costs you nothing extra. Trading involves risk.</p>'
