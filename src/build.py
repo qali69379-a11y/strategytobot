@@ -34,6 +34,7 @@ HEAD = '''<!DOCTYPE html>
 <meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#1240e0">
+<meta name="google-site-verification" content="8qqaK3TCgr9NzYvJz9P9WUsTXbviXWaueoZxMj81qQY" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
