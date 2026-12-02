@@ -19,14 +19,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<!-- Google AdSense: paste the auto-ads script here after approval -->
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I convert Pine Script to MQL5 automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Automatic converters translate the syntax but not the behaviour. They miss bar timing, functions that calculate differently such as ATR and MACD, and request.security. Expect to review and fix the output."}}, {"@type": "Question", "name": "Will the MT5 EA match my TradingView backtest exactly?", "acceptedAnswer": {"@type": "Answer", "text": "Close, but rarely trade for trade. Spreads, broker data, tick timing and repainting features in the script all cause differences. A good conversion checks the signals side by side on the same dates."}}, {"@type": "Question", "name": "Can an indicator be turned into an EA?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, once the exact rules for entry, exit, stop loss and lot size are written down. An indicator only draws signals; the EA needs to know what to do with them."}}, {"@type": "Question", "name": "What should I send to get a quote?", "acceptedAnswer": {"@type": "Answer", "text": "The full Pine Script, the symbol and timeframe you trade, your broker, and how you want lots and stops set."}}, {"@type": "Question", "name": "How long does a conversion take?", "acceptedAnswer": {"@type": "Answer", "text": "A simple strategy is usually a few days. Scripts with multiple timeframes, arrays or libraries take longer; the checker's size gives a first idea."}}]}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html">Strategy<span>To</span>Bot</a>
-<nav class="nav" aria-label="Main"><a href="pine-script-to-mt5.html" aria-current="page">Pine to MT5</a><a href="telegram-signal-copier-mt5.html">Signal copier</a><a href="xauusd-lot-size-calculator.html">Gold lot size</a><a href="tradingview-alerts-to-mt5.html">Alerts to MT5</a><a href="index.html#hire">Hire</a></nav>
+<nav class="nav" aria-label="Main"><a href="pine-script-to-mt5.html" aria-current="page">Pine to MT5</a><a href="xauusd-lot-size-calculator.html">Gold lot size</a><a href="forex-lot-size-calculator.html">Forex lot size</a><a href="pip-value-calculator.html">Pip value</a><a href="telegram-signal-copier-mt5.html">Signal copier</a><a href="tradingview-alerts-to-mt5.html">Alerts to MT5</a><a href="mt5-ea-kaise-banwayein.html">EA guide (Urdu)</a><a href="index.html#hire">Hire</a></nav>
 </div></header>
 <main>
 <section class="band"><div class="wrap">
@@ -100,7 +99,11 @@
 <li><a href="pine-script-to-mt5.html">Pine Script to MT5 check</a></li>
 <li><a href="telegram-signal-copier-mt5.html">Telegram signal tester</a></li>
 <li><a href="xauusd-lot-size-calculator.html">XAUUSD lot size calculator</a></li>
-<li><a href="tradingview-alerts-to-mt5.html">TradingView alerts to MT5</a></li></ul></div>
+<li><a href="tradingview-alerts-to-mt5.html">TradingView alerts to MT5</a></li>
+<li><a href="forex-lot-size-calculator.html">Forex lot size calculator</a></li>
+<li><a href="pip-value-calculator.html">Pip value calculator</a></li>
+<li><a href="xauusdm-contract-size.html">XAUUSDm contract size</a></li>
+<li><a href="mt5-ea-kaise-banwayein.html">MT5 EA guide (Roman Urdu)</a></li></ul></div>
 <div><p><b>Site</b></p><ul>
 <li><a href="about.html">About the developer</a></li>
 <li><a href="privacy.html">Privacy policy</a></li>

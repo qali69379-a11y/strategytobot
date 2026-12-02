@@ -1,0 +1,39 @@
+<section class="band"><div class="wrap">
+<h1>Pip value calculator</h1>
+<p class="lead">How much is one pip worth on your trade? Pick the pair and lot size to see the value of one pip, and of a full move, in US dollars.</p>
+<div class="tool" style="margin-top:20px">
+<form class="panel" id="f" novalidate>
+<div class="row2">
+<div class="field"><label for="pair">Currency pair</label><select id="pair"></select></div>
+<div class="field"><label for="lots">Lot size</label><input id="lots" type="number" inputmode="decimal" min="0" step="0.01" value="0.10"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="pips">Move in pips</label><input id="pips" type="number" inputmode="decimal" min="0" step="any" value="25"></div>
+<div class="field" id="rate-box" hidden><label for="rate" id="rate-label">Rate</label><input id="rate" type="number" inputmode="decimal" min="0" step="any"></div>
+</div>
+<p class="small" style="margin:0" id="rate-note">Example values are filled in. Results are for a USD account; 1.00 lot = 100,000 units.</p>
+</form>
+<div class="result" aria-live="polite" id="out"></div>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap cols">
+<div class="prose">
+<h2>What a pip is worth</h2>
+<p>A pip is 0.0001 on most pairs and 0.01 on JPY pairs. On 1.00 lot, that is 10 units of the second currency in the pair, or 1,000 on JPY pairs.</p>
+<p>If the second currency is the dollar, as in EURUSD, one pip on 1.00 lot is simply $10, on 0.10 lot $1 and on 0.01 lot $0.10. For every other pair the value is converted into dollars at today's rate, which is why the calculator asks for a price.</p>
+<p>MT5 often shows prices with one extra digit. That last digit is a point, and 10 points make 1 pip.</p>
+</div>
+<div class="ur" lang="ur-Latn">
+<h2>Pip value asaan zubaan mein</h2>
+<p>EURUSD, GBPUSD jaise pairs par 1 lot ka ek pip 10 dollar, 0.10 lot ka 1 dollar aur 0.01 lot ka 10 cent hota hai.</p>
+<p>USDJPY ya GBPJPY par yeh qeemat rate ke saath badalti hai, isliye calculator aaj ka rate maangta hai.</p>
+<p>MT5 mein price ka aakhri chhota hindsa "point" hai. 10 point ka 1 pip hota hai, is mein aksar log ghalti karte hain.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="small">Related: <a href="forex-lot-size-calculator.html">Forex lot size calculator</a> &middot; <a href="xauusd-lot-size-calculator.html">XAUUSD lot size calculator</a> &middot; <a href="xauusdm-contract-size.html">XAUUSDm contract size</a></p>
+<div class="prose"><h2>Questions about pip value</h2>
+{FAQ}</div>
+</div></section>

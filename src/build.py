@@ -13,11 +13,31 @@ OUT = os.path.join(HERE, '..', 'docs')
 
 NAV = [
     ('pine-script-to-mt5.html', 'Pine to MT5'),
-    ('telegram-signal-copier-mt5.html', 'Signal copier'),
     ('xauusd-lot-size-calculator.html', 'Gold lot size'),
+    ('forex-lot-size-calculator.html', 'Forex lot size'),
+    ('pip-value-calculator.html', 'Pip value'),
+    ('telegram-signal-copier-mt5.html', 'Signal copier'),
     ('tradingview-alerts-to-mt5.html', 'Alerts to MT5'),
+    ('mt5-ea-kaise-banwayein.html', 'EA guide (Urdu)'),
     ('index.html#hire', 'Hire'),
 ]
+
+# ---- money settings: fill these in to switch each one on. Empty = hidden. ----
+ADSENSE_CLIENT = os.environ.get('ADSENSE_CLIENT', '')      # e.g. ca-pub-1234567890123456
+EXNESS_LINK = os.environ.get('EXNESS_LINK', '')            # Exness partner (affiliate) link
+TRADINGVIEW_LINK = os.environ.get('TRADINGVIEW_LINK', '')  # TradingView partner link
+
+AFF_NOTE = '<p class="small" style="margin:8px 0 0">Affiliate link: we may earn a commission if you sign up. It costs you nothing extra. Trading involves risk.</p>'
+AFF = {
+    '{AFF_EXNESS}': ('<div class="panel" style="margin-bottom:18px"><h3>Practice on a free demo account first</h3>'
+                     '<p>Try these numbers on an Exness demo account before risking real money.</p>'
+                     '<a class="btn" href="%s" rel="sponsored noopener">Open a free Exness account</a>' + AFF_NOTE + '</div>') if EXNESS_LINK else '',
+    '{AFF_TV}': ('<div class="panel" style="margin-top:18px"><h3>Webhooks need a paid TradingView plan</h3>'
+                 '<p>Essential or higher, with two-factor authentication turned on.</p>'
+                 '<a class="btn" href="%s" rel="sponsored noopener">See TradingView plans</a>' + AFF_NOTE + '</div>') if TRADINGVIEW_LINK else '',
+}
+if EXNESS_LINK: AFF['{AFF_EXNESS}'] = AFF['{AFF_EXNESS}'] % html.escape(EXNESS_LINK)
+if TRADINGVIEW_LINK: AFF['{AFF_TV}'] = AFF['{AFF_TV}'] % html.escape(TRADINGVIEW_LINK)
 
 HEAD = '''<!DOCTYPE html>
 <html lang="en">
@@ -40,8 +60,7 @@ HEAD = '''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<!-- Google AdSense: paste the auto-ads script here after approval -->
-{extra_head}
+{adsense}{extra_head}
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -67,7 +86,11 @@ FOOT = '''</main>
 <li><a href="pine-script-to-mt5.html">Pine Script to MT5 check</a></li>
 <li><a href="telegram-signal-copier-mt5.html">Telegram signal tester</a></li>
 <li><a href="xauusd-lot-size-calculator.html">XAUUSD lot size calculator</a></li>
-<li><a href="tradingview-alerts-to-mt5.html">TradingView alerts to MT5</a></li></ul></div>
+<li><a href="tradingview-alerts-to-mt5.html">TradingView alerts to MT5</a></li>
+<li><a href="forex-lot-size-calculator.html">Forex lot size calculator</a></li>
+<li><a href="pip-value-calculator.html">Pip value calculator</a></li>
+<li><a href="xauusdm-contract-size.html">XAUUSDm contract size</a></li>
+<li><a href="mt5-ea-kaise-banwayein.html">MT5 EA guide (Roman Urdu)</a></li></ul></div>
 <div><p><b>Site</b></p><ul>
 <li><a href="about.html">About the developer</a></li>
 <li><a href="privacy.html">Privacy policy</a></li>
@@ -95,9 +118,12 @@ def page(slug, title, desc, body, faqs=None, cta=None, scripts='', extra_head=''
     url = SITE + '/' + ('' if slug == 'index.html' else slug)
     nav = ''.join('<a href="{}"{}>{}</a>'.format(h, ' aria-current="page"' if h == slug else '', t) for h, t in NAV)
     data = ld or (faq_ld(faqs) if faqs else {"@context": "https://schema.org", "@type": "WebPage", "name": title})
+    ads = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" crossorigin="anonymous"></script>\n' % ADSENSE_CLIENT) if ADSENSE_CLIENT else ''
     out = HEAD.format(title=html.escape(title), desc=html.escape(desc), url=url, brand=BRAND, nav=nav,
-                      extra_head=extra_head, ld=json.dumps(data, ensure_ascii=False))
+                      adsense=ads, extra_head=extra_head, ld=json.dumps(data, ensure_ascii=False))
     b = body.replace('{FIVERR_EA}', FIVERR_EA).replace('{FIVERR_ARB}', FIVERR_ARB).replace('{FIVERR}', FIVERR).replace('{UPWORK}', UPWORK)
+    for k, v in AFF.items():
+        b = b.replace(k, v)
     if faqs:
         b = b.replace('{FAQ}', faq_html(faqs))
     out += b
@@ -129,6 +155,11 @@ def build():
         sm.append('  <url><loc>{}</loc><changefreq>weekly</changefreq><priority>{}</priority></url>'.format(u, pr))
     sm.append('</urlset>')
     open(os.path.join(OUT, 'sitemap.xml'), 'w').write('\n'.join(sm) + '\n')
+    ads_txt = os.path.join(OUT, 'ads.txt')
+    if ADSENSE_CLIENT:
+        open(ads_txt, 'w').write('google.com, %s, DIRECT, f08c47fec0942fa0\n' % ADSENSE_CLIENT.replace('ca-', ''))
+    elif os.path.exists(ads_txt):
+        os.remove(ads_txt)
     open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\n\nSitemap: {}/sitemap.xml\n'.format(SITE))
     print('built', len(urls), 'pages for', SITE)
 

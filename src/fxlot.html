@@ -1,0 +1,42 @@
+<section class="band"><div class="wrap">
+<h1>Forex lot size calculator</h1>
+<p class="lead">Pick a pair, enter your balance, risk and stop loss in pips. Get the lot size that loses exactly what you planned, for majors, JPY pairs and crosses.</p>
+<div class="tool" style="margin-top:20px">
+<form class="panel" id="f" novalidate>
+<div class="row2">
+<div class="field"><label for="pair">Currency pair</label><select id="pair"></select></div>
+<div class="field"><label for="bal">Account balance ($)</label><input id="bal" type="number" inputmode="decimal" min="0" step="any" value="1000"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="risk">Risk per trade</label>
+<div style="display:flex;gap:8px"><input id="risk" type="number" inputmode="decimal" min="0" step="any" value="1" style="flex:1"><div class="seg" style="flex:none"><button type="button" id="m-pct" aria-pressed="true" style="padding:0 14px">%</button><button type="button" id="m-usd" aria-pressed="false" style="padding:0 14px">$</button></div></div></div>
+<div class="field"><label for="sl">Stop loss (pips)</label><input id="sl" type="number" inputmode="decimal" min="0" step="any" value="20"></div>
+</div>
+<div class="field" id="rate-box" hidden><label for="rate" id="rate-label">Rate</label><input id="rate" type="number" inputmode="decimal" min="0" step="any"><p class="small" style="margin:6px 0 0" id="rate-note"></p></div>
+<p class="small" style="margin:0">Example values are filled in. Works for a USD account with standard lots of 100,000 units; JPY pairs use a pip of 0.01, other pairs 0.0001.</p>
+</form>
+<div class="result" aria-live="polite" id="out"></div>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap cols">
+<div class="prose">
+<h2>How forex lot size is worked out</h2>
+<p><b>Lot size = risk in $ &divide; (stop loss in pips &times; pip value of 1 lot)</b></p>
+<p>On pairs ending in USD, such as EURUSD and GBPUSD, one pip on 1.00 lot is worth $10. On pairs starting with USD the pip is worth a fixed amount of the second currency, so its dollar value moves with the price: on USDJPY, 1 pip on 1.00 lot is 1,000 yen, about $6.67 when USDJPY is at 150. On crosses like EURGBP or GBPJPY the pip is first worth something in the second currency and is then turned into dollars.</p>
+<p>The result is rounded down to 0.01 lot, so you never risk more than you set. If even 0.01 lot is too big for your stop, the calculator tells you instead of rounding up.</p>
+</div>
+<div class="ur" lang="ur-Latn">
+<h2>Lot size kaise nikalein</h2>
+<p>Pehle tay karo ke ek trade mein kitna nuqsan manzoor hai, jaise balance ka 1%. 1000 dollar par yeh 10 dollar hai.</p>
+<p>Phir stop loss pips mein dekho, jaise 20 pips. EURUSD par 1 lot ka ek pip 10 dollar ka hota hai.</p>
+<p>Formula: lot = 10 &divide; (20 &times; 10) = 0.05 lot. Stop lagne par sirf 10 dollar jayenge.</p>
+<p>Gold ke liye alag calculator hai, kyunke wahan pip ka matlab har broker par alag hota hai.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="small">Related: <a href="xauusd-lot-size-calculator.html">XAUUSD lot size calculator</a> &middot; <a href="pip-value-calculator.html">Pip value calculator</a> &middot; <a href="mt5-ea-kaise-banwayein.html">MT5 EA guide in Roman Urdu</a></p>
+<div class="prose"><h2>Questions about forex lot size</h2>
+{FAQ}</div>
+</div></section>

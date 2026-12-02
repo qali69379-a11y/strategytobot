@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pip Value Calculator | Forex Pip Value per Lot in USD</title>
+<meta name="description" content="Find the value of one pip in US dollars for any lot size on EURUSD, GBPUSD, USDJPY, GBPJPY and more, plus the value of a full move. Free, no sign-up.">
+<link rel="canonical" href="https://qali69379-a11y.github.io/strategytobot/pip-value-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StrategyToBot">
+<meta property="og:title" content="Pip Value Calculator | Forex Pip Value per Lot in USD">
+<meta property="og:description" content="Find the value of one pip in US dollars for any lot size on EURUSD, GBPUSD, USDJPY, GBPJPY and more, plus the value of a full move. Free, no sign-up.">
+<meta property="og:url" content="https://qali69379-a11y.github.io/strategytobot/pip-value-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1240e0">
+<meta name="google-site-verification" content="8qqaK3TCgr9NzYvJz9P9WUsTXbviXWaueoZxMj81qQY" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is 1 pip on 0.01 lot?", "acceptedAnswer": {"@type": "Answer", "text": "On pairs that end in USD, such as EURUSD, 1 pip on 0.01 lot is $0.10. On other pairs it depends on the current rate."}}, {"@type": "Question", "name": "What is the pip value of 1 lot of EURUSD?", "acceptedAnswer": {"@type": "Answer", "text": "$10 per pip for 1.00 standard lot of 100,000 euros."}}, {"@type": "Question", "name": "How is pip value worked out on JPY pairs?", "acceptedAnswer": {"@type": "Answer", "text": "On JPY pairs a pip is 0.01, so 1.00 lot moves 1,000 yen per pip. That is converted to dollars at the USDJPY rate, about $6.67 at 150."}}, {"@type": "Question", "name": "Does the pip value change with my account currency?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. This calculator shows US dollars. On a cent account the same value is shown in US cents, 100 times bigger."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Strategy<span>To</span>Bot</a>
+<nav class="nav" aria-label="Main"><a href="pine-script-to-mt5.html">Pine to MT5</a><a href="xauusd-lot-size-calculator.html">Gold lot size</a><a href="forex-lot-size-calculator.html">Forex lot size</a><a href="pip-value-calculator.html" aria-current="page">Pip value</a><a href="telegram-signal-copier-mt5.html">Signal copier</a><a href="tradingview-alerts-to-mt5.html">Alerts to MT5</a><a href="mt5-ea-kaise-banwayein.html">EA guide (Urdu)</a><a href="index.html#hire">Hire</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<h1>Pip value calculator</h1>
+<p class="lead">How much is one pip worth on your trade? Pick the pair and lot size to see the value of one pip, and of a full move, in US dollars.</p>
+<div class="tool" style="margin-top:20px">
+<form class="panel" id="f" novalidate>
+<div class="row2">
+<div class="field"><label for="pair">Currency pair</label><select id="pair"></select></div>
+<div class="field"><label for="lots">Lot size</label><input id="lots" type="number" inputmode="decimal" min="0" step="0.01" value="0.10"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="pips">Move in pips</label><input id="pips" type="number" inputmode="decimal" min="0" step="any" value="25"></div>
+<div class="field" id="rate-box" hidden><label for="rate" id="rate-label">Rate</label><input id="rate" type="number" inputmode="decimal" min="0" step="any"></div>
+</div>
+<p class="small" style="margin:0" id="rate-note">Example values are filled in. Results are for a USD account; 1.00 lot = 100,000 units.</p>
+</form>
+<div class="result" aria-live="polite" id="out"></div>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap cols">
+<div class="prose">
+<h2>What a pip is worth</h2>
+<p>A pip is 0.0001 on most pairs and 0.01 on JPY pairs. On 1.00 lot, that is 10 units of the second currency in the pair, or 1,000 on JPY pairs.</p>
+<p>If the second currency is the dollar, as in EURUSD, one pip on 1.00 lot is simply $10, on 0.10 lot $1 and on 0.01 lot $0.10. For every other pair the value is converted into dollars at today's rate, which is why the calculator asks for a price.</p>
+<p>MT5 often shows prices with one extra digit. That last digit is a point, and 10 points make 1 pip.</p>
+</div>
+<div class="ur" lang="ur-Latn">
+<h2>Pip value asaan zubaan mein</h2>
+<p>EURUSD, GBPUSD jaise pairs par 1 lot ka ek pip 10 dollar, 0.10 lot ka 1 dollar aur 0.01 lot ka 10 cent hota hai.</p>
+<p>USDJPY ya GBPJPY par yeh qeemat rate ke saath badalti hai, isliye calculator aaj ka rate maangta hai.</p>
+<p>MT5 mein price ka aakhri chhota hindsa "point" hai. 10 point ka 1 pip hota hai, is mein aksar log ghalti karte hain.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="small">Related: <a href="forex-lot-size-calculator.html">Forex lot size calculator</a> &middot; <a href="xauusd-lot-size-calculator.html">XAUUSD lot size calculator</a> &middot; <a href="xauusdm-contract-size.html">XAUUSDm contract size</a></p>
+<div class="prose"><h2>Questions about pip value</h2>
+<details><summary>How much is 1 pip on 0.01 lot?</summary><p>On pairs that end in USD, such as EURUSD, 1 pip on 0.01 lot is $0.10. On other pairs it depends on the current rate.</p></details>
+<details><summary>What is the pip value of 1 lot of EURUSD?</summary><p>$10 per pip for 1.00 standard lot of 100,000 euros.</p></details>
+<details><summary>How is pip value worked out on JPY pairs?</summary><p>On JPY pairs a pip is 0.01, so 1.00 lot moves 1,000 yen per pip. That is converted to dollars at the USDJPY rate, about $6.67 at 150.</p></details>
+<details><summary>Does the pip value change with my account currency?</summary><p>Yes. This calculator shows US dollars. On a cent account the same value is shown in US cents, 100 times bigger.</p></details></div>
+</div></section>
+<section class="band cta" id="order"><div class="wrap">
+<div><h2>Need lot size and pip maths inside an EA?</h2><p class="lead">Every custom MT5 EA comes with risk-based lot sizing that handles JPY pairs, crosses and gold correctly.</p></div>
+<div class="btns"><a class="btn" href="https://www.fiverr.com/qadirali77/develop-a-custom-mt5-expert-advisor-trading-bot-from-your-rules" rel="noopener">Order on Fiverr</a><a class="btn alt" href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Hire on Upwork</a></div>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap">
+<div><p><b class="brand">Strategy<span>To</span>Bot</b></p>
+<p>Free tools for traders who want their rules to run as a bot on MT5, and custom bot builds ordered through Fiverr or Upwork.</p>
+<p>Trading carries risk. These tools are for planning and education, not financial advice. No bot or strategy can promise a profit; test on a demo account first.</p></div>
+<div><p><b>Tools</b></p><ul>
+<li><a href="pine-script-to-mt5.html">Pine Script to MT5 check</a></li>
+<li><a href="telegram-signal-copier-mt5.html">Telegram signal tester</a></li>
+<li><a href="xauusd-lot-size-calculator.html">XAUUSD lot size calculator</a></li>
+<li><a href="tradingview-alerts-to-mt5.html">TradingView alerts to MT5</a></li>
+<li><a href="forex-lot-size-calculator.html">Forex lot size calculator</a></li>
+<li><a href="pip-value-calculator.html">Pip value calculator</a></li>
+<li><a href="xauusdm-contract-size.html">XAUUSDm contract size</a></li>
+<li><a href="mt5-ea-kaise-banwayein.html">MT5 EA guide (Roman Urdu)</a></li></ul></div>
+<div><p><b>Site</b></p><ul>
+<li><a href="about.html">About the developer</a></li>
+<li><a href="privacy.html">Privacy policy</a></li>
+<li><a href="https://www.fiverr.com/qadirali77" rel="noopener">Fiverr profile</a></li>
+<li><a href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Upwork profile</a></li></ul>
+<p>&copy; <span id="yr">2026</span> StrategyToBot</p></div>
+</div></footer>
+<script>{var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}</script>
+<script src="assets/fx.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const out = $('out');
+  const money = (x, d = 2) => '$' + Number(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  $('pair').innerHTML = FX.PAIRS.map(p => `<option value="${p.s}">${p.s}</option>`).join('');
+  const setRateBox = () => {
+    const n = FX.needs($('pair').value);
+    $('rate-box').hidden = !n;
+    if (n) { $('rate-label').textContent = n.pair + ' price (today)'; $('rate').value = n.eg; }
+  };
+  $('f').addEventListener('submit', e => e.preventDefault());
+  const render = () => {
+    const sym = $('pair').value, lots = +$('lots').value, pips = +$('pips').value;
+    const pv = FX.pipValue(sym, $('rate').value);
+    if (!pv || !(lots > 0)) { out.innerHTML = '<div class="k">Pip value</div><div class="fig-num">&ndash;</div><p>Fill in the lot size and, if shown, today\'s price.</p>'; return; }
+    const one = pv * lots;
+    const sizes = [[1, 'Standard lot (1.00)'], [0.1, 'Mini lot (0.10)'], [0.01, 'Micro lot (0.01)']];
+    out.innerHTML = `
+      <div><div class="k">1 pip on ${lots} lot ${sym}</div><div class="fig-num">${money(one, one < 1 ? 3 : 2)}</div>
+      <p style="margin:8px 0 0">${pips > 0 ? `A ${pips} pip move is worth <b>${money(one * pips)}</b>.` : ''} Pip size on this pair: ${FX.pipSize(FX.find(sym))}</p></div>
+      <div class="scroll"><table style="color:#e9ecf6"><thead><tr><th style="color:#a9b3d6">Lot</th><th class="n" style="color:#a9b3d6">1 pip</th><th class="n" style="color:#a9b3d6">${pips > 0 ? pips : 10} pips</th></tr></thead><tbody>
+      ${sizes.map(s => `<tr><td style="border-color:rgba(255,255,255,.1)">${s[1]}</td><td class="n" style="border-color:rgba(255,255,255,.1)">${money(pv * s[0], s[0] < 0.1 ? 3 : 2)}</td><td class="n" style="border-color:rgba(255,255,255,.1)">${money(pv * s[0] * (pips > 0 ? pips : 10))}</td></tr>`).join('')}
+      </tbody></table></div>`;
+  };
+  $('pair').addEventListener('change', () => { setRateBox(); render(); });
+  let t;
+  ['lots', 'pips', 'rate'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 120); }));
+  setRateBox();
+  render();
+}
+</script>
+
+</body>
+</html>

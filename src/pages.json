@@ -166,6 +166,122 @@
   ]
  },
  {
+  "slug": "forex-lot-size-calculator.html",
+  "body": "fxlot.html",
+  "scripts": "fxlot.js",
+  "title": "Forex Lot Size Calculator | Position Size for EURUSD, USDJPY, GBPJPY",
+  "desc": "Free forex lot size calculator: enter balance, risk % and stop loss in pips to get the exact lot size for majors, JPY pairs and crosses, with a Roman Urdu guide.",
+  "cta": [
+   "Want this risk rule built into your EA?",
+   "Percentage risk per trade is included in every custom MT5 EA, so the lot size is worked out on every trade."
+  ],
+  "faqs": [
+   [
+    "How do I calculate lot size in forex?",
+    "Divide the money you are willing to lose by the stop loss in pips multiplied by the pip value of 1.00 lot. With $10 risk, a 20 pip stop and $10 per pip, that is 0.05 lot."
+   ],
+   [
+    "What lot size should I use on a $100 account?",
+    "At 1% risk you can lose $1. On EURUSD with a 20 pip stop that is 0.005 lot, below the 0.01 minimum, so use a closer stop, accept more risk, or trade a cent account."
+   ],
+   [
+    "Why does the calculator ask for a price on some pairs?",
+    "When the second currency in the pair is not the US dollar, the pip is worth an amount of that currency, and today's rate is needed to turn it into dollars."
+   ],
+   [
+    "Is a pip the same as a point?",
+    "No. On prices with 5 decimals (3 on JPY pairs) the last digit is a point, and 10 points make 1 pip."
+   ]
+  ]
+ },
+ {
+  "slug": "pip-value-calculator.html",
+  "body": "pip.html",
+  "scripts": "pip.js",
+  "title": "Pip Value Calculator | Forex Pip Value per Lot in USD",
+  "desc": "Find the value of one pip in US dollars for any lot size on EURUSD, GBPUSD, USDJPY, GBPJPY and more, plus the value of a full move. Free, no sign-up.",
+  "cta": [
+   "Need lot size and pip maths inside an EA?",
+   "Every custom MT5 EA comes with risk-based lot sizing that handles JPY pairs, crosses and gold correctly."
+  ],
+  "faqs": [
+   [
+    "How much is 1 pip on 0.01 lot?",
+    "On pairs that end in USD, such as EURUSD, 1 pip on 0.01 lot is $0.10. On other pairs it depends on the current rate."
+   ],
+   [
+    "What is the pip value of 1 lot of EURUSD?",
+    "$10 per pip for 1.00 standard lot of 100,000 euros."
+   ],
+   [
+    "How is pip value worked out on JPY pairs?",
+    "On JPY pairs a pip is 0.01, so 1.00 lot moves 1,000 yen per pip. That is converted to dollars at the USDJPY rate, about $6.67 at 150."
+   ],
+   [
+    "Does the pip value change with my account currency?",
+    "Yes. This calculator shows US dollars. On a cent account the same value is shown in US cents, 100 times bigger."
+   ]
+  ]
+ },
+ {
+  "slug": "mt5-ea-kaise-banwayein.html",
+  "body": "eaguide.html",
+  "scripts": "eaguide.js",
+  "title": "MT5 EA Kaise Banwayein | Forex Robot Guide in Roman Urdu",
+  "desc": "Roman Urdu guide: MT5 EA (forex robot) kya hai, kaise banwayein, kitna kharcha aata hai, dhoke se kaise bachein, aur apne rules ka message free tool se tayyar karein.",
+  "cta": [
+   "Apne rules ka EA banwana hai?",
+   "Rules ka message bhejo, pehle scope aur qeemat tay hogi, phir poora .mq5 source code ke saath tested EA milega."
+  ],
+  "faqs": [
+   [
+    "EA banwane mein kitna waqt lagta hai?",
+    "Saada EA aam tor par 3 se 5 din mein ban jata hai. Kai timeframe ya kai symbol wale EA mein ek se do hafte lag sakte hain."
+   ],
+   [
+    "Kya EA phone par chal sakta hai?",
+    "Android ka MT5 app EA nahi chalata. EA ke liye Windows PC, forex VPS, ya Winlator jaisa emulator chahiye."
+   ],
+   [
+    "Kya EA se pakka profit hota hai?",
+    "Nahi. EA sirf aapke rules par chalta hai. Rules achhe hon to bhi nuqsan wali trades aati hain, isliye pehle demo par test karo."
+   ],
+   [
+    "Source code kyun zaroori hai?",
+    "Source code (.mq5) ke baghair EA mein koi tabdeeli nahi ho sakti, aur aap nahi jaan sakte ke andar kya likha hai."
+   ]
+  ]
+ },
+ {
+  "slug": "xauusdm-contract-size.html",
+  "body": "xauusdm.html",
+  "scripts": "xauusdm.js",
+  "title": "XAUUSDm Contract Size | Gold Lot Value per $1 and per Point",
+  "desc": "What is 1 lot of XAUUSDm worth? Enter contract size and digits from MT5 to see the value of a $1 move, 1 point and 500 points on any lot, in USD or cents.",
+  "cta": [
+   "Running an EA on gold?",
+   "Points, digits and contract size are handled correctly in every custom MT5 EA, so the stop loss means the same on every account."
+  ],
+  "faqs": [
+   [
+    "What is the contract size of XAUUSDm?",
+    "It depends on the broker and account. Most gold symbols use 100 ounces per lot, but always check the Contract size line in the MT5 Specification window."
+   ],
+   [
+    "How much is 0.01 lot of gold per $1 move?",
+    "With a 100 ounce contract, 0.01 lot is 1 ounce, so a $1 move in gold is $1 of profit or loss."
+   ],
+   [
+    "Why does my gold price have 3 decimals?",
+    "Some accounts quote gold to 0.001. Then 1 point is 0.001 and 1,000 points equal a $1 move in price."
+   ],
+   [
+    "What does USC mean in MT5?",
+    "USC is US cents. Cent accounts show balance and profit in cents, so divide by 100 to get dollars."
+   ]
+  ]
+ },
+ {
   "slug": "about.html",
   "body": "about.html",
   "prio": "0.5",

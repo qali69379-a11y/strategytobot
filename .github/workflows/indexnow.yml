@@ -8,11 +8,22 @@ jobs:
   indexnow:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Wait for GitHub Pages to publish
         run: sleep 90
-      - name: Submit URLs
+      - name: Submit every URL in the sitemap
         run: |
-          BASE=https://qali69379-a11y.github.io/strategytobot
-          curl -s -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
-            -H "Content-Type: application/json; charset=utf-8" \
-            -d '{"host":"qali69379-a11y.github.io","key":"f1884dffb9d04153d24a639414b39372","keyLocation":"'$BASE'/f1884dffb9d04153d24a639414b39372.txt","urlList":["'$BASE'/","'$BASE'/pine-script-to-mt5.html","'$BASE'/telegram-signal-copier-mt5.html","'$BASE'/xauusd-lot-size-calculator.html","'$BASE'/tradingview-alerts-to-mt5.html","'$BASE'/about.html"]}'
+          python3 - <<'PY'
+          import json, re, urllib.request
+          key = 'f1884dffb9d04153d24a639414b39372'
+          base = 'https://qali69379-a11y.github.io/strategytobot'
+          urls = re.findall(r'<loc>(.*?)</loc>', open('docs/sitemap.xml').read())
+          body = json.dumps({'host': 'qali69379-a11y.github.io', 'key': key,
+                             'keyLocation': base + '/' + key + '.txt', 'urlList': urls}).encode()
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body,
+                                       headers={'Content-Type': 'application/json; charset=utf-8'})
+          try:
+              print('IndexNow HTTP', urllib.request.urlopen(req, timeout=30).status, 'for', len(urls), 'URLs')
+          except Exception as e:
+              print('IndexNow error:', e)
+          PY

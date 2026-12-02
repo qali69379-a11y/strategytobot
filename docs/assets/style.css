@@ -133,3 +133,4 @@ details p{margin:10px 0 0;color:var(--mute)}
 input:disabled{opacity:.5}
 .tool>.panel{display:flex;flex-direction:column}
 .tool>.panel textarea{flex:1 1 auto}
+.tool>form.panel{align-self:start}

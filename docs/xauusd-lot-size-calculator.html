@@ -19,14 +19,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<!-- Google AdSense: paste the auto-ads script here after approval -->
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is 1 pip on gold?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the broker's definition of a pip. In dollars it is simple: with 100 oz per lot, a $1 move is $100 on 1.00 lot and $1 on 0.01 lot."}}, {"@type": "Question", "name": "What lot size should I use on a $100 account?", "acceptedAnswer": {"@type": "Answer", "text": "At 1% risk you can lose $1 per trade. That allows a $1 stop on 0.01 lot. Wider stops need more risk or no trade."}}, {"@type": "Question", "name": "Is the contract size always 100 oz?", "acceptedAnswer": {"@type": "Answer", "text": "Most brokers use 100 oz per standard lot on XAUUSD, but some accounts differ. Check the symbol's Specification window in MT5."}}, {"@type": "Question", "name": "Why is the lot rounded down?", "acceptedAnswer": {"@type": "Answer", "text": "So the loss at your stop never exceeds the risk you chose. Rounding up would quietly risk more."}}, {"@type": "Question", "name": "Does this work for silver or other symbols?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you change the ounces or units per lot to the symbol's contract size."}}]}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html">Strategy<span>To</span>Bot</a>
-<nav class="nav" aria-label="Main"><a href="pine-script-to-mt5.html">Pine to MT5</a><a href="telegram-signal-copier-mt5.html">Signal copier</a><a href="xauusd-lot-size-calculator.html" aria-current="page">Gold lot size</a><a href="tradingview-alerts-to-mt5.html">Alerts to MT5</a><a href="index.html#hire">Hire</a></nav>
+<nav class="nav" aria-label="Main"><a href="pine-script-to-mt5.html">Pine to MT5</a><a href="xauusd-lot-size-calculator.html" aria-current="page">Gold lot size</a><a href="forex-lot-size-calculator.html">Forex lot size</a><a href="pip-value-calculator.html">Pip value</a><a href="telegram-signal-copier-mt5.html">Signal copier</a><a href="tradingview-alerts-to-mt5.html">Alerts to MT5</a><a href="mt5-ea-kaise-banwayein.html">EA guide (Urdu)</a><a href="index.html#hire">Hire</a></nav>
 </div></header>
 <main>
 <section class="band"><div class="wrap">
@@ -70,14 +69,17 @@
 </div>
 </div></section>
 
-<section class="band"><div class="wrap prose">
+<section class="band"><div class="wrap">
+
+<p class="small">Related: <a href="xauusdm-contract-size.html">XAUUSDm contract size</a> &middot; <a href="forex-lot-size-calculator.html">Forex lot size calculator</a> &middot; <a href="mt5-ea-kaise-banwayein.html">MT5 EA guide (Roman Urdu)</a></p>
+<div class="prose">
 <h2>Questions about gold lot size</h2>
 <details><summary>How much is 1 pip on gold?</summary><p>It depends on the broker&#x27;s definition of a pip. In dollars it is simple: with 100 oz per lot, a $1 move is $100 on 1.00 lot and $1 on 0.01 lot.</p></details>
 <details><summary>What lot size should I use on a $100 account?</summary><p>At 1% risk you can lose $1 per trade. That allows a $1 stop on 0.01 lot. Wider stops need more risk or no trade.</p></details>
 <details><summary>Is the contract size always 100 oz?</summary><p>Most brokers use 100 oz per standard lot on XAUUSD, but some accounts differ. Check the symbol&#x27;s Specification window in MT5.</p></details>
 <details><summary>Why is the lot rounded down?</summary><p>So the loss at your stop never exceeds the risk you chose. Rounding up would quietly risk more.</p></details>
 <details><summary>Does this work for silver or other symbols?</summary><p>Yes, if you change the ounces or units per lot to the symbol&#x27;s contract size.</p></details>
-</div></section>
+</div></div></section>
 <section class="band cta" id="order"><div class="wrap">
 <div><h2>Want this risk rule inside your EA?</h2><p class="lead">Percentage risk per trade is built into every custom MT5 EA, so lot size is calculated on every trade automatically.</p></div>
 <div class="btns"><a class="btn" href="https://www.fiverr.com/qadirali77/develop-a-custom-mt5-expert-advisor-trading-bot-from-your-rules" rel="noopener">Order on Fiverr</a><a class="btn alt" href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Hire on Upwork</a></div>
@@ -91,7 +93,11 @@
 <li><a href="pine-script-to-mt5.html">Pine Script to MT5 check</a></li>
 <li><a href="telegram-signal-copier-mt5.html">Telegram signal tester</a></li>
 <li><a href="xauusd-lot-size-calculator.html">XAUUSD lot size calculator</a></li>
-<li><a href="tradingview-alerts-to-mt5.html">TradingView alerts to MT5</a></li></ul></div>
+<li><a href="tradingview-alerts-to-mt5.html">TradingView alerts to MT5</a></li>
+<li><a href="forex-lot-size-calculator.html">Forex lot size calculator</a></li>
+<li><a href="pip-value-calculator.html">Pip value calculator</a></li>
+<li><a href="xauusdm-contract-size.html">XAUUSDm contract size</a></li>
+<li><a href="mt5-ea-kaise-banwayein.html">MT5 EA guide (Roman Urdu)</a></li></ul></div>
 <div><p><b>Site</b></p><ul>
 <li><a href="about.html">About the developer</a></li>
 <li><a href="privacy.html">Privacy policy</a></li>

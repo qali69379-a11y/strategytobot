@@ -1,0 +1,42 @@
+<section class="band"><div class="wrap">
+<h1>XAUUSDm contract size: what 1 lot of gold is worth</h1>
+<p class="lead">Gold symbols with letters at the end, like XAUUSDm, can have a different contract size, number of decimals or account currency. Enter what your MT5 Specification window shows and see exactly what each move is worth.</p>
+<div class="tool" style="margin-top:20px">
+<form class="panel" id="f" novalidate>
+<div class="row2">
+<div class="field"><label for="cs">Contract size (ounces per lot)</label><input id="cs" type="number" inputmode="decimal" min="0" step="any" value="100"></div>
+<div class="field"><label for="dg">Digits (decimals in the price)</label><select id="dg"><option value="2">2 (like 4150.25)</option><option value="3" selected>3 (like 4150.253)</option></select></div>
+</div>
+<div class="row2">
+<div class="field"><label for="lots">Lot size</label><input id="lots" type="number" inputmode="decimal" min="0" step="0.01" value="0.01"></div>
+<div class="field"><label>Account type</label><div class="seg"><button type="button" id="a-usd" aria-pressed="true">USD</button><button type="button" id="a-usc" aria-pressed="false">Cent (USC)</button></div></div>
+</div>
+<p class="small" style="margin:0">Example values are filled in. Find your real numbers in MT5: Market Watch, press and hold (or right-click) the gold symbol, then Specification.</p>
+</form>
+<div class="result" aria-live="polite" id="out"></div>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap cols">
+<div class="prose">
+<h2>Why the letters after XAUUSD matter</h2>
+<p>Brokers add letters such as m, c, .r or + to symbol names to keep account types apart. The letters themselves are only a label: what changes your money is the contract size, the number of decimals, and whether the account counts money in dollars or in cents.</p>
+<p>Most brokers set gold at 100 ounces per lot, so a $1 move is worth $100 on 1.00 lot and $1 on 0.01 lot. Some symbols use 10 or 1 ounce instead, and a cent account shows the same result in US cents (USC), which is 100 times the number you would see in dollars.</p>
+<h2>The mistake that breaks EAs</h2>
+<p>Many EAs set the stop loss in points. A point is the smallest step of the price, so on a 2-digit gold symbol 1 point is $0.01, while on a 3-digit symbol it is $0.001. A "500 point" stop is $5 on one account and only $0.50 on another. Always check Digits before you run an EA on a new account.</p>
+</div>
+<div class="ur" lang="ur-Latn">
+<h2>Asaan zubaan mein</h2>
+<p>XAUUSDm ke aakhir ka "m" sirf account ki pehchaan hai. Asal farq contract size, digits aur account currency se padta hai.</p>
+<p>100 ounce contract par 0.01 lot ka matlab hai ke gold 1 dollar hile to aapka 1 dollar ka faida ya nuqsan.</p>
+<p>Agar price mein 3 decimal hain to 1 point 0.001 ka hai. EA mein "500 points" stop loss sirf 50 cent ka hoga, 5 dollar ka nahi. EA lagane se pehle Specification zaroor dekho.</p>
+<p>Cent account mein sab kuch cents mein dikhta hai, isliye 100 se taqseem karke dollar mein samjho.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+{AFF_EXNESS}
+<p class="small">Related: <a href="xauusd-lot-size-calculator.html">XAUUSD lot size calculator</a> &middot; <a href="pip-value-calculator.html">Pip value calculator</a> &middot; <a href="mt5-ea-kaise-banwayein.html">MT5 EA guide (Roman Urdu)</a></p>
+<div class="prose"><h2>Questions about XAUUSDm</h2>
+{FAQ}</div>
+</div></section>

@@ -19,14 +19,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-<!-- Google AdSense: paste the auto-ads script here after approval -->
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does TradingView send alerts to MT5 directly?", "acceptedAnswer": {"@type": "Answer", "text": "No. TradingView has no direct MT5 connection. A webhook server receives the alert and passes it to MT5 through an EA or a Python script."}}, {"@type": "Question", "name": "Do I need a paid TradingView plan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Webhook alerts are not on the free Basic plan; Essential or higher is needed, with two-factor authentication turned on."}}, {"@type": "Question", "name": "Which port can my webhook use?", "acceptedAnswer": {"@type": "Answer", "text": "Only port 80 or 443. TradingView rejects other ports and cancels a request if the server takes more than three seconds to answer."}}, {"@type": "Question", "name": "Can I run the bridge on my laptop?", "acceptedAnswer": {"@type": "Answer", "text": "For testing, yes. For live trading use a VPS that stays on, because a missed alert is a missed trade."}}, {"@type": "Question", "name": "How fast is the execution?", "acceptedAnswer": {"@type": "Answer", "text": "Usually around a second from alert to order, depending on TradingView's delivery, your server location and the broker."}}]}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html">Strategy<span>To</span>Bot</a>
-<nav class="nav" aria-label="Main"><a href="pine-script-to-mt5.html">Pine to MT5</a><a href="telegram-signal-copier-mt5.html">Signal copier</a><a href="xauusd-lot-size-calculator.html">Gold lot size</a><a href="tradingview-alerts-to-mt5.html" aria-current="page">Alerts to MT5</a><a href="index.html#hire">Hire</a></nav>
+<nav class="nav" aria-label="Main"><a href="pine-script-to-mt5.html">Pine to MT5</a><a href="xauusd-lot-size-calculator.html">Gold lot size</a><a href="forex-lot-size-calculator.html">Forex lot size</a><a href="pip-value-calculator.html">Pip value</a><a href="telegram-signal-copier-mt5.html">Signal copier</a><a href="tradingview-alerts-to-mt5.html" aria-current="page">Alerts to MT5</a><a href="mt5-ea-kaise-banwayein.html">EA guide (Urdu)</a><a href="index.html#hire">Hire</a></nav>
 </div></header>
 <main>
 <section class="band"><div class="wrap">
@@ -70,6 +69,7 @@
 <div class="panel"><h3>MT5 terminal</h3><p>Runs all day on a Windows VPS with an EA or a Python script that turns the message into an order.</p></div>
 <div class="panel"><h3>Your broker</h3><p>Fills the order. The bridge maps symbol names, checks the passphrase and ignores duplicate alerts.</p></div>
 </div>
+
 </div></section>
 
 <section class="band"><div class="wrap cols">
@@ -116,7 +116,11 @@
 <li><a href="pine-script-to-mt5.html">Pine Script to MT5 check</a></li>
 <li><a href="telegram-signal-copier-mt5.html">Telegram signal tester</a></li>
 <li><a href="xauusd-lot-size-calculator.html">XAUUSD lot size calculator</a></li>
-<li><a href="tradingview-alerts-to-mt5.html">TradingView alerts to MT5</a></li></ul></div>
+<li><a href="tradingview-alerts-to-mt5.html">TradingView alerts to MT5</a></li>
+<li><a href="forex-lot-size-calculator.html">Forex lot size calculator</a></li>
+<li><a href="pip-value-calculator.html">Pip value calculator</a></li>
+<li><a href="xauusdm-contract-size.html">XAUUSDm contract size</a></li>
+<li><a href="mt5-ea-kaise-banwayein.html">MT5 EA guide (Roman Urdu)</a></li></ul></div>
 <div><p><b>Site</b></p><ul>
 <li><a href="about.html">About the developer</a></li>
 <li><a href="privacy.html">Privacy policy</a></li>

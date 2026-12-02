@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forex Lot Size Calculator | Position Size for EURUSD, USDJPY, GBPJPY</title>
+<meta name="description" content="Free forex lot size calculator: enter balance, risk % and stop loss in pips to get the exact lot size for majors, JPY pairs and crosses, with a Roman Urdu guide.">
+<link rel="canonical" href="https://qali69379-a11y.github.io/strategytobot/forex-lot-size-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StrategyToBot">
+<meta property="og:title" content="Forex Lot Size Calculator | Position Size for EURUSD, USDJPY, GBPJPY">
+<meta property="og:description" content="Free forex lot size calculator: enter balance, risk % and stop loss in pips to get the exact lot size for majors, JPY pairs and crosses, with a Roman Urdu guide.">
+<meta property="og:url" content="https://qali69379-a11y.github.io/strategytobot/forex-lot-size-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1240e0">
+<meta name="google-site-verification" content="8qqaK3TCgr9NzYvJz9P9WUsTXbviXWaueoZxMj81qQY" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate lot size in forex?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the money you are willing to lose by the stop loss in pips multiplied by the pip value of 1.00 lot. With $10 risk, a 20 pip stop and $10 per pip, that is 0.05 lot."}}, {"@type": "Question", "name": "What lot size should I use on a $100 account?", "acceptedAnswer": {"@type": "Answer", "text": "At 1% risk you can lose $1. On EURUSD with a 20 pip stop that is 0.005 lot, below the 0.01 minimum, so use a closer stop, accept more risk, or trade a cent account."}}, {"@type": "Question", "name": "Why does the calculator ask for a price on some pairs?", "acceptedAnswer": {"@type": "Answer", "text": "When the second currency in the pair is not the US dollar, the pip is worth an amount of that currency, and today's rate is needed to turn it into dollars."}}, {"@type": "Question", "name": "Is a pip the same as a point?", "acceptedAnswer": {"@type": "Answer", "text": "No. On prices with 5 decimals (3 on JPY pairs) the last digit is a point, and 10 points make 1 pip."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Strategy<span>To</span>Bot</a>
+<nav class="nav" aria-label="Main"><a href="pine-script-to-mt5.html">Pine to MT5</a><a href="xauusd-lot-size-calculator.html">Gold lot size</a><a href="forex-lot-size-calculator.html" aria-current="page">Forex lot size</a><a href="pip-value-calculator.html">Pip value</a><a href="telegram-signal-copier-mt5.html">Signal copier</a><a href="tradingview-alerts-to-mt5.html">Alerts to MT5</a><a href="mt5-ea-kaise-banwayein.html">EA guide (Urdu)</a><a href="index.html#hire">Hire</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<h1>Forex lot size calculator</h1>
+<p class="lead">Pick a pair, enter your balance, risk and stop loss in pips. Get the lot size that loses exactly what you planned, for majors, JPY pairs and crosses.</p>
+<div class="tool" style="margin-top:20px">
+<form class="panel" id="f" novalidate>
+<div class="row2">
+<div class="field"><label for="pair">Currency pair</label><select id="pair"></select></div>
+<div class="field"><label for="bal">Account balance ($)</label><input id="bal" type="number" inputmode="decimal" min="0" step="any" value="1000"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="risk">Risk per trade</label>
+<div style="display:flex;gap:8px"><input id="risk" type="number" inputmode="decimal" min="0" step="any" value="1" style="flex:1"><div class="seg" style="flex:none"><button type="button" id="m-pct" aria-pressed="true" style="padding:0 14px">%</button><button type="button" id="m-usd" aria-pressed="false" style="padding:0 14px">$</button></div></div></div>
+<div class="field"><label for="sl">Stop loss (pips)</label><input id="sl" type="number" inputmode="decimal" min="0" step="any" value="20"></div>
+</div>
+<div class="field" id="rate-box" hidden><label for="rate" id="rate-label">Rate</label><input id="rate" type="number" inputmode="decimal" min="0" step="any"><p class="small" style="margin:6px 0 0" id="rate-note"></p></div>
+<p class="small" style="margin:0">Example values are filled in. Works for a USD account with standard lots of 100,000 units; JPY pairs use a pip of 0.01, other pairs 0.0001.</p>
+</form>
+<div class="result" aria-live="polite" id="out"></div>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap cols">
+<div class="prose">
+<h2>How forex lot size is worked out</h2>
+<p><b>Lot size = risk in $ &divide; (stop loss in pips &times; pip value of 1 lot)</b></p>
+<p>On pairs ending in USD, such as EURUSD and GBPUSD, one pip on 1.00 lot is worth $10. On pairs starting with USD the pip is worth a fixed amount of the second currency, so its dollar value moves with the price: on USDJPY, 1 pip on 1.00 lot is 1,000 yen, about $6.67 when USDJPY is at 150. On crosses like EURGBP or GBPJPY the pip is first worth something in the second currency and is then turned into dollars.</p>
+<p>The result is rounded down to 0.01 lot, so you never risk more than you set. If even 0.01 lot is too big for your stop, the calculator tells you instead of rounding up.</p>
+</div>
+<div class="ur" lang="ur-Latn">
+<h2>Lot size kaise nikalein</h2>
+<p>Pehle tay karo ke ek trade mein kitna nuqsan manzoor hai, jaise balance ka 1%. 1000 dollar par yeh 10 dollar hai.</p>
+<p>Phir stop loss pips mein dekho, jaise 20 pips. EURUSD par 1 lot ka ek pip 10 dollar ka hota hai.</p>
+<p>Formula: lot = 10 &divide; (20 &times; 10) = 0.05 lot. Stop lagne par sirf 10 dollar jayenge.</p>
+<p>Gold ke liye alag calculator hai, kyunke wahan pip ka matlab har broker par alag hota hai.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="small">Related: <a href="xauusd-lot-size-calculator.html">XAUUSD lot size calculator</a> &middot; <a href="pip-value-calculator.html">Pip value calculator</a> &middot; <a href="mt5-ea-kaise-banwayein.html">MT5 EA guide in Roman Urdu</a></p>
+<div class="prose"><h2>Questions about forex lot size</h2>
+<details><summary>How do I calculate lot size in forex?</summary><p>Divide the money you are willing to lose by the stop loss in pips multiplied by the pip value of 1.00 lot. With $10 risk, a 20 pip stop and $10 per pip, that is 0.05 lot.</p></details>
+<details><summary>What lot size should I use on a $100 account?</summary><p>At 1% risk you can lose $1. On EURUSD with a 20 pip stop that is 0.005 lot, below the 0.01 minimum, so use a closer stop, accept more risk, or trade a cent account.</p></details>
+<details><summary>Why does the calculator ask for a price on some pairs?</summary><p>When the second currency in the pair is not the US dollar, the pip is worth an amount of that currency, and today&#x27;s rate is needed to turn it into dollars.</p></details>
+<details><summary>Is a pip the same as a point?</summary><p>No. On prices with 5 decimals (3 on JPY pairs) the last digit is a point, and 10 points make 1 pip.</p></details></div>
+</div></section>
+<section class="band cta" id="order"><div class="wrap">
+<div><h2>Want this risk rule built into your EA?</h2><p class="lead">Percentage risk per trade is included in every custom MT5 EA, so the lot size is worked out on every trade.</p></div>
+<div class="btns"><a class="btn" href="https://www.fiverr.com/qadirali77/develop-a-custom-mt5-expert-advisor-trading-bot-from-your-rules" rel="noopener">Order on Fiverr</a><a class="btn alt" href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Hire on Upwork</a></div>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap">
+<div><p><b class="brand">Strategy<span>To</span>Bot</b></p>
+<p>Free tools for traders who want their rules to run as a bot on MT5, and custom bot builds ordered through Fiverr or Upwork.</p>
+<p>Trading carries risk. These tools are for planning and education, not financial advice. No bot or strategy can promise a profit; test on a demo account first.</p></div>
+<div><p><b>Tools</b></p><ul>
+<li><a href="pine-script-to-mt5.html">Pine Script to MT5 check</a></li>
+<li><a href="telegram-signal-copier-mt5.html">Telegram signal tester</a></li>
+<li><a href="xauusd-lot-size-calculator.html">XAUUSD lot size calculator</a></li>
+<li><a href="tradingview-alerts-to-mt5.html">TradingView alerts to MT5</a></li>
+<li><a href="forex-lot-size-calculator.html">Forex lot size calculator</a></li>
+<li><a href="pip-value-calculator.html">Pip value calculator</a></li>
+<li><a href="xauusdm-contract-size.html">XAUUSDm contract size</a></li>
+<li><a href="mt5-ea-kaise-banwayein.html">MT5 EA guide (Roman Urdu)</a></li></ul></div>
+<div><p><b>Site</b></p><ul>
+<li><a href="about.html">About the developer</a></li>
+<li><a href="privacy.html">Privacy policy</a></li>
+<li><a href="https://www.fiverr.com/qadirali77" rel="noopener">Fiverr profile</a></li>
+<li><a href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Upwork profile</a></li></ul>
+<p>&copy; <span id="yr">2026</span> StrategyToBot</p></div>
+</div></footer>
+<script>{var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}</script>
+<script src="assets/fx.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const out = $('out');
+  let mode = 'pct';
+  const money = x => '$' + Number(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  $('pair').innerHTML = FX.PAIRS.map(p => `<option value="${p.s}">${p.s}</option>`).join('');
+  const setRateBox = () => {
+    const n = FX.needs($('pair').value);
+    $('rate-box').hidden = !n;
+    if (n) {
+      $('rate-label').textContent = (n.self ? 'Current ' : '') + n.pair + ' price';
+      $('rate').value = n.eg;
+      $('rate-note').textContent = n.self ? 'Needed because the pip is worth a different amount in dollars at each price. Example value; type today\'s price.' : 'Needed to turn the pip value into dollars. Example value; type today\'s ' + n.pair + ' price.';
+    }
+  };
+  const setMode = m => { mode = m; $('m-pct').setAttribute('aria-pressed', m === 'pct'); $('m-usd').setAttribute('aria-pressed', m === 'usd'); render(); };
+  $('m-pct').addEventListener('click', () => setMode('pct'));
+  $('m-usd').addEventListener('click', () => setMode('usd'));
+  $('f').addEventListener('submit', e => e.preventDefault());
+  const render = () => {
+    const sym = $('pair').value;
+    const o = { sym, rate: $('rate').value, mode, balance: $('bal').value, risk: $('risk').value, slPips: $('sl').value };
+    const r = FX.lotSize(o);
+    if (!r) { out.innerHTML = '<div class="k">Lot size</div><div class="fig-num">&ndash;</div><p>Fill in balance, risk, stop loss and, if shown, the price.</p>'; return; }
+    const rows = [5, 10, 15, 20, 30, 50, 80, 100].map(p => {
+      const x = FX.lotSize(Object.assign({}, o, { slPips: p }));
+      return `<tr><td style="border-color:rgba(255,255,255,.1)">${p} pips</td><td class="n" style="border-color:rgba(255,255,255,.1)">${x && !x.tooSmall ? x.lots.toFixed(2) : 'too small'}</td></tr>`;
+    }).join('');
+    out.innerHTML = `
+      <div><div class="k">Lot size for ${sym}</div><div class="fig-num">${r.tooSmall ? '0.00' : r.lots.toFixed(2)}<small>lots</small></div>
+      <p style="margin:8px 0 0">You lose <b>${money(r.tooSmall ? 0 : r.actual)}</b> if the stop is hit (planned ${money(r.riskUsd)})</p></div>
+      ${r.tooSmall ? `<p style="margin:0;color:#ffb54a"><b>Too small for this stop.</b> Even 0.01 lot would risk ${money(r.minRisk)}. Use a closer stop, a bigger risk, or skip the trade.</p>` : ''}
+      <div class="stats">
+        <div class="stat"><b>${money(r.pv)}</b><span>Pip value, 1.00 lot</span></div>
+        <div class="stat"><b>${money(r.pv / 100)}</b><span>Pip value, 0.01 lot</span></div>
+        <div class="stat"><b>${r.tooSmall ? '&ndash;' : money(r.perPipAtLot)}</b><span>Per pip at your lot</span></div>
+      </div>
+      <div><div class="k" style="margin-bottom:6px">Same risk, other stop sizes</div>
+      <div class="scroll"><table style="color:#e9ecf6"><thead><tr><th style="color:#a9b3d6">Stop loss</th><th class="n" style="color:#a9b3d6">Lots</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  };
+  $('pair').addEventListener('change', () => { setRateBox(); render(); });
+  let t;
+  ['bal', 'risk', 'sl', 'rate'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 120); }));
+  setRateBox();
+  render();
+}
+</script>
+
+</body>
+</html>

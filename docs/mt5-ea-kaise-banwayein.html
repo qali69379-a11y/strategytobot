@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MT5 EA Kaise Banwayein | Forex Robot Guide in Roman Urdu</title>
+<meta name="description" content="Roman Urdu guide: MT5 EA (forex robot) kya hai, kaise banwayein, kitna kharcha aata hai, dhoke se kaise bachein, aur apne rules ka message free tool se tayyar karein.">
+<link rel="canonical" href="https://qali69379-a11y.github.io/strategytobot/mt5-ea-kaise-banwayein.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StrategyToBot">
+<meta property="og:title" content="MT5 EA Kaise Banwayein | Forex Robot Guide in Roman Urdu">
+<meta property="og:description" content="Roman Urdu guide: MT5 EA (forex robot) kya hai, kaise banwayein, kitna kharcha aata hai, dhoke se kaise bachein, aur apne rules ka message free tool se tayyar karein.">
+<meta property="og:url" content="https://qali69379-a11y.github.io/strategytobot/mt5-ea-kaise-banwayein.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1240e0">
+<meta name="google-site-verification" content="8qqaK3TCgr9NzYvJz9P9WUsTXbviXWaueoZxMj81qQY" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "EA banwane mein kitna waqt lagta hai?", "acceptedAnswer": {"@type": "Answer", "text": "Saada EA aam tor par 3 se 5 din mein ban jata hai. Kai timeframe ya kai symbol wale EA mein ek se do hafte lag sakte hain."}}, {"@type": "Question", "name": "Kya EA phone par chal sakta hai?", "acceptedAnswer": {"@type": "Answer", "text": "Android ka MT5 app EA nahi chalata. EA ke liye Windows PC, forex VPS, ya Winlator jaisa emulator chahiye."}}, {"@type": "Question", "name": "Kya EA se pakka profit hota hai?", "acceptedAnswer": {"@type": "Answer", "text": "Nahi. EA sirf aapke rules par chalta hai. Rules achhe hon to bhi nuqsan wali trades aati hain, isliye pehle demo par test karo."}}, {"@type": "Question", "name": "Source code kyun zaroori hai?", "acceptedAnswer": {"@type": "Answer", "text": "Source code (.mq5) ke baghair EA mein koi tabdeeli nahi ho sakti, aur aap nahi jaan sakte ke andar kya likha hai."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Strategy<span>To</span>Bot</a>
+<nav class="nav" aria-label="Main"><a href="pine-script-to-mt5.html">Pine to MT5</a><a href="xauusd-lot-size-calculator.html">Gold lot size</a><a href="forex-lot-size-calculator.html">Forex lot size</a><a href="pip-value-calculator.html">Pip value</a><a href="telegram-signal-copier-mt5.html">Signal copier</a><a href="tradingview-alerts-to-mt5.html">Alerts to MT5</a><a href="mt5-ea-kaise-banwayein.html" aria-current="page">EA guide (Urdu)</a><a href="index.html#hire">Hire</a></nav>
+</div></header>
+<main>
+<section class="band" lang="ur-Latn"><div class="wrap">
+<h1>MT5 EA kaise banwayein: Roman Urdu guide</h1>
+<p class="lead">EA kya hota hai, banwane ke teen raaste, developer ko kya bhejna hai, kitna kharcha aata hai, aur jhoote "100% profit" robots se kaise bachna hai. Neeche wale form se apne rules ka message bhi tayyar kar sakte ho.</p>
+<div class="tool" style="margin-top:20px">
+<form class="panel" id="f" novalidate>
+<div class="row2">
+<div class="field"><label for="sym">Symbol</label><input id="sym" value="XAUUSD" autocomplete="off"></div>
+<div class="field"><label for="tf">Timeframe</label><select id="tf"><option>M1</option><option>M5</option><option selected>M15</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option></select></div>
+</div>
+<div class="field"><label for="buy">Buy kab karna hai</label><input id="buy" value="EMA 50, EMA 200 ko neeche se upar cross kare aur RSI 50 se upar ho" autocomplete="off"></div>
+<div class="field"><label for="sell">Sell kab karna hai</label><input id="sell" value="EMA 50, EMA 200 ko upar se neeche cross kare aur RSI 50 se neeche ho" autocomplete="off"></div>
+<div class="row2">
+<div class="field"><label for="sl">Stop loss</label><input id="sl" value="Pichli 5 candles ka low/high" autocomplete="off"></div>
+<div class="field"><label for="tp">Take profit</label><input id="tp" value="Stop loss ka 2 guna" autocomplete="off"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="lot">Lot size</label><input id="lot" value="Balance ka 1% risk har trade par" autocomplete="off"></div>
+<div class="field"><label for="hours">Trading hours</label><input id="hours" value="London aur New York session" autocomplete="off"></div>
+</div>
+<div class="field"><label for="extra">Aur kuch (trailing, breakeven, alerts)</label><input id="extra" value="Breakeven 1:1 par, Telegram alert har trade par" autocomplete="off"></div>
+<p class="small" style="margin:0">Yeh misaal ke rules hain, apne likh do. Message English mein banta hai taake har developer samajh sake.</p>
+</form>
+<div class="result" aria-live="polite">
+<div><div class="k">Developer ke liye message</div><p style="margin:4px 0 0">Copy karke Fiverr ya Upwork par bhejo.</p></div>
+<pre id="msg" style="white-space:pre-wrap"></pre>
+<div class="btns" style="margin-top:0"><button class="btn" type="button" id="copy">Message copy karo</button><a class="btn alt" href="https://www.fiverr.com/qadirali77/develop-a-custom-mt5-expert-advisor-trading-bot-from-your-rules" rel="noopener">Fiverr par bhejo</a><a class="btn alt" href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Upwork</a></div>
+<p class="k" id="copied" style="margin:0"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band zone" lang="ur-Latn"><div class="wrap">
+<h2>EA kya hota hai</h2>
+<p class="prose">EA (Expert Advisor) MT5 ka ek program hai jo aapke rules ke mutabiq khud trade kholta aur band karta hai. Yeh sirf wohi karta hai jo usmein likha ho. Achhe rules ko yeh bina thake chalata hai, lekin bure rules ko achha nahi bana sakta.</p>
+<h2 style="margin-top:28px">EA banwane ke teen raaste</h2>
+<div class="grid3" style="margin-top:14px">
+<div class="panel"><h3>Khud MQL5 seekho</h3><p>Muft hai aur poora control aapke paas rehta hai. Lekin seekhne mein mahine lagte hain, aur choti ghalti, jaise lot size ya points ka hisaab, asli paisa kha sakti hai.</p></div>
+<div class="panel"><h3>Ready-made EA khareedo</h3><p>Sasta lagta hai, lekin zyada tar ke rules chhupe hote hain aur backtest sundar dikhaye jate hain. "No loss" ya "har mahine 50%" wale daawe jhoot hote hain.</p></div>
+<div class="panel"><h3>Custom EA banwao</h3><p>Developer aapke rules se EA banata hai aur poora source code deta hai. Kharcha hota hai, lekin aap jaante ho ke EA kya kar raha hai aur baad mein badal bhi sakte ho.</p></div>
+</div>
+</div></section>
+
+<section class="band" lang="ur-Latn"><div class="wrap cols">
+<div class="prose">
+<h2>Kitna kharcha aata hai</h2>
+<p>Choti tabdeeli ya bug fix aam tor par 50 dollar ke aas paas hota hai. Ek saada EA, jaise ek do indicator, stop loss, take profit aur risk setting, 100 se 150 dollar mein ban jata hai. Kai timeframe, kai symbol, panel aur Telegram alert wala EA 250 dollar ya us se upar jata hai.</p>
+<p>Pine Script se EA banwana ho to pehle <a href="pine-script-to-mt5.html">free Pine Script checker</a> chala lo, woh bata deta hai ke script kitna mushkil hai.</p>
+</div>
+<div class="prose">
+<h2>Dhoke se kaise bachein</h2>
+<ul>
+<li>Profit ki guarantee dene wale se door raho. Koi EA nuqsan se nahi bach sakta.</li>
+<li>Hamesha source code (.mq5) lo, sirf .ex5 file nahi.</li>
+<li>Pehle demo account par kam az kam do hafte chalao.</li>
+<li>Payment Fiverr ya Upwork ke zariye karo, taake kaam milne tak paisa mehfooz rahe.</li>
+<li>Android ka MT5 app EA nahi chalata. EA ke liye PC, VPS ya Winlator jaisa emulator chahiye.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band zone" lang="ur-Latn"><div class="wrap prose">
+<p class="small">Related: <a href="xauusd-lot-size-calculator.html">Gold lot size calculator</a> &middot; <a href="forex-lot-size-calculator.html">Forex lot size calculator</a> &middot; <a href="telegram-signal-copier-mt5.html">Telegram signal copier</a></p>
+<h2>Aksar puche jane wale sawal</h2>
+<details><summary>EA banwane mein kitna waqt lagta hai?</summary><p>Saada EA aam tor par 3 se 5 din mein ban jata hai. Kai timeframe ya kai symbol wale EA mein ek se do hafte lag sakte hain.</p></details>
+<details><summary>Kya EA phone par chal sakta hai?</summary><p>Android ka MT5 app EA nahi chalata. EA ke liye Windows PC, forex VPS, ya Winlator jaisa emulator chahiye.</p></details>
+<details><summary>Kya EA se pakka profit hota hai?</summary><p>Nahi. EA sirf aapke rules par chalta hai. Rules achhe hon to bhi nuqsan wali trades aati hain, isliye pehle demo par test karo.</p></details>
+<details><summary>Source code kyun zaroori hai?</summary><p>Source code (.mq5) ke baghair EA mein koi tabdeeli nahi ho sakti, aur aap nahi jaan sakte ke andar kya likha hai.</p></details>
+</div></section>
+<section class="band cta" id="order"><div class="wrap">
+<div><h2>Apne rules ka EA banwana hai?</h2><p class="lead">Rules ka message bhejo, pehle scope aur qeemat tay hogi, phir poora .mq5 source code ke saath tested EA milega.</p></div>
+<div class="btns"><a class="btn" href="https://www.fiverr.com/qadirali77/develop-a-custom-mt5-expert-advisor-trading-bot-from-your-rules" rel="noopener">Order on Fiverr</a><a class="btn alt" href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Hire on Upwork</a></div>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap">
+<div><p><b class="brand">Strategy<span>To</span>Bot</b></p>
+<p>Free tools for traders who want their rules to run as a bot on MT5, and custom bot builds ordered through Fiverr or Upwork.</p>
+<p>Trading carries risk. These tools are for planning and education, not financial advice. No bot or strategy can promise a profit; test on a demo account first.</p></div>
+<div><p><b>Tools</b></p><ul>
+<li><a href="pine-script-to-mt5.html">Pine Script to MT5 check</a></li>
+<li><a href="telegram-signal-copier-mt5.html">Telegram signal tester</a></li>
+<li><a href="xauusd-lot-size-calculator.html">XAUUSD lot size calculator</a></li>
+<li><a href="tradingview-alerts-to-mt5.html">TradingView alerts to MT5</a></li>
+<li><a href="forex-lot-size-calculator.html">Forex lot size calculator</a></li>
+<li><a href="pip-value-calculator.html">Pip value calculator</a></li>
+<li><a href="xauusdm-contract-size.html">XAUUSDm contract size</a></li>
+<li><a href="mt5-ea-kaise-banwayein.html">MT5 EA guide (Roman Urdu)</a></li></ul></div>
+<div><p><b>Site</b></p><ul>
+<li><a href="about.html">About the developer</a></li>
+<li><a href="privacy.html">Privacy policy</a></li>
+<li><a href="https://www.fiverr.com/qadirali77" rel="noopener">Fiverr profile</a></li>
+<li><a href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Upwork profile</a></li></ul>
+<p>&copy; <span id="yr">2026</span> StrategyToBot</p></div>
+</div></footer>
+<script>{var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}</script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const ids = ['sym', 'tf', 'buy', 'sell', 'sl', 'tp', 'lot', 'hours', 'extra'];
+  const render = () => {
+    const v = {};
+    ids.forEach(id => { v[id] = $(id).value.trim(); });
+    $('msg').textContent =
+`I need a custom MT5 Expert Advisor with these rules:
+
+Symbol: ${v.sym || '-'}
+Timeframe: ${v.tf}
+Buy when: ${v.buy || '-'}
+Sell when: ${v.sell || '-'}
+Stop loss: ${v.sl || '-'}
+Take profit: ${v.tp || '-'}
+Lot size: ${v.lot || '-'}
+Trading hours: ${v.hours || '-'}
+Extra: ${v.extra || '-'}
+
+Please confirm the scope, price and delivery time. I need the full .mq5 source code.`;
+  };
+  $('f').addEventListener('input', render);
+  $('f').addEventListener('submit', e => e.preventDefault());
+  $('copy').addEventListener('click', () => {
+    navigator.clipboard.writeText($('msg').textContent).then(() => { $('copied').textContent = 'Copy ho gaya. Ab Fiverr ya Upwork par message mein paste karo.'; }, () => { $('copied').textContent = 'Copy nahi hua, upar wala text select karke copy karo.'; });
+  });
+  render();
+}
+</script>
+
+</body>
+</html>
