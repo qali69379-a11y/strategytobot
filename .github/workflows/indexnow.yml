@@ -1,0 +1,18 @@
+name: Submit pages to Bing (IndexNow)
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**']
+  workflow_dispatch:
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for GitHub Pages to publish
+        run: sleep 90
+      - name: Submit URLs
+        run: |
+          BASE=https://qali69379-a11y.github.io/strategytobot
+          curl -s -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{"host":"qali69379-a11y.github.io","key":"f1884dffb9d04153d24a639414b39372","keyLocation":"'$BASE'/f1884dffb9d04153d24a639414b39372.txt","urlList":["'$BASE'/","'$BASE'/pine-script-to-mt5.html","'$BASE'/telegram-signal-copier-mt5.html","'$BASE'/xauusd-lot-size-calculator.html","'$BASE'/tradingview-alerts-to-mt5.html","'$BASE'/about.html"]}'
