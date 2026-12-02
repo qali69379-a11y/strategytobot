@@ -1,0 +1,45 @@
+<section class="band"><div class="wrap">
+<h1>XAUUSD lot size calculator</h1>
+<p class="lead">Enter your balance, risk and stop loss. Get the gold lot size that loses exactly what you planned if the stop is hit.</p>
+<div class="tool" style="margin-top:20px">
+<form class="panel" id="f" novalidate>
+<div class="row2">
+<div class="field"><label for="bal">Account balance ($)</label><input id="bal" type="number" inputmode="decimal" min="0" step="any" value="1000"></div>
+<div class="field"><label for="risk">Risk per trade</label>
+<div style="display:flex;gap:8px"><input id="risk" type="number" inputmode="decimal" min="0" step="any" value="1" style="flex:1"><div class="seg" style="flex:none"><button type="button" id="m-pct" aria-pressed="true" style="padding:0 14px">%</button><button type="button" id="m-usd" aria-pressed="false" style="padding:0 14px">$</button></div></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="entry">Entry price</label><input id="entry" type="number" inputmode="decimal" step="any" value="4150.00"></div>
+<div class="field"><label for="sl">Stop loss price</label><input id="sl" type="number" inputmode="decimal" step="any" value="4145.00"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="rr">Reward : risk for TP</label><input id="rr" type="number" inputmode="decimal" min="0" step="0.5" value="2"></div>
+<div class="field"><label for="cs">Ounces per lot</label><input id="cs" type="number" inputmode="decimal" min="1" step="any" value="100"></div>
+</div>
+<p class="small" style="margin:0">Example values are filled in. Most brokers use 100 oz per lot on XAUUSD; check yours in MT5: Market Watch, right-click the symbol, Specification.</p>
+</form>
+<div class="result" aria-live="polite" id="out"></div>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap cols">
+<div class="prose">
+<h2>How the maths works</h2>
+<p><b>Lot size = risk in $ &divide; (stop distance in $ &times; ounces per lot)</b></p>
+<p>With 100 oz per lot, every $1 that gold moves is worth $100 on 1.00 lot, $10 on 0.10 lot and $1 on 0.01 lot. A $5 stop on 0.02 lots therefore loses $10.</p>
+<p>"Pips" on gold mean different things on different brokers: some count $0.10, some $0.01, some $1. This calculator uses the price distance in dollars, which is the same everywhere.</p>
+<p>The result is rounded down to the 0.01 lot step, so you never risk more than you set. If even 0.01 lot is too big for your stop, the calculator says so instead of rounding up.</p>
+</div>
+<div class="ur" lang="ur-Latn">
+<h2>Gold lot size kaise nikalein</h2>
+<p>Pehle tay karein ke ek trade mein kitna nuqsan bardasht kar sakte hain, jaise balance ka 1%. 1000 dollar balance par yeh 10 dollar banta hai.</p>
+<p>Phir dekhein ke entry se stop loss kitne dollar door hai. Entry 4150 aur SL 4145 ho to faasla 5 dollar hai.</p>
+<p>Formula: lot = 10 &divide; (5 &times; 100) = 0.02 lot. Yani 0.02 lot par SL lagne se sirf 10 dollar jayenge.</p>
+<p>Chhote account par agar 0.01 lot bhi zyada risk de raha ho to stop chhota karein ya trade chhor dein. Lot size barha kar recovery ki koshish account khatam karti hai.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap prose">
+<h2>Questions about gold lot size</h2>
+{FAQ}
+</div></section>

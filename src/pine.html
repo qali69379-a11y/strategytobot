@@ -1,0 +1,54 @@
+<section class="band"><div class="wrap">
+<h1>Pine Script to MT5: check your script before converting</h1>
+<p class="lead">Paste a TradingView strategy or indicator. The checker lists every feature that needs special care in MQL5 and gives a rough size for the job. It runs in your browser, so your code is never uploaded.</p>
+<div class="tool" style="margin-top:20px">
+<div class="panel">
+<label for="pine">Your Pine Script</label>
+<div class="chips"><button class="chip" type="button" data-ex="strategy">Example strategy</button><button class="chip" type="button" data-ex="indicator">Example indicator</button><button class="chip" type="button" id="clear">Clear</button></div>
+<textarea id="pine" wrap="off" spellcheck="false" autocomplete="off" aria-describedby="pine-note"></textarea>
+<p class="small" id="pine-note" style="margin-top:8px">The script loaded at the start is an example. Paste your own over it.</p>
+</div>
+<div class="result" aria-live="polite" id="out"></div>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap">
+<h2>What changes between Pine Script and MQL5</h2>
+<p class="lead">Same name, different maths: these are the places where a line-by-line translation compiles fine and then trades differently.</p>
+<div class="scroll" style="margin-top:16px"><table class="stack">
+<thead><tr><th>Pine Script</th><th>MQL5 in the EA</th><th>Watch out for</th></tr></thead>
+<tbody>
+<tr><td data-l="Pine"><code>ta.ema</code>, <code>ta.sma</code></td><td data-l="MQL5"><code>iMA</code> with MODE_EMA or MODE_SMA</td><td data-l="Watch">Read closed bars (shift 1) so signals do not flicker inside a candle.</td></tr>
+<tr><td data-l="Pine"><code>ta.atr</code></td><td data-l="MQL5">ATR coded with RMA smoothing</td><td data-l="Watch">The built-in <code>iATR</code> uses a simple average, so ATR stops drift from TradingView.</td></tr>
+<tr><td data-l="Pine"><code>ta.macd</code></td><td data-l="MQL5"><code>iMACD</code> plus an EMA signal line</td><td data-l="Watch">The MT5 MACD signal line is an SMA; crosses land on different bars.</td></tr>
+<tr><td data-l="Pine"><code>ta.crossover</code></td><td data-l="MQL5">Compare bar 1 with bar 2</td><td data-l="Watch">Decide if the EA acts at bar close or on every tick.</td></tr>
+<tr><td data-l="Pine"><code>request.security</code></td><td data-l="MQL5">Indicator handle on a second timeframe</td><td data-l="Watch">Use the last closed higher-timeframe bar, or live trades will not match.</td></tr>
+<tr><td data-l="Pine"><code>strategy.entry</code></td><td data-l="MQL5"><code>CTrade.Buy</code> / <code>CTrade.Sell</code></td><td data-l="Watch">Lot sizing, margin checks and the broker's symbol name are added.</td></tr>
+<tr><td data-l="Pine"><code>strategy.exit</code></td><td data-l="MQL5">SL/TP on the order, or <code>PositionModify</code></td><td data-l="Watch">Brokers set a minimum stop distance; too-tight stops are refused.</td></tr>
+<tr><td data-l="Pine"><code>alertcondition</code></td><td data-l="MQL5"><code>Alert()</code>, push or Telegram</td><td data-l="Watch">Telegram needs the URL allowed under Tools, Options, Expert Advisors.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div class="prose">
+<h2>Why AI converters get it wrong</h2>
+<p>Online converters and chat tools translate the words of a script, not its behaviour. A TradingView backtest runs once per closed bar; an EA runs on every tick. Functions with the same name compute differently, and some Pine features have no MQL5 version at all.</p>
+<p>The result usually compiles. The problem shows up later, when the EA takes trades your TradingView chart never showed. That is why every conversion is checked side by side against the original signals before delivery.</p>
+</div>
+<div class="prose">
+<h2>What a conversion includes</h2>
+<ul>
+<li>Entry and exit logic matched to your script</li>
+<li>Stop loss, take profit, trailing stop and breakeven</li>
+<li>Fixed lots or a percentage of risk per trade</li>
+<li>Session, time and spread filters</li>
+<li>Full .mq5 source code with adjustable inputs</li>
+<li>Tested in the MT5 Strategy Tester before delivery</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap prose">
+<h2>Questions about Pine Script conversion</h2>
+{FAQ}
+</div></section>

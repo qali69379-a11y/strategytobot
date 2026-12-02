@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradingView Alerts to MT5 Webhook | Free Alert Message Builder</title>
+<meta name="description" content="Connect TradingView alerts to MT5 with a webhook. Build the JSON alert message, learn the plan, 2FA and port rules, and avoid the mistakes that cost trades.">
+<link rel="canonical" href="https://qali69379-a11y.github.io/strategytobot/tradingview-alerts-to-mt5.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StrategyToBot">
+<meta property="og:title" content="TradingView Alerts to MT5 Webhook | Free Alert Message Builder">
+<meta property="og:description" content="Connect TradingView alerts to MT5 with a webhook. Build the JSON alert message, learn the plan, 2FA and port rules, and avoid the mistakes that cost trades.">
+<meta property="og:url" content="https://qali69379-a11y.github.io/strategytobot/tradingview-alerts-to-mt5.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1240e0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<!-- Google AdSense: paste the auto-ads script here after approval -->
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does TradingView send alerts to MT5 directly?", "acceptedAnswer": {"@type": "Answer", "text": "No. TradingView has no direct MT5 connection. A webhook server receives the alert and passes it to MT5 through an EA or a Python script."}}, {"@type": "Question", "name": "Do I need a paid TradingView plan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Webhook alerts are not on the free Basic plan; Essential or higher is needed, with two-factor authentication turned on."}}, {"@type": "Question", "name": "Which port can my webhook use?", "acceptedAnswer": {"@type": "Answer", "text": "Only port 80 or 443. TradingView rejects other ports and cancels a request if the server takes more than three seconds to answer."}}, {"@type": "Question", "name": "Can I run the bridge on my laptop?", "acceptedAnswer": {"@type": "Answer", "text": "For testing, yes. For live trading use a VPS that stays on, because a missed alert is a missed trade."}}, {"@type": "Question", "name": "How fast is the execution?", "acceptedAnswer": {"@type": "Answer", "text": "Usually around a second from alert to order, depending on TradingView's delivery, your server location and the broker."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Strategy<span>To</span>Bot</a>
+<nav class="nav" aria-label="Main"><a href="pine-script-to-mt5.html">Pine to MT5</a><a href="telegram-signal-copier-mt5.html">Signal copier</a><a href="xauusd-lot-size-calculator.html">Gold lot size</a><a href="tradingview-alerts-to-mt5.html" aria-current="page">Alerts to MT5</a><a href="index.html#hire">Hire</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<h1>TradingView alerts to MT5 with a webhook</h1>
+<p class="lead">Build the alert message your webhook bridge reads, then follow each link from a TradingView alert to an order on your MT5 account.</p>
+<div class="tool" style="margin-top:20px">
+<form class="panel" id="f" novalidate>
+<div class="field"><label for="pass">Passphrase</label><input id="pass" value="my-secret-123" autocomplete="off"></div>
+<div class="field"><label>Symbol</label><div class="seg" data-k="symbolMode"><button type="button" data-v="chart" aria-pressed="true">Chart symbol</button><button type="button" data-v="fixed" aria-pressed="false">Fixed</button></div></div>
+<div class="row2">
+<div class="field"><label for="sym">Fixed symbol</label><input id="sym" value="XAUUSD" autocomplete="off"></div>
+<div class="field"><label for="suffix">Broker suffix</label><input id="suffix" value="m" placeholder="m, .r or empty" autocomplete="off"></div>
+</div>
+<div class="field"><label>Action</label><div class="seg" data-k="actionMode"><button type="button" data-v="strategy" aria-pressed="true">From strategy</button><button type="button" data-v="buy" aria-pressed="false">Buy</button><button type="button" data-v="sell" aria-pressed="false">Sell</button><button type="button" data-v="close" aria-pressed="false">Close</button></div></div>
+<div class="field"><label>Volume</label><div class="seg" data-k="volMode"><button type="button" data-v="lots" aria-pressed="true">Fixed lots</button><button type="button" data-v="risk" aria-pressed="false">% risk</button><button type="button" data-v="strategy" aria-pressed="false">From strategy</button></div></div>
+<div class="row2">
+<div class="field"><label for="vol">Lots or risk %</label><input id="vol" type="number" inputmode="decimal" min="0" step="any" value="0.01"></div>
+<div class="field"><label for="comment">Comment</label><input id="comment" value="ema-cross" autocomplete="off"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="slp">Stop loss (points)</label><input id="slp" type="number" inputmode="numeric" min="0" value="500"></div>
+<div class="field"><label for="tpp">Take profit (points)</label><input id="tpp" type="number" inputmode="numeric" min="0" value="1000"></div>
+</div>
+<p class="small" style="margin:0">Example settings. On XAUUSD with 2 decimals, 1 point is $0.01, so 500 points is a $5 stop.</p>
+</form>
+<div class="result" aria-live="polite">
+<div><div class="k">Alert message</div><p style="margin:4px 0 0">Paste it into the alert's Message box, and your server address into Webhook URL.</p></div>
+<pre id="json"></pre>
+<div class="btns" style="margin-top:0"><button class="btn" type="button" id="copy">Copy message</button><a class="btn alt" href="https://www.fiverr.com/qadirali77/develop-a-custom-mt5-expert-advisor-trading-bot-from-your-rules" rel="noopener">Get the bridge built</a><a class="btn alt" href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Upwork</a></div>
+<p class="k" id="copied" style="margin:0"></p>
+<p class="k" style="margin:0">Words in double curly brackets are TradingView placeholders. TradingView fills them in when the alert fires; numbers stay unquoted so the message is valid JSON.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap">
+<h2>From alert to order, link by link</h2>
+<div class="grid4" style="margin-top:18px">
+<div class="panel"><h3>TradingView alert</h3><p>Needs a paid plan (Essential or higher) and two-factor authentication turned on, or the webhook field does not work.</p></div>
+<div class="panel"><h3>Webhook server</h3><p>Listens on port 80 or 443 only, over IPv4, and must answer within three seconds or TradingView cancels the request.</p></div>
+<div class="panel"><h3>MT5 terminal</h3><p>Runs all day on a Windows VPS with an EA or a Python script that turns the message into an order.</p></div>
+<div class="panel"><h3>Your broker</h3><p>Fills the order. The bridge maps symbol names, checks the passphrase and ignores duplicate alerts.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div class="prose">
+<h2>Mistakes that cost trades</h2>
+<ul>
+<li>Putting your broker password in the alert message. The message only needs a passphrase your server checks.</li>
+<li>Running the server on a home PC that sleeps or loses power.</li>
+<li>Using a port like 5000. TradingView refuses every port except 80 and 443.</li>
+<li>Forgetting the broker suffix, so XAUUSD orders fail on an account that trades XAUUSDm.</li>
+<li>No duplicate check, so one alert sent twice opens two trades.</li>
+</ul>
+</div>
+<div class="prose">
+<h2>What a custom bridge includes</h2>
+<ul>
+<li>Webhook receiver with passphrase and duplicate checks</li>
+<li>Order placement on MT5 with lot or % risk sizing</li>
+<li>SL/TP in points or prices, close and reverse commands</li>
+<li>Session filter and max trades per day</li>
+<li>Telegram alerts and a log of every alert and order</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap prose">
+<h2>Questions about TradingView to MT5</h2>
+<details><summary>Does TradingView send alerts to MT5 directly?</summary><p>No. TradingView has no direct MT5 connection. A webhook server receives the alert and passes it to MT5 through an EA or a Python script.</p></details>
+<details><summary>Do I need a paid TradingView plan?</summary><p>Yes. Webhook alerts are not on the free Basic plan; Essential or higher is needed, with two-factor authentication turned on.</p></details>
+<details><summary>Which port can my webhook use?</summary><p>Only port 80 or 443. TradingView rejects other ports and cancels a request if the server takes more than three seconds to answer.</p></details>
+<details><summary>Can I run the bridge on my laptop?</summary><p>For testing, yes. For live trading use a VPS that stays on, because a missed alert is a missed trade.</p></details>
+<details><summary>How fast is the execution?</summary><p>Usually around a second from alert to order, depending on TradingView&#x27;s delivery, your server location and the broker.</p></details>
+</div></section>
+<section class="band cta" id="order"><div class="wrap">
+<div><h2>Get your TradingView to MT5 bridge set up</h2><p class="lead">Tell us your strategy alerts and broker. The bridge is delivered with source code and a setup guide.</p></div>
+<div class="btns"><a class="btn" href="https://www.fiverr.com/qadirali77/develop-a-custom-mt5-expert-advisor-trading-bot-from-your-rules" rel="noopener">Order on Fiverr</a><a class="btn alt" href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Hire on Upwork</a></div>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap">
+<div><p><b class="brand">Strategy<span>To</span>Bot</b></p>
+<p>Free tools for traders who want their rules to run as a bot on MT5, and custom bot builds ordered through Fiverr or Upwork.</p>
+<p>Trading carries risk. These tools are for planning and education, not financial advice. No bot or strategy can promise a profit; test on a demo account first.</p></div>
+<div><p><b>Tools</b></p><ul>
+<li><a href="pine-script-to-mt5.html">Pine Script to MT5 check</a></li>
+<li><a href="telegram-signal-copier-mt5.html">Telegram signal tester</a></li>
+<li><a href="xauusd-lot-size-calculator.html">XAUUSD lot size calculator</a></li>
+<li><a href="tradingview-alerts-to-mt5.html">TradingView alerts to MT5</a></li></ul></div>
+<div><p><b>Site</b></p><ul>
+<li><a href="about.html">About the developer</a></li>
+<li><a href="privacy.html">Privacy policy</a></li>
+<li><a href="https://www.fiverr.com/qadirali77" rel="noopener">Fiverr profile</a></li>
+<li><a href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Upwork profile</a></li></ul>
+<p>&copy; <span id="yr">2026</span> StrategyToBot</p></div>
+</div></footer>
+<script>{var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}</script>
+<script src="assets/alert.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const st = { symbolMode: 'chart', actionMode: 'strategy', volMode: 'lots' };
+  const render = () => {
+    const am = st.actionMode;
+    $('json').textContent = AlertBuild.buildAlert({
+      pass: $('pass').value.trim(), symbolMode: st.symbolMode, symbol: $('sym').value.trim().toUpperCase(), suffix: $('suffix').value.trim(),
+      actionMode: am === 'strategy' ? 'strategy' : 'fixed', action: am, volMode: st.volMode, vol: $('vol').value,
+      sl: $('slp').value, tp: $('tpp').value, comment: $('comment').value.trim()
+    });
+    $('sym').disabled = st.symbolMode !== 'fixed';
+    $('vol').disabled = st.volMode === 'strategy';
+  };
+  document.querySelectorAll('.seg[data-k]').forEach(seg => seg.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    st[seg.dataset.k] = b.dataset.v;
+    seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    if (seg.dataset.k === 'volMode') $('vol').value = b.dataset.v === 'risk' ? 1 : 0.01;
+    render();
+  }));
+  $('f').addEventListener('input', render);
+  $('f').addEventListener('submit', e => e.preventDefault());
+  $('copy').addEventListener('click', () => {
+    navigator.clipboard.writeText($('json').textContent).then(() => { $('copied').textContent = 'Copied.'; }, () => { $('copied').textContent = 'Copy was blocked; select the text above instead.'; });
+  });
+  render();
+}
+</script>
+
+</body>
+</html>

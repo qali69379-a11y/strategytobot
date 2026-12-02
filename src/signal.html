@@ -1,0 +1,57 @@
+<section class="band"><div class="wrap">
+<h1>Telegram signal copier for MT5: test your signal format</h1>
+<p class="lead">Copiers fail when they cannot read a channel's message style. Paste a signal and see exactly what a copier would pick up, with risk-to-reward for every target.</p>
+<div class="tool" style="margin-top:20px">
+<div class="panel">
+<label for="sig">Signal message</label>
+<div class="chips" id="presets"></div>
+<textarea id="sig" spellcheck="false" style="min-height:170px"></textarea>
+<div class="row2" style="margin-top:14px">
+<div class="field"><label for="suffix">Broker symbol suffix</label><input id="suffix" value="m" placeholder="m, .r, _i or empty" autocomplete="off"></div>
+<div class="field"><label for="lots">Lots per signal</label><input id="lots" type="number" inputmode="decimal" min="0.01" step="0.01" value="0.01"></div>
+</div>
+<p class="small" style="margin:0">The messages above are example formats. Exness uses the suffix m, as in XAUUSDm; check yours in MT5 Market Watch.</p>
+</div>
+<div class="result" aria-live="polite" id="out"></div>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap">
+<h2>How a signal copier moves a trade</h2>
+<p class="lead">Four links, and a copier is only as reliable as the weakest one.</p>
+<div class="grid4" style="margin-top:18px">
+<div class="panel"><h3>Telegram channel</h3><p>The provider posts a message. Formats differ by channel, and edits or replies come later.</p></div>
+<div class="panel"><h3>Reader</h3><p>A small app logs in with your Telegram account through the official API and reads new messages.</p></div>
+<div class="panel"><h3>Parser and rules</h3><p>Turns text into side, symbol, entry, SL and TPs, then applies your lot size, limits and filters.</p></div>
+<div class="panel"><h3>MT5 EA</h3><p>Places the order on your broker, moves SL to breakeven, closes partials and logs every action.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div class="prose">
+<h2>Why ready-made copiers break</h2>
+<ul>
+<li>The channel writes "Gold buy now" and the copier expects "BUY XAUUSD".</li>
+<li>Follow-up messages like "TP1 hit, move SL to entry" are not linked to the open trade.</li>
+<li>Your broker names the symbol XAUUSDm or XAUUSD.r, and orders are refused.</li>
+<li>Entry zones such as 4150 - 4147 are read as one price, or not at all.</li>
+<li>Some channels post signals as images, which text parsers cannot read.</li>
+</ul>
+</div>
+<div class="prose">
+<h2>What a custom copier adds</h2>
+<ul>
+<li>A parser written for your channels' exact formats</li>
+<li>Fixed lots or a percentage of risk per signal</li>
+<li>Max open trades and a daily loss limit</li>
+<li>Partial closes at TP1 and TP2, breakeven on command</li>
+<li>Telegram alerts and a log of every message and order</li>
+</ul>
+<p class="small">A copier copies the channel's losing trades as faithfully as its winners. Test on a demo account first.</p>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap prose">
+<h2>Questions about Telegram signal copiers</h2>
+{FAQ}
+</div></section>

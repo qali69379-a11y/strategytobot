@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pine Script to MT5 EA Converter Check | Free TradingView to MQL5 Tool</title>
+<meta name="description" content="Paste your TradingView Pine Script and see which features need care when converting to an MT5 Expert Advisor in MQL5. Free, runs in your browser.">
+<link rel="canonical" href="https://qali69379-a11y.github.io/strategytobot/pine-script-to-mt5.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StrategyToBot">
+<meta property="og:title" content="Pine Script to MT5 EA Converter Check | Free TradingView to MQL5 Tool">
+<meta property="og:description" content="Paste your TradingView Pine Script and see which features need care when converting to an MT5 Expert Advisor in MQL5. Free, runs in your browser.">
+<meta property="og:url" content="https://qali69379-a11y.github.io/strategytobot/pine-script-to-mt5.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1240e0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<!-- Google AdSense: paste the auto-ads script here after approval -->
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I convert Pine Script to MQL5 automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Automatic converters translate the syntax but not the behaviour. They miss bar timing, functions that calculate differently such as ATR and MACD, and request.security. Expect to review and fix the output."}}, {"@type": "Question", "name": "Will the MT5 EA match my TradingView backtest exactly?", "acceptedAnswer": {"@type": "Answer", "text": "Close, but rarely trade for trade. Spreads, broker data, tick timing and repainting features in the script all cause differences. A good conversion checks the signals side by side on the same dates."}}, {"@type": "Question", "name": "Can an indicator be turned into an EA?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, once the exact rules for entry, exit, stop loss and lot size are written down. An indicator only draws signals; the EA needs to know what to do with them."}}, {"@type": "Question", "name": "What should I send to get a quote?", "acceptedAnswer": {"@type": "Answer", "text": "The full Pine Script, the symbol and timeframe you trade, your broker, and how you want lots and stops set."}}, {"@type": "Question", "name": "How long does a conversion take?", "acceptedAnswer": {"@type": "Answer", "text": "A simple strategy is usually a few days. Scripts with multiple timeframes, arrays or libraries take longer; the checker's size gives a first idea."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Strategy<span>To</span>Bot</a>
+<nav class="nav" aria-label="Main"><a href="pine-script-to-mt5.html" aria-current="page">Pine to MT5</a><a href="telegram-signal-copier-mt5.html">Signal copier</a><a href="xauusd-lot-size-calculator.html">Gold lot size</a><a href="tradingview-alerts-to-mt5.html">Alerts to MT5</a><a href="index.html#hire">Hire</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<h1>Pine Script to MT5: check your script before converting</h1>
+<p class="lead">Paste a TradingView strategy or indicator. The checker lists every feature that needs special care in MQL5 and gives a rough size for the job. It runs in your browser, so your code is never uploaded.</p>
+<div class="tool" style="margin-top:20px">
+<div class="panel">
+<label for="pine">Your Pine Script</label>
+<div class="chips"><button class="chip" type="button" data-ex="strategy">Example strategy</button><button class="chip" type="button" data-ex="indicator">Example indicator</button><button class="chip" type="button" id="clear">Clear</button></div>
+<textarea id="pine" wrap="off" spellcheck="false" autocomplete="off" aria-describedby="pine-note"></textarea>
+<p class="small" id="pine-note" style="margin-top:8px">The script loaded at the start is an example. Paste your own over it.</p>
+</div>
+<div class="result" aria-live="polite" id="out"></div>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap">
+<h2>What changes between Pine Script and MQL5</h2>
+<p class="lead">Same name, different maths: these are the places where a line-by-line translation compiles fine and then trades differently.</p>
+<div class="scroll" style="margin-top:16px"><table class="stack">
+<thead><tr><th>Pine Script</th><th>MQL5 in the EA</th><th>Watch out for</th></tr></thead>
+<tbody>
+<tr><td data-l="Pine"><code>ta.ema</code>, <code>ta.sma</code></td><td data-l="MQL5"><code>iMA</code> with MODE_EMA or MODE_SMA</td><td data-l="Watch">Read closed bars (shift 1) so signals do not flicker inside a candle.</td></tr>
+<tr><td data-l="Pine"><code>ta.atr</code></td><td data-l="MQL5">ATR coded with RMA smoothing</td><td data-l="Watch">The built-in <code>iATR</code> uses a simple average, so ATR stops drift from TradingView.</td></tr>
+<tr><td data-l="Pine"><code>ta.macd</code></td><td data-l="MQL5"><code>iMACD</code> plus an EMA signal line</td><td data-l="Watch">The MT5 MACD signal line is an SMA; crosses land on different bars.</td></tr>
+<tr><td data-l="Pine"><code>ta.crossover</code></td><td data-l="MQL5">Compare bar 1 with bar 2</td><td data-l="Watch">Decide if the EA acts at bar close or on every tick.</td></tr>
+<tr><td data-l="Pine"><code>request.security</code></td><td data-l="MQL5">Indicator handle on a second timeframe</td><td data-l="Watch">Use the last closed higher-timeframe bar, or live trades will not match.</td></tr>
+<tr><td data-l="Pine"><code>strategy.entry</code></td><td data-l="MQL5"><code>CTrade.Buy</code> / <code>CTrade.Sell</code></td><td data-l="Watch">Lot sizing, margin checks and the broker's symbol name are added.</td></tr>
+<tr><td data-l="Pine"><code>strategy.exit</code></td><td data-l="MQL5">SL/TP on the order, or <code>PositionModify</code></td><td data-l="Watch">Brokers set a minimum stop distance; too-tight stops are refused.</td></tr>
+<tr><td data-l="Pine"><code>alertcondition</code></td><td data-l="MQL5"><code>Alert()</code>, push or Telegram</td><td data-l="Watch">Telegram needs the URL allowed under Tools, Options, Expert Advisors.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div class="prose">
+<h2>Why AI converters get it wrong</h2>
+<p>Online converters and chat tools translate the words of a script, not its behaviour. A TradingView backtest runs once per closed bar; an EA runs on every tick. Functions with the same name compute differently, and some Pine features have no MQL5 version at all.</p>
+<p>The result usually compiles. The problem shows up later, when the EA takes trades your TradingView chart never showed. That is why every conversion is checked side by side against the original signals before delivery.</p>
+</div>
+<div class="prose">
+<h2>What a conversion includes</h2>
+<ul>
+<li>Entry and exit logic matched to your script</li>
+<li>Stop loss, take profit, trailing stop and breakeven</li>
+<li>Fixed lots or a percentage of risk per trade</li>
+<li>Session, time and spread filters</li>
+<li>Full .mq5 source code with adjustable inputs</li>
+<li>Tested in the MT5 Strategy Tester before delivery</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap prose">
+<h2>Questions about Pine Script conversion</h2>
+<details><summary>Can I convert Pine Script to MQL5 automatically?</summary><p>Automatic converters translate the syntax but not the behaviour. They miss bar timing, functions that calculate differently such as ATR and MACD, and request.security. Expect to review and fix the output.</p></details>
+<details><summary>Will the MT5 EA match my TradingView backtest exactly?</summary><p>Close, but rarely trade for trade. Spreads, broker data, tick timing and repainting features in the script all cause differences. A good conversion checks the signals side by side on the same dates.</p></details>
+<details><summary>Can an indicator be turned into an EA?</summary><p>Yes, once the exact rules for entry, exit, stop loss and lot size are written down. An indicator only draws signals; the EA needs to know what to do with them.</p></details>
+<details><summary>What should I send to get a quote?</summary><p>The full Pine Script, the symbol and timeframe you trade, your broker, and how you want lots and stops set.</p></details>
+<details><summary>How long does a conversion take?</summary><p>A simple strategy is usually a few days. Scripts with multiple timeframes, arrays or libraries take longer; the checker&#x27;s size gives a first idea.</p></details>
+</div></section>
+<section class="band cta" id="order"><div class="wrap">
+<div><h2>Turn the script into a tested MT5 EA</h2><p class="lead">Send the script in a message first. You get a fixed price and full .mq5 source code.</p></div>
+<div class="btns"><a class="btn" href="https://www.fiverr.com/qadirali77/develop-a-custom-mt5-expert-advisor-trading-bot-from-your-rules" rel="noopener">Order on Fiverr</a><a class="btn alt" href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Hire on Upwork</a></div>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap">
+<div><p><b class="brand">Strategy<span>To</span>Bot</b></p>
+<p>Free tools for traders who want their rules to run as a bot on MT5, and custom bot builds ordered through Fiverr or Upwork.</p>
+<p>Trading carries risk. These tools are for planning and education, not financial advice. No bot or strategy can promise a profit; test on a demo account first.</p></div>
+<div><p><b>Tools</b></p><ul>
+<li><a href="pine-script-to-mt5.html">Pine Script to MT5 check</a></li>
+<li><a href="telegram-signal-copier-mt5.html">Telegram signal tester</a></li>
+<li><a href="xauusd-lot-size-calculator.html">XAUUSD lot size calculator</a></li>
+<li><a href="tradingview-alerts-to-mt5.html">TradingView alerts to MT5</a></li></ul></div>
+<div><p><b>Site</b></p><ul>
+<li><a href="about.html">About the developer</a></li>
+<li><a href="privacy.html">Privacy policy</a></li>
+<li><a href="https://www.fiverr.com/qadirali77" rel="noopener">Fiverr profile</a></li>
+<li><a href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Upwork profile</a></li></ul>
+<p>&copy; <span id="yr">2026</span> StrategyToBot</p></div>
+</div></footer>
+<script>{var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}</script>
+<script src="assets/pine-check.js"></script>
+<script>
+{
+  const EX = {
+    strategy: `//@version=5
+strategy("EMA trend + RSI filter", overlay=true)
+fastLen = input.int(50, "Fast EMA")
+slowLen = input.int(200, "Slow EMA")
+rsiLen  = input.int(14, "RSI length")
+atrMult = input.float(1.5, "ATR stop x")
+sess    = input.session("0800-1700", "Trading hours")
+
+fast = ta.ema(close, fastLen)
+slow = ta.ema(close, slowLen)
+rsi  = ta.rsi(close, rsiLen)
+atr  = ta.atr(14)
+htf  = request.security(syminfo.tickerid, "240", ta.ema(close, 50))
+inSess = not na(time(timeframe.period, sess))
+
+longOk  = ta.crossover(fast, slow) and rsi > 50 and close > htf and inSess
+shortOk = ta.crossunder(fast, slow) and rsi < 50 and close < htf and inSess
+
+if longOk
+    strategy.entry("L", strategy.long)
+    strategy.exit("XL", "L", stop=close - atr*atrMult, limit=close + atr*atrMult*2)
+if shortOk
+    strategy.entry("S", strategy.short)
+    strategy.exit("XS", "S", stop=close + atr*atrMult, limit=close - atr*atrMult*2)
+
+alertcondition(longOk, "Long", "EMA cross long")`,
+    indicator: `//@version=5
+indicator("Pivot breakout signals", overlay=true)
+len = input.int(5, "Pivot length")
+var float lastHigh = na
+ph = ta.pivothigh(high, len, len)
+if not na(ph)
+    lastHigh := ph
+st = ta.supertrend(3, 10)
+buy = ta.crossover(close, lastHigh) and close > ta.vwap
+plotshape(buy, style=shape.triangleup, location=location.belowbar)
+label.new(bar_index, high, "BO")
+alertcondition(buy, "Breakout", "Price broke the last pivot high")`
+  };
+  const FIVERR = 'https://www.fiverr.com/qadirali77/develop-a-custom-mt5-expert-advisor-trading-bot-from-your-rules', UPWORK = 'https://www.upwork.com/freelancers/~0171de03e2a18777f2';
+  const ta = document.getElementById('pine'), out = document.getElementById('out');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const tagFor = w => w >= 2 ? '<span class="tag t-hard">Needs care</span>' : (w === 1 ? '<span class="tag t-mid">Hand-coded</span>' : '<span class="tag t-ok">Direct</span>');
+  let last = null;
+  const render = () => {
+    const r = PineCheck.checkPine(ta.value);
+    last = r;
+    if (!r) {
+      out.innerHTML = '<div class="k">Conversion size</div><div class="fig-num">&ndash;</div><p>Paste a Pine Script on the left, or load an example, to see the check.</p>';
+      return;
+    }
+    const pct = Math.min(100, Math.round(r.score / 14 * 100));
+    const pk = r.pack;
+    const price = pk.to ? `$${pk.price}&ndash;$${pk.to}` : `$${pk.price}${pk.plus ? '+' : ''}`;
+    out.innerHTML = `
+      <div><div class="k">Conversion size</div><div class="fig-num">${r.level}<small>score ${r.score}</small></div></div>
+      <div class="meter" role="img" aria-label="Complexity ${pct} percent"><i style="width:${Math.max(6, pct)}%"></i></div>
+      <div class="stats">
+        <div class="stat"><b>${r.ver ? 'v' + r.ver : '?'}</b><span>Pine version</span></div>
+        <div class="stat"><b>${esc(r.kind)}</b><span>Script type</span></div>
+        <div class="stat"><b>${r.lines}</b><span>Code lines</span></div>
+        <div class="stat"><b>${r.inputs}</b><span>Inputs</span></div>
+      </div>
+      <ul class="finds">${r.found.map(f => `<li><b>${esc(f.label)}</b>${tagFor(f.w)}<span class="to">MT5: ${esc(f.mt5)}</span>${f.note ? `<span class="note">${esc(f.note)}</span>` : ''}</li>`).join('') || '<li><b>Only basic logic found</b><span class="tag t-ok">Direct</span></li>'}</ul>
+      <p style="margin:0">Usual package: <b>${esc(pk.name)}</b>, from <b>${price}</b> on Fiverr. Final price after the script is reviewed.</p>
+      <div class="btns" style="margin-top:0"><button class="btn" type="button" id="copy">Copy summary for your message</button><a class="btn alt" href="$https://www.fiverr.com/qadirali77" rel="noopener">Order on Fiverr</a><a class="btn alt" href="$https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Upwork</a></div>
+      <p class="k" id="copied" style="margin:0"></p>`;
+  };
+  out.addEventListener('click', e => {
+    if (e.target.id !== 'copy' || !last) return;
+    const msg = document.getElementById('copied');
+    navigator.clipboard.writeText(PineCheck.summary(last)).then(() => { msg.textContent = 'Copied. Paste it in your Fiverr or Upwork message with the script.'; }, () => { msg.textContent = PineCheck.summary(last); });
+  });
+  document.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => { ta.value = EX[b.dataset.ex]; render(); }));
+  document.getElementById('clear').addEventListener('click', () => { ta.value = ''; render(); ta.focus(); });
+  let t;
+  ta.addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 250); });
+  ta.value = EX.strategy;
+  render();
+}
+</script>
+
+</body>
+</html>

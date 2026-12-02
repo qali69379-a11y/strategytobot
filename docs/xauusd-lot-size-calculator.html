@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XAUUSD Lot Size Calculator | Gold Position Size by Risk %</title>
+<meta name="description" content="Free gold lot size calculator for MT5 and MT4. Enter balance, risk % and stop loss to get the exact XAUUSD lot size, take profit and a table for other stop sizes.">
+<link rel="canonical" href="https://qali69379-a11y.github.io/strategytobot/xauusd-lot-size-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StrategyToBot">
+<meta property="og:title" content="XAUUSD Lot Size Calculator | Gold Position Size by Risk %">
+<meta property="og:description" content="Free gold lot size calculator for MT5 and MT4. Enter balance, risk % and stop loss to get the exact XAUUSD lot size, take profit and a table for other stop sizes.">
+<meta property="og:url" content="https://qali69379-a11y.github.io/strategytobot/xauusd-lot-size-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1240e0">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<!-- Google AdSense: paste the auto-ads script here after approval -->
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is 1 pip on gold?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the broker's definition of a pip. In dollars it is simple: with 100 oz per lot, a $1 move is $100 on 1.00 lot and $1 on 0.01 lot."}}, {"@type": "Question", "name": "What lot size should I use on a $100 account?", "acceptedAnswer": {"@type": "Answer", "text": "At 1% risk you can lose $1 per trade. That allows a $1 stop on 0.01 lot. Wider stops need more risk or no trade."}}, {"@type": "Question", "name": "Is the contract size always 100 oz?", "acceptedAnswer": {"@type": "Answer", "text": "Most brokers use 100 oz per standard lot on XAUUSD, but some accounts differ. Check the symbol's Specification window in MT5."}}, {"@type": "Question", "name": "Why is the lot rounded down?", "acceptedAnswer": {"@type": "Answer", "text": "So the loss at your stop never exceeds the risk you chose. Rounding up would quietly risk more."}}, {"@type": "Question", "name": "Does this work for silver or other symbols?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you change the ounces or units per lot to the symbol's contract size."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Strategy<span>To</span>Bot</a>
+<nav class="nav" aria-label="Main"><a href="pine-script-to-mt5.html">Pine to MT5</a><a href="telegram-signal-copier-mt5.html">Signal copier</a><a href="xauusd-lot-size-calculator.html" aria-current="page">Gold lot size</a><a href="tradingview-alerts-to-mt5.html">Alerts to MT5</a><a href="index.html#hire">Hire</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<h1>XAUUSD lot size calculator</h1>
+<p class="lead">Enter your balance, risk and stop loss. Get the gold lot size that loses exactly what you planned if the stop is hit.</p>
+<div class="tool" style="margin-top:20px">
+<form class="panel" id="f" novalidate>
+<div class="row2">
+<div class="field"><label for="bal">Account balance ($)</label><input id="bal" type="number" inputmode="decimal" min="0" step="any" value="1000"></div>
+<div class="field"><label for="risk">Risk per trade</label>
+<div style="display:flex;gap:8px"><input id="risk" type="number" inputmode="decimal" min="0" step="any" value="1" style="flex:1"><div class="seg" style="flex:none"><button type="button" id="m-pct" aria-pressed="true" style="padding:0 14px">%</button><button type="button" id="m-usd" aria-pressed="false" style="padding:0 14px">$</button></div></div></div>
+</div>
+<div class="row2">
+<div class="field"><label for="entry">Entry price</label><input id="entry" type="number" inputmode="decimal" step="any" value="4150.00"></div>
+<div class="field"><label for="sl">Stop loss price</label><input id="sl" type="number" inputmode="decimal" step="any" value="4145.00"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="rr">Reward : risk for TP</label><input id="rr" type="number" inputmode="decimal" min="0" step="0.5" value="2"></div>
+<div class="field"><label for="cs">Ounces per lot</label><input id="cs" type="number" inputmode="decimal" min="1" step="any" value="100"></div>
+</div>
+<p class="small" style="margin:0">Example values are filled in. Most brokers use 100 oz per lot on XAUUSD; check yours in MT5: Market Watch, right-click the symbol, Specification.</p>
+</form>
+<div class="result" aria-live="polite" id="out"></div>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap cols">
+<div class="prose">
+<h2>How the maths works</h2>
+<p><b>Lot size = risk in $ &divide; (stop distance in $ &times; ounces per lot)</b></p>
+<p>With 100 oz per lot, every $1 that gold moves is worth $100 on 1.00 lot, $10 on 0.10 lot and $1 on 0.01 lot. A $5 stop on 0.02 lots therefore loses $10.</p>
+<p>"Pips" on gold mean different things on different brokers: some count $0.10, some $0.01, some $1. This calculator uses the price distance in dollars, which is the same everywhere.</p>
+<p>The result is rounded down to the 0.01 lot step, so you never risk more than you set. If even 0.01 lot is too big for your stop, the calculator says so instead of rounding up.</p>
+</div>
+<div class="ur" lang="ur-Latn">
+<h2>Gold lot size kaise nikalein</h2>
+<p>Pehle tay karein ke ek trade mein kitna nuqsan bardasht kar sakte hain, jaise balance ka 1%. 1000 dollar balance par yeh 10 dollar banta hai.</p>
+<p>Phir dekhein ke entry se stop loss kitne dollar door hai. Entry 4150 aur SL 4145 ho to faasla 5 dollar hai.</p>
+<p>Formula: lot = 10 &divide; (5 &times; 100) = 0.02 lot. Yani 0.02 lot par SL lagne se sirf 10 dollar jayenge.</p>
+<p>Chhote account par agar 0.01 lot bhi zyada risk de raha ho to stop chhota karein ya trade chhor dein. Lot size barha kar recovery ki koshish account khatam karti hai.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap prose">
+<h2>Questions about gold lot size</h2>
+<details><summary>How much is 1 pip on gold?</summary><p>It depends on the broker&#x27;s definition of a pip. In dollars it is simple: with 100 oz per lot, a $1 move is $100 on 1.00 lot and $1 on 0.01 lot.</p></details>
+<details><summary>What lot size should I use on a $100 account?</summary><p>At 1% risk you can lose $1 per trade. That allows a $1 stop on 0.01 lot. Wider stops need more risk or no trade.</p></details>
+<details><summary>Is the contract size always 100 oz?</summary><p>Most brokers use 100 oz per standard lot on XAUUSD, but some accounts differ. Check the symbol&#x27;s Specification window in MT5.</p></details>
+<details><summary>Why is the lot rounded down?</summary><p>So the loss at your stop never exceeds the risk you chose. Rounding up would quietly risk more.</p></details>
+<details><summary>Does this work for silver or other symbols?</summary><p>Yes, if you change the ounces or units per lot to the symbol&#x27;s contract size.</p></details>
+</div></section>
+<section class="band cta" id="order"><div class="wrap">
+<div><h2>Want this risk rule inside your EA?</h2><p class="lead">Percentage risk per trade is built into every custom MT5 EA, so lot size is calculated on every trade automatically.</p></div>
+<div class="btns"><a class="btn" href="https://www.fiverr.com/qadirali77/develop-a-custom-mt5-expert-advisor-trading-bot-from-your-rules" rel="noopener">Order on Fiverr</a><a class="btn alt" href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Hire on Upwork</a></div>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap">
+<div><p><b class="brand">Strategy<span>To</span>Bot</b></p>
+<p>Free tools for traders who want their rules to run as a bot on MT5, and custom bot builds ordered through Fiverr or Upwork.</p>
+<p>Trading carries risk. These tools are for planning and education, not financial advice. No bot or strategy can promise a profit; test on a demo account first.</p></div>
+<div><p><b>Tools</b></p><ul>
+<li><a href="pine-script-to-mt5.html">Pine Script to MT5 check</a></li>
+<li><a href="telegram-signal-copier-mt5.html">Telegram signal tester</a></li>
+<li><a href="xauusd-lot-size-calculator.html">XAUUSD lot size calculator</a></li>
+<li><a href="tradingview-alerts-to-mt5.html">TradingView alerts to MT5</a></li></ul></div>
+<div><p><b>Site</b></p><ul>
+<li><a href="about.html">About the developer</a></li>
+<li><a href="privacy.html">Privacy policy</a></li>
+<li><a href="https://www.fiverr.com/qadirali77" rel="noopener">Fiverr profile</a></li>
+<li><a href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Upwork profile</a></li></ul>
+<p>&copy; <span id="yr">2026</span> StrategyToBot</p></div>
+</div></footer>
+<script>{var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}</script>
+<script src="assets/lot.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const out = $('out');
+  let mode = 'pct';
+  const money = x => '$' + Number(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const setMode = m => { mode = m; $('m-pct').setAttribute('aria-pressed', m === 'pct'); $('m-usd').setAttribute('aria-pressed', m === 'usd'); render(); };
+  $('m-pct').addEventListener('click', () => setMode('pct'));
+  $('m-usd').addEventListener('click', () => setMode('usd'));
+  $('f').addEventListener('submit', e => e.preventDefault());
+  const render = () => {
+    const o = { balance: $('bal').value, mode, risk: $('risk').value, entry: $('entry').value, sl: $('sl').value, contract: $('cs').value, step: 0.01, minLot: 0.01, rr: $('rr').value };
+    const r = LotCalc.lotSize(o);
+    if (!r) { out.innerHTML = '<div class="k">Lot size</div><div class="fig-num">&ndash;</div><p>Fill in balance, risk, entry and a stop loss different from the entry.</p>'; return; }
+    const tbl = LotCalc.table(o, [1, 2, 3, 5, 8, 10, 15, 20]);
+    const sideCol = r.dir === 'BUY' ? '#3fd99a' : '#ff8f9b';
+    out.innerHTML = `
+      <div><div class="k">Lot size</div><div class="fig-num">${r.tooSmall ? '0.00' : r.lots.toFixed(2)}<small>lots</small></div>
+      <p style="margin:8px 0 0"><b style="color:${sideCol}">${r.dir === 'BUY' ? 'Buy' : 'Sell'}</b> &middot; you lose <b>${money(r.tooSmall ? 0 : r.actualRisk)}</b> if the stop is hit (planned ${money(r.riskUsd)})</p></div>
+      ${r.tooSmall ? `<p style="margin:0;color:#ffb54a"><b>Too small for this stop.</b> Even 0.01 lot would risk ${money(r.minLotRisk)}. Use a closer stop, a bigger risk, or skip the trade.</p>` : ''}
+      <div class="stats">
+        <div class="stat"><b>${money(r.dist)}</b><span>Stop distance</span></div>
+        <div class="stat"><b>${money(r.perMicro)}</b><span>Per $1 move, 0.01 lot</span></div>
+        <div class="stat"><b>${r.tp != null ? r.tp.toFixed(2) : '&ndash;'}</b><span>Take profit</span></div>
+        <div class="stat"><b>${r.reward != null && !r.tooSmall ? money(r.reward) : '&ndash;'}</b><span>Profit at TP</span></div>
+      </div>
+      <div><div class="k" style="margin-bottom:6px">Same risk, other stop sizes</div>
+      <div class="scroll"><table style="color:#e9ecf6"><thead><tr><th style="color:#a9b3d6">Stop distance</th><th class="n" style="color:#a9b3d6">Lots</th></tr></thead><tbody>
+      ${tbl.map(x => `<tr><td style="border-color:rgba(255,255,255,.1)">${money(x.dist)}</td><td class="n" style="border-color:rgba(255,255,255,.1)">${x.tooSmall ? 'too small' : x.lots.toFixed(2)}</td></tr>`).join('')}
+      </tbody></table></div></div>`;
+  };
+  let t;
+  ['bal', 'risk', 'entry', 'sl', 'rr', 'cs'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 120); }));
+  render();
+}
+</script>
+
+</body>
+</html>

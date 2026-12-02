@@ -1,0 +1,70 @@
+<section class="band"><div class="wrap">
+<h1>TradingView alerts to MT5 with a webhook</h1>
+<p class="lead">Build the alert message your webhook bridge reads, then follow each link from a TradingView alert to an order on your MT5 account.</p>
+<div class="tool" style="margin-top:20px">
+<form class="panel" id="f" novalidate>
+<div class="field"><label for="pass">Passphrase</label><input id="pass" value="my-secret-123" autocomplete="off"></div>
+<div class="field"><label>Symbol</label><div class="seg" data-k="symbolMode"><button type="button" data-v="chart" aria-pressed="true">Chart symbol</button><button type="button" data-v="fixed" aria-pressed="false">Fixed</button></div></div>
+<div class="row2">
+<div class="field"><label for="sym">Fixed symbol</label><input id="sym" value="XAUUSD" autocomplete="off"></div>
+<div class="field"><label for="suffix">Broker suffix</label><input id="suffix" value="m" placeholder="m, .r or empty" autocomplete="off"></div>
+</div>
+<div class="field"><label>Action</label><div class="seg" data-k="actionMode"><button type="button" data-v="strategy" aria-pressed="true">From strategy</button><button type="button" data-v="buy" aria-pressed="false">Buy</button><button type="button" data-v="sell" aria-pressed="false">Sell</button><button type="button" data-v="close" aria-pressed="false">Close</button></div></div>
+<div class="field"><label>Volume</label><div class="seg" data-k="volMode"><button type="button" data-v="lots" aria-pressed="true">Fixed lots</button><button type="button" data-v="risk" aria-pressed="false">% risk</button><button type="button" data-v="strategy" aria-pressed="false">From strategy</button></div></div>
+<div class="row2">
+<div class="field"><label for="vol">Lots or risk %</label><input id="vol" type="number" inputmode="decimal" min="0" step="any" value="0.01"></div>
+<div class="field"><label for="comment">Comment</label><input id="comment" value="ema-cross" autocomplete="off"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="slp">Stop loss (points)</label><input id="slp" type="number" inputmode="numeric" min="0" value="500"></div>
+<div class="field"><label for="tpp">Take profit (points)</label><input id="tpp" type="number" inputmode="numeric" min="0" value="1000"></div>
+</div>
+<p class="small" style="margin:0">Example settings. On XAUUSD with 2 decimals, 1 point is $0.01, so 500 points is a $5 stop.</p>
+</form>
+<div class="result" aria-live="polite">
+<div><div class="k">Alert message</div><p style="margin:4px 0 0">Paste it into the alert's Message box, and your server address into Webhook URL.</p></div>
+<pre id="json"></pre>
+<div class="btns" style="margin-top:0"><button class="btn" type="button" id="copy">Copy message</button><a class="btn alt" href="{FIVERR_EA}" rel="noopener">Get the bridge built</a><a class="btn alt" href="{UPWORK}" rel="noopener">Upwork</a></div>
+<p class="k" id="copied" style="margin:0"></p>
+<p class="k" style="margin:0">Words in double curly brackets are TradingView placeholders. TradingView fills them in when the alert fires; numbers stay unquoted so the message is valid JSON.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap">
+<h2>From alert to order, link by link</h2>
+<div class="grid4" style="margin-top:18px">
+<div class="panel"><h3>TradingView alert</h3><p>Needs a paid plan (Essential or higher) and two-factor authentication turned on, or the webhook field does not work.</p></div>
+<div class="panel"><h3>Webhook server</h3><p>Listens on port 80 or 443 only, over IPv4, and must answer within three seconds or TradingView cancels the request.</p></div>
+<div class="panel"><h3>MT5 terminal</h3><p>Runs all day on a Windows VPS with an EA or a Python script that turns the message into an order.</p></div>
+<div class="panel"><h3>Your broker</h3><p>Fills the order. The bridge maps symbol names, checks the passphrase and ignores duplicate alerts.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div class="prose">
+<h2>Mistakes that cost trades</h2>
+<ul>
+<li>Putting your broker password in the alert message. The message only needs a passphrase your server checks.</li>
+<li>Running the server on a home PC that sleeps or loses power.</li>
+<li>Using a port like 5000. TradingView refuses every port except 80 and 443.</li>
+<li>Forgetting the broker suffix, so XAUUSD orders fail on an account that trades XAUUSDm.</li>
+<li>No duplicate check, so one alert sent twice opens two trades.</li>
+</ul>
+</div>
+<div class="prose">
+<h2>What a custom bridge includes</h2>
+<ul>
+<li>Webhook receiver with passphrase and duplicate checks</li>
+<li>Order placement on MT5 with lot or % risk sizing</li>
+<li>SL/TP in points or prices, close and reverse commands</li>
+<li>Session filter and max trades per day</li>
+<li>Telegram alerts and a log of every alert and order</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap prose">
+<h2>Questions about TradingView to MT5</h2>
+{FAQ}
+</div></section>

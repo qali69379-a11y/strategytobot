@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://qali69379-a11y.github.io/strategytobot/sitemap.xml

@@ -1,0 +1,182 @@
+[
+ {
+  "slug": "index.html",
+  "body": "home.html",
+  "scripts": "home.js",
+  "prio": "1.0",
+  "title": "StrategyToBot: Pine Script to MT5 EA, Signal Copier and Gold Tools",
+  "desc": "Free tools to check Pine Script for MT5 conversion, test Telegram signal formats and size XAUUSD trades. Custom MT5 EAs and trading bots built via Fiverr and Upwork.",
+  "faqs": [
+   [
+    "Can every Pine Script become an MT5 EA?",
+    "Most can. Features like request.security, lookahead repainting, Heikin Ashi fills and imported libraries behave differently on MT5, which is why the free checker flags them before you order."
+   ],
+   [
+    "Will the bot make me money?",
+    "No one can promise that. The bot follows your rules exactly; whether the rules make money depends on the market. Test on a demo account first."
+   ],
+   [
+    "Do I get the source code?",
+    "Yes. You get the full .mq5 source with adjustable inputs, tested in the MT5 Strategy Tester before delivery."
+   ],
+   [
+    "Which brokers work?",
+    "Any broker that offers MT5. Symbol names with suffixes, such as XAUUSDm on Exness, are set in the EA inputs."
+   ],
+   [
+    "Why order through Fiverr or Upwork?",
+    "The platform holds your payment until you accept the delivery, and every message and file stays on record."
+   ]
+  ],
+  "cta": [
+   "Have a strategy? Send it before you order",
+   "Message with your Pine Script, EA or trading rules. You get scope and price first, then tested source code."
+  ]
+ },
+ {
+  "slug": "pine-script-to-mt5.html",
+  "body": "pine.html",
+  "scripts": "pine.js",
+  "title": "Pine Script to MT5 EA Converter Check | Free TradingView to MQL5 Tool",
+  "desc": "Paste your TradingView Pine Script and see which features need care when converting to an MT5 Expert Advisor in MQL5. Free, runs in your browser.",
+  "cta": [
+   "Turn the script into a tested MT5 EA",
+   "Send the script in a message first. You get a fixed price and full .mq5 source code."
+  ],
+  "faqs": [
+   [
+    "Can I convert Pine Script to MQL5 automatically?",
+    "Automatic converters translate the syntax but not the behaviour. They miss bar timing, functions that calculate differently such as ATR and MACD, and request.security. Expect to review and fix the output."
+   ],
+   [
+    "Will the MT5 EA match my TradingView backtest exactly?",
+    "Close, but rarely trade for trade. Spreads, broker data, tick timing and repainting features in the script all cause differences. A good conversion checks the signals side by side on the same dates."
+   ],
+   [
+    "Can an indicator be turned into an EA?",
+    "Yes, once the exact rules for entry, exit, stop loss and lot size are written down. An indicator only draws signals; the EA needs to know what to do with them."
+   ],
+   [
+    "What should I send to get a quote?",
+    "The full Pine Script, the symbol and timeframe you trade, your broker, and how you want lots and stops set."
+   ],
+   [
+    "How long does a conversion take?",
+    "A simple strategy is usually a few days. Scripts with multiple timeframes, arrays or libraries take longer; the checker's size gives a first idea."
+   ]
+  ]
+ },
+ {
+  "slug": "telegram-signal-copier-mt5.html",
+  "body": "signal.html",
+  "scripts": "signal.js",
+  "title": "Telegram Signal Copier for MT5 | Free Signal Format Tester",
+  "desc": "Test whether a Telegram signal copier can read your channel's signals. Paste a message to see side, symbol, entry, SL, TPs and risk-to-reward. Custom MT5 copiers built on request.",
+  "cta": [
+   "Get a copier built for your channels",
+   "Send two or three real signals from your channel and your broker name. The parser is written for that exact format."
+  ],
+  "faqs": [
+   [
+    "Do I need to be admin of the Telegram channel?",
+    "No. A copier can read any channel you have joined by logging in with your own Telegram account through the official API."
+   ],
+   [
+    "Does a signal copier work on a phone?",
+    "The MT5 side needs a computer or VPS that stays on. Phone MT5 apps cannot run Expert Advisors."
+   ],
+   [
+    "Can it handle TP1 hit and move SL to breakeven messages?",
+    "Yes, if the copier links follow-up messages to the trade it opened. Many ready-made copiers skip this, which is a common reason to get a custom one."
+   ],
+   [
+    "What about signals posted as images?",
+    "Text parsers cannot read images. Channels that post screenshots need a different approach, so check the format first."
+   ],
+   [
+    "Is copying signals safe?",
+    "The copier only executes what the channel posts, including losing trades. Use a daily loss limit and test on a demo account."
+   ]
+  ]
+ },
+ {
+  "slug": "xauusd-lot-size-calculator.html",
+  "body": "lot.html",
+  "scripts": "lot.js",
+  "title": "XAUUSD Lot Size Calculator | Gold Position Size by Risk %",
+  "desc": "Free gold lot size calculator for MT5 and MT4. Enter balance, risk % and stop loss to get the exact XAUUSD lot size, take profit and a table for other stop sizes.",
+  "cta": [
+   "Want this risk rule inside your EA?",
+   "Percentage risk per trade is built into every custom MT5 EA, so lot size is calculated on every trade automatically."
+  ],
+  "faqs": [
+   [
+    "How much is 1 pip on gold?",
+    "It depends on the broker's definition of a pip. In dollars it is simple: with 100 oz per lot, a $1 move is $100 on 1.00 lot and $1 on 0.01 lot."
+   ],
+   [
+    "What lot size should I use on a $100 account?",
+    "At 1% risk you can lose $1 per trade. That allows a $1 stop on 0.01 lot. Wider stops need more risk or no trade."
+   ],
+   [
+    "Is the contract size always 100 oz?",
+    "Most brokers use 100 oz per standard lot on XAUUSD, but some accounts differ. Check the symbol's Specification window in MT5."
+   ],
+   [
+    "Why is the lot rounded down?",
+    "So the loss at your stop never exceeds the risk you chose. Rounding up would quietly risk more."
+   ],
+   [
+    "Does this work for silver or other symbols?",
+    "Yes, if you change the ounces or units per lot to the symbol's contract size."
+   ]
+  ]
+ },
+ {
+  "slug": "tradingview-alerts-to-mt5.html",
+  "body": "alerts.html",
+  "scripts": "alerts.js",
+  "title": "TradingView Alerts to MT5 Webhook | Free Alert Message Builder",
+  "desc": "Connect TradingView alerts to MT5 with a webhook. Build the JSON alert message, learn the plan, 2FA and port rules, and avoid the mistakes that cost trades.",
+  "cta": [
+   "Get your TradingView to MT5 bridge set up",
+   "Tell us your strategy alerts and broker. The bridge is delivered with source code and a setup guide."
+  ],
+  "faqs": [
+   [
+    "Does TradingView send alerts to MT5 directly?",
+    "No. TradingView has no direct MT5 connection. A webhook server receives the alert and passes it to MT5 through an EA or a Python script."
+   ],
+   [
+    "Do I need a paid TradingView plan?",
+    "Yes. Webhook alerts are not on the free Basic plan; Essential or higher is needed, with two-factor authentication turned on."
+   ],
+   [
+    "Which port can my webhook use?",
+    "Only port 80 or 443. TradingView rejects other ports and cancels a request if the server takes more than three seconds to answer."
+   ],
+   [
+    "Can I run the bridge on my laptop?",
+    "For testing, yes. For live trading use a VPS that stays on, because a missed alert is a missed trade."
+   ],
+   [
+    "How fast is the execution?",
+    "Usually around a second from alert to order, depending on TradingView's delivery, your server location and the broker."
+   ]
+  ]
+ },
+ {
+  "slug": "about.html",
+  "body": "about.html",
+  "prio": "0.5",
+  "title": "About StrategyToBot | MT5 and Python Bot Developer",
+  "desc": "StrategyToBot is run by Qadir Ali, a Python and MT5 trading bot developer since 2024. Orders through Fiverr and Upwork."
+ },
+ {
+  "slug": "privacy.html",
+  "body": "privacy.html",
+  "prio": "0.3",
+  "title": "Privacy Policy | StrategyToBot",
+  "desc": "How StrategyToBot handles data, cookies and advertising."
+ }
+]
