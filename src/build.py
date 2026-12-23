@@ -28,6 +28,7 @@ NAV = [
 ADSENSE_CLIENT = os.environ.get('ADSENSE_CLIENT', '')      # e.g. ca-pub-1234567890123456
 EXNESS_LINK = os.environ.get('EXNESS_LINK', 'https://one.toexness.com/a/wpzfpj1h5m')            # Exness partner (affiliate) link
 TRADINGVIEW_LINK = os.environ.get('TRADINGVIEW_LINK', '')  # TradingView partner link
+GOATCOUNTER = os.environ.get('GOATCOUNTER', 'strategytobot')  # GoatCounter account name (visitor counter)
 
 AFF_NOTE = '<p class="small" style="margin:8px 0 0">Affiliate link: we may earn a commission if you sign up. It costs you nothing extra. Trading involves risk.</p>'
 AFF = {
@@ -104,7 +105,7 @@ FOOT = '''</main>
 </div></footer>
 <script>{{var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}}</script>
 {scripts}
-</body>
+{counter}</body>
 </html>
 '''
 
@@ -133,7 +134,8 @@ def page(slug, title, desc, body, faqs=None, cta=None, scripts='', extra_head=''
     out += b
     if cta:
         out += CTA.format(h=cta[0], p=cta[1], fiverr=FIVERR_EA, upwork=UPWORK)
-    out += FOOT.format(fiverr=FIVERR, upwork=UPWORK, contra=CONTRA, brand=BRAND, scripts=scripts)
+    counter = ('<script data-goatcounter="https://%s.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n' % GOATCOUNTER) if GOATCOUNTER else ''
+    out += FOOT.format(fiverr=FIVERR, upwork=UPWORK, contra=CONTRA, brand=BRAND, scripts=scripts, counter=counter)
     with open(os.path.join(OUT, slug), 'w') as f:
         f.write(out)
     return url
