@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Get an MT5 EA Built: Custom Forex Robot Guide</title>
+<meta name="description" content="How to get a custom MT5 Expert Advisor (forex robot) built: what to send a developer, typical cost and how to avoid scams. Free rules message builder.">
+<link rel="canonical" href="https://qali69379-a11y.github.io/strategytobot/mt5-ea-guide.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StrategyToBot">
+<meta property="og:title" content="How to Get an MT5 EA Built: Custom Forex Robot Guide">
+<meta property="og:description" content="How to get a custom MT5 Expert Advisor (forex robot) built: what to send a developer, typical cost and how to avoid scams. Free rules message builder.">
+<meta property="og:url" content="https://qali69379-a11y.github.io/strategytobot/mt5-ea-guide.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1240e0">
+<meta name="google-site-verification" content="8qqaK3TCgr9NzYvJz9P9WUsTXbviXWaueoZxMj81qQY" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" hreflang="en" href="https://qali69379-a11y.github.io/strategytobot/mt5-ea-guide.html">
+<link rel="alternate" hreflang="ur-Latn" href="https://qali69379-a11y.github.io/strategytobot/mt5-ea-kaise-banwayein.html">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does it take to build an EA?", "acceptedAnswer": {"@type": "Answer", "text": "A simple EA usually takes 3 to 5 days. One with several timeframes or symbols can take one to two weeks."}}, {"@type": "Question", "name": "Can an EA run on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "The MT5 app on Android does not run EAs. You need a Windows PC, a forex VPS or an emulator such as Winlator."}}, {"@type": "Question", "name": "Does an EA guarantee profit?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only follows your rules. Even good rules have losing trades, so test on a demo account first."}}, {"@type": "Question", "name": "Why is the source code important?", "acceptedAnswer": {"@type": "Answer", "text": "Without the source code (.mq5) the EA cannot be changed, and you cannot know what is inside it."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Strategy<span>To</span>Bot</a>
+<nav class="nav" aria-label="Main"><a href="pine-script-to-mt5.html">Pine to MT5</a><a href="xauusd-lot-size-calculator.html">Gold lot size</a><a href="forex-lot-size-calculator.html">Forex lot size</a><a href="pip-value-calculator.html">Pip value</a><a href="telegram-signal-copier-mt5.html">Signal copier</a><a href="tradingview-alerts-to-mt5.html">Alerts to MT5</a><a href="mt5-ea-guide.html" aria-current="page">EA guide</a><a href="mt5-ea-kaise-banwayein.html">Urdu</a><a href="index.html#hire">Hire</a></nav>
+</div></header>
+<main>
+<section class="band" lang="en"><div class="wrap">
+<p class="small"><a href="mt5-ea-kaise-banwayein.html" hreflang="ur-Latn">Roman Urdu mein parhein</a></p>
+<h1>How to get a forex robot (MT5 EA) built</h1>
+<p class="lead">What an EA is, three ways to get one, what to send a developer, what it costs and how to avoid fake "100% profit" robots. The form below turns your rules into a ready message.</p>
+<div class="tool" style="margin-top:20px">
+<form class="panel" id="f" novalidate>
+<div class="row2">
+<div class="field"><label for="sym">Symbol</label><input id="sym" value="XAUUSD" autocomplete="off"></div>
+<div class="field"><label for="tf">Timeframe</label><select id="tf"><option>M1</option><option>M5</option><option selected>M15</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option></select></div>
+</div>
+<div class="field"><label for="buy">When to buy</label><input id="buy" value="EMA 50 crosses above EMA 200 and RSI is above 50" autocomplete="off"></div>
+<div class="field"><label for="sell">When to sell</label><input id="sell" value="EMA 50 crosses below EMA 200 and RSI is below 50" autocomplete="off"></div>
+<div class="row2">
+<div class="field"><label for="sl">Stop loss</label><input id="sl" value="Low or high of the last 5 candles" autocomplete="off"></div>
+<div class="field"><label for="tp">Take profit</label><input id="tp" value="2 times the stop loss" autocomplete="off"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="lot">Lot size</label><input id="lot" value="Risk 1% of balance per trade" autocomplete="off"></div>
+<div class="field"><label for="hours">Trading hours</label><input id="hours" value="London and New York sessions" autocomplete="off"></div>
+</div>
+<div class="field"><label for="extra">Anything else (trailing, breakeven, alerts)</label><input id="extra" value="Breakeven at 1:1, Telegram alert on every trade" autocomplete="off"></div>
+<p class="small" style="margin:0">These are example rules. Replace them with yours.</p>
+</form>
+<div class="result" aria-live="polite">
+<div><div class="k">Message for your developer</div><p style="margin:4px 0 0">Copy it and send it on Fiverr or Upwork.</p></div>
+<pre id="msg" style="white-space:pre-wrap"></pre>
+<div class="btns" style="margin-top:0"><button class="btn" type="button" id="copy">Copy message</button><a class="btn alt" href="https://www.fiverr.com/qadirali77/develop-a-custom-mt5-expert-advisor-trading-bot-from-your-rules-1f8a" rel="noopener">Send on Fiverr</a><a class="btn alt" href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Upwork</a></div>
+<p class="k" id="copied" style="margin:0"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap">
+<h2>What an EA is</h2>
+<p class="prose">An EA (Expert Advisor) is an MT5 program that opens and closes trades by your rules. It does only what is written in it. It can run good rules without getting tired, but it cannot make bad rules good.</p>
+<h2 style="margin-top:28px">Three ways to get an EA</h2>
+<div class="grid3" style="margin-top:14px">
+<div class="panel"><h3>Learn MQL5 yourself</h3><p>Free, and you keep full control. It takes months to learn, and a small mistake in lot size or points can cost real money.</p></div>
+<div class="panel"><h3>Buy a ready-made EA</h3><p>It looks cheap, but most hide their rules and show only good-looking backtests. Claims like "no loss" or "50% every month" are false.</p></div>
+<div class="panel"><h3>Have a custom EA built</h3><p>A developer codes your rules and gives you the full source code. It costs money, but you know what the EA does and can change it later.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div class="prose">
+<h2>What it costs</h2>
+<p>A small change or bug fix is usually around 50 dollars. A simple EA with one or two indicators, stop loss, take profit and risk settings is about 100 to 150 dollars. An EA with several timeframes or symbols, a panel and Telegram alerts is 250 dollars or more.</p>
+<p>Converting a Pine Script? Run the <a href="pine-script-to-mt5.html">free Pine Script checker</a> first. It shows which parts need care.</p>
+</div>
+<div class="prose">
+<h2>How to avoid scams</h2>
+<ul>
+<li>Stay away from anyone who guarantees profit. No EA can avoid losses.</li>
+<li>Always get the source code (.mq5), not only the .ex5 file.</li>
+<li>Run it on a demo account for at least two weeks first.</li>
+<li>Pay through Fiverr or Upwork, so your money is safe until you receive the work.</li>
+<li>The MT5 app on Android does not run EAs. You need a PC, a VPS or an emulator such as Winlator.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap prose">
+<p class="small">Related: <a href="xauusd-lot-size-calculator.html">Gold lot size calculator</a> &middot; <a href="forex-lot-size-calculator.html">Forex lot size calculator</a> &middot; <a href="telegram-signal-copier-mt5.html">Telegram signal copier</a></p>
+<h2>Common questions</h2>
+<details><summary>How long does it take to build an EA?</summary><p>A simple EA usually takes 3 to 5 days. One with several timeframes or symbols can take one to two weeks.</p></details>
+<details><summary>Can an EA run on a phone?</summary><p>The MT5 app on Android does not run EAs. You need a Windows PC, a forex VPS or an emulator such as Winlator.</p></details>
+<details><summary>Does an EA guarantee profit?</summary><p>No. It only follows your rules. Even good rules have losing trades, so test on a demo account first.</p></details>
+<details><summary>Why is the source code important?</summary><p>Without the source code (.mq5) the EA cannot be changed, and you cannot know what is inside it.</p></details>
+</div></section>
+<section class="band cta" id="order"><div class="wrap">
+<div><h2>Want an EA built from your rules?</h2><p class="lead">Send your rules. Scope and price are agreed first, then you get a tested EA with the full .mq5 source code.</p></div>
+<div class="btns"><a class="btn" href="https://www.fiverr.com/qadirali77/develop-a-custom-mt5-expert-advisor-trading-bot-from-your-rules-1f8a" rel="noopener">Order on Fiverr</a><a class="btn alt" href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Hire on Upwork</a></div>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap">
+<div><p><b class="brand">Strategy<span>To</span>Bot</b></p>
+<p>Free tools for traders who want their rules to run as a bot on MT5, and custom bot builds ordered through Fiverr or Upwork.</p>
+<p>Trading carries risk. These tools are for planning and education, not financial advice. No bot or strategy can promise a profit; test on a demo account first.</p></div>
+<div><p><b>Tools</b></p><ul>
+<li><a href="pine-script-to-mt5.html">Pine Script to MT5 check</a></li>
+<li><a href="telegram-signal-copier-mt5.html">Telegram signal tester</a></li>
+<li><a href="xauusd-lot-size-calculator.html">XAUUSD lot size calculator</a></li>
+<li><a href="tradingview-alerts-to-mt5.html">TradingView alerts to MT5</a></li>
+<li><a href="forex-lot-size-calculator.html">Forex lot size calculator</a></li>
+<li><a href="pip-value-calculator.html">Pip value calculator</a></li>
+<li><a href="xauusdm-contract-size.html">XAUUSDm contract size</a></li>
+<li><a href="mt5-ea-guide.html">MT5 EA guide</a></li>
+<li><a href="mt5-ea-kaise-banwayein.html">MT5 EA guide (Roman Urdu)</a></li></ul></div>
+<div><p><b>Site</b></p><ul>
+<li><a href="about.html">About the developer</a></li>
+<li><a href="privacy.html">Privacy policy</a></li>
+<li><a href="https://www.fiverr.com/qadirali77" rel="noopener">Fiverr profile</a></li>
+<li><a href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Upwork profile</a></li>
+<li><a href="https://contra.com/qadir_ali_wvzbukrk/work" rel="noopener">Contra portfolio</a></li></ul>
+<p>&copy; <span id="yr">2026</span> StrategyToBot</p></div>
+</div></footer>
+<script>{var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}</script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const ids = ['sym', 'tf', 'buy', 'sell', 'sl', 'tp', 'lot', 'hours', 'extra'];
+  const render = () => {
+    const v = {};
+    ids.forEach(id => { v[id] = $(id).value.trim(); });
+    $('msg').textContent =
+`I need a custom MT5 Expert Advisor with these rules:
+
+Symbol: ${v.sym || '-'}
+Timeframe: ${v.tf}
+Buy when: ${v.buy || '-'}
+Sell when: ${v.sell || '-'}
+Stop loss: ${v.sl || '-'}
+Take profit: ${v.tp || '-'}
+Lot size: ${v.lot || '-'}
+Trading hours: ${v.hours || '-'}
+Extra: ${v.extra || '-'}
+
+Please confirm the scope, price and delivery time. I need the full .mq5 source code.`;
+  };
+  $('f').addEventListener('input', render);
+  $('f').addEventListener('submit', e => e.preventDefault());
+  $('copy').addEventListener('click', () => {
+    navigator.clipboard.writeText($('msg').textContent).then(() => { $('copied').textContent = 'Copied. Paste it in your Fiverr or Upwork message.'; }, () => { $('copied').textContent = 'Copy failed. Select the text above and copy it.'; });
+  });
+  render();
+}
+</script>
+
+</body>
+</html>

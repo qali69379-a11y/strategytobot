@@ -224,6 +224,36 @@
   ]
  },
  {
+  "slug": "mt5-ea-guide.html",
+  "body": "eaguide-en.html",
+  "scripts": "eaguide-en.js",
+  "title": "How to Get an MT5 EA Built: Custom Forex Robot Guide",
+  "desc": "How to get a custom MT5 Expert Advisor (forex robot) built: what to send a developer, typical cost and how to avoid scams. Free rules message builder.",
+  "extra_head": "<link rel=\"alternate\" hreflang=\"en\" href=\"https://qali69379-a11y.github.io/strategytobot/mt5-ea-guide.html\">\n<link rel=\"alternate\" hreflang=\"ur-Latn\" href=\"https://qali69379-a11y.github.io/strategytobot/mt5-ea-kaise-banwayein.html\">\n",
+  "cta": [
+   "Want an EA built from your rules?",
+   "Send your rules. Scope and price are agreed first, then you get a tested EA with the full .mq5 source code."
+  ],
+  "faqs": [
+   [
+    "How long does it take to build an EA?",
+    "A simple EA usually takes 3 to 5 days. One with several timeframes or symbols can take one to two weeks."
+   ],
+   [
+    "Can an EA run on a phone?",
+    "The MT5 app on Android does not run EAs. You need a Windows PC, a forex VPS or an emulator such as Winlator."
+   ],
+   [
+    "Does an EA guarantee profit?",
+    "No. It only follows your rules. Even good rules have losing trades, so test on a demo account first."
+   ],
+   [
+    "Why is the source code important?",
+    "Without the source code (.mq5) the EA cannot be changed, and you cannot know what is inside it."
+   ]
+  ]
+ },
+ {
   "slug": "mt5-ea-kaise-banwayein.html",
   "body": "eaguide.html",
   "scripts": "eaguide.js",
@@ -250,7 +280,8 @@
     "Source code kyun zaroori hai?",
     "Source code (.mq5) ke baghair EA mein koi tabdeeli nahi ho sakti, aur aap nahi jaan sakte ke andar kya likha hai."
    ]
-  ]
+  ],
+  "extra_head": "<link rel=\"alternate\" hreflang=\"en\" href=\"https://qali69379-a11y.github.io/strategytobot/mt5-ea-guide.html\">\n<link rel=\"alternate\" hreflang=\"ur-Latn\" href=\"https://qali69379-a11y.github.io/strategytobot/mt5-ea-kaise-banwayein.html\">\n"
  },
  {
   "slug": "xauusdm-contract-size.html",

@@ -19,7 +19,8 @@ NAV = [
     ('pip-value-calculator.html', 'Pip value'),
     ('telegram-signal-copier-mt5.html', 'Signal copier'),
     ('tradingview-alerts-to-mt5.html', 'Alerts to MT5'),
-    ('mt5-ea-kaise-banwayein.html', 'EA guide (Urdu)'),
+    ('mt5-ea-guide.html', 'EA guide'),
+    ('mt5-ea-kaise-banwayein.html', 'Urdu'),
     ('index.html#hire', 'Hire'),
 ]
 
@@ -91,6 +92,7 @@ FOOT = '''</main>
 <li><a href="forex-lot-size-calculator.html">Forex lot size calculator</a></li>
 <li><a href="pip-value-calculator.html">Pip value calculator</a></li>
 <li><a href="xauusdm-contract-size.html">XAUUSDm contract size</a></li>
+<li><a href="mt5-ea-guide.html">MT5 EA guide</a></li>
 <li><a href="mt5-ea-kaise-banwayein.html">MT5 EA guide (Roman Urdu)</a></li></ul></div>
 <div><p><b>Site</b></p><ul>
 <li><a href="about.html">About the developer</a></li>
