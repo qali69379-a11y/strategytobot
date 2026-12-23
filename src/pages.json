@@ -4,8 +4,8 @@
   "body": "home.html",
   "scripts": "home.js",
   "prio": "1.0",
-  "title": "StrategyToBot: Pine Script to MT5 EA, Signal Copier and Gold Tools",
-  "desc": "Free tools to check Pine Script for MT5 conversion, test Telegram signal formats and size XAUUSD trades. Custom MT5 EAs and trading bots built via Fiverr and Upwork.",
+  "title": "Custom MT5 EA Developer & Pine Script to MT5 | StrategyToBot",
+  "desc": "Hire a custom MT5 EA developer for your rules or Pine Script. Free XAUUSD lot size calculator, Telegram signal tester and Pine Script to MT5 check.",
   "faqs": [
    [
     "Can every Pine Script become an MT5 EA?",
@@ -227,8 +227,8 @@
   "slug": "mt5-ea-kaise-banwayein.html",
   "body": "eaguide.html",
   "scripts": "eaguide.js",
-  "title": "MT5 EA Kaise Banwayein | Forex Robot Guide in Roman Urdu",
-  "desc": "Roman Urdu guide: MT5 EA (forex robot) kya hai, kaise banwayein, kitna kharcha aata hai, dhoke se kaise bachein, aur apne rules ka message free tool se tayyar karein.",
+  "title": "Forex Robot Kaise Banaye: MT5 EA Banwane ki Roman Urdu Guide",
+  "desc": "MT5 EA (forex robot) kaise banaye ya banwayein: Roman Urdu guide. Kitna kharcha aata hai, dhoke se kaise bachein, aur apne rules ka message free tool se.",
   "cta": [
    "Apne rules ka EA banwana hai?",
    "Rules ka message bhejo, pehle scope aur qeemat tay hogi, phir poora .mq5 source code ke saath tested EA milega."
