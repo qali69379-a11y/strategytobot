@@ -4,7 +4,7 @@ import json, os, random, html
 
 SITE = os.environ.get('SITE_URL', 'https://YOURDOMAIN.com')
 BRAND = 'StrategyToBot'
-FIVERR_EA = 'https://www.fiverr.com/qadirali77/develop-a-custom-mt5-expert-advisor-trading-bot-from-your-rules'
+FIVERR_EA = 'https://www.fiverr.com/qadirali77/develop-a-custom-mt5-expert-advisor-trading-bot-from-your-rules-1f8a'
 FIVERR_ARB = 'https://www.fiverr.com/qadirali77/develop-a-professional-hft-crypto-arbitrage-bot-and-dark-pool-system'
 FIVERR = 'https://www.fiverr.com/qadirali77'
 UPWORK = 'https://www.upwork.com/freelancers/~0171de03e2a18777f2'
