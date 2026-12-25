@@ -9,6 +9,8 @@ FIVERR_ARB = 'https://www.fiverr.com/qadirali77/develop-a-professional-hft-crypt
 FIVERR = 'https://www.fiverr.com/qadirali77'
 UPWORK = 'https://www.upwork.com/freelancers/~0171de03e2a18777f2'
 CONTRA = 'https://contra.com/qadir_ali_wvzbukrk/work'
+YOUTUBE = 'https://www.youtube.com/@StrategyToBot'
+TIKTOK = 'https://www.tiktok.com/@strategytobot.dev'
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'docs')
 
@@ -100,7 +102,9 @@ FOOT = '''</main>
 <li><a href="privacy.html">Privacy policy</a></li>
 <li><a href="{fiverr}" rel="noopener">Fiverr profile</a></li>
 <li><a href="{upwork}" rel="noopener">Upwork profile</a></li>
-<li><a href="{contra}" rel="noopener">Contra portfolio</a></li></ul>
+<li><a href="{contra}" rel="noopener">Contra portfolio</a></li>
+<li><a href="{youtube}" rel="noopener">YouTube videos</a></li>
+<li><a href="{tiktok}" rel="noopener">TikTok videos</a></li></ul>
 <p>&copy; <span id="yr">2026</span> {brand}</p></div>
 </div></footer>
 <script>{{var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}}</script>
@@ -126,7 +130,7 @@ def page(slug, title, desc, body, faqs=None, cta=None, scripts='', extra_head=''
     ads = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" crossorigin="anonymous"></script>\n' % ADSENSE_CLIENT) if ADSENSE_CLIENT else ''
     out = HEAD.format(title=html.escape(title), desc=html.escape(desc), url=url, brand=BRAND, nav=nav,
                       adsense=ads, extra_head=extra_head, ld=json.dumps(data, ensure_ascii=False))
-    b = body.replace('{FIVERR_EA}', FIVERR_EA).replace('{FIVERR_ARB}', FIVERR_ARB).replace('{FIVERR}', FIVERR).replace('{UPWORK}', UPWORK).replace('{CONTRA}', CONTRA)
+    b = body.replace('{FIVERR_EA}', FIVERR_EA).replace('{FIVERR_ARB}', FIVERR_ARB).replace('{FIVERR}', FIVERR).replace('{UPWORK}', UPWORK).replace('{CONTRA}', CONTRA).replace('{YOUTUBE}', YOUTUBE).replace('{TIKTOK}', TIKTOK)
     for k, v in AFF.items():
         b = b.replace(k, v)
     if faqs:
@@ -135,7 +139,7 @@ def page(slug, title, desc, body, faqs=None, cta=None, scripts='', extra_head=''
     if cta:
         out += CTA.format(h=cta[0], p=cta[1], fiverr=FIVERR_EA, upwork=UPWORK)
     counter = ('<script data-goatcounter="https://%s.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n' % GOATCOUNTER) if GOATCOUNTER else ''
-    out += FOOT.format(fiverr=FIVERR, upwork=UPWORK, contra=CONTRA, brand=BRAND, scripts=scripts, counter=counter)
+    out += FOOT.format(fiverr=FIVERR, upwork=UPWORK, contra=CONTRA, youtube=YOUTUBE, tiktok=TIKTOK, brand=BRAND, scripts=scripts, counter=counter)
     with open(os.path.join(OUT, slug), 'w') as f:
         f.write(out)
     return url
