@@ -1,0 +1,7 @@
+{
+  // Cloudflare serves the ready-made pages in docs/. Nothing is built there:
+  // run "cd src && python3 build.py" first, then commit docs/.
+  "name": "botrada",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./docs" }
+}
