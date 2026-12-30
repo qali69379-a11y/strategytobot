@@ -212,3 +212,6 @@ q_w3: Ihr Budget und bis wann Sie den Bot brauchen.
 q_s: Zu Ihrer Sicherheit
 q_s1: Ich frage nie nach einem Passwort oder nach einem API-Schlüssel, der Geld abheben kann.
 q_s2: Zahlen Sie erst, wenn Umfang und Preis schriftlich vorliegen.
+q_wa: Per WhatsApp schreiben
+q_wap: Der schnellste Weg. Sie können auf Deutsch schreiben. Ich bin in Pakistan (UTC+5) und antworte, wenn ich online bin.
+q_wab: WhatsApp öffnen

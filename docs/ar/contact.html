@@ -40,7 +40,9 @@
 <section class="band"><div class="wrap">
 <h1>تحدث معي قبل أن تطلب</h1>
 <p class="lead">اسأل عن فكرة أو سعر أو روبوت حصلت عليه مني من قبل. السؤال مجاني ولا يلزمك بالطلب.</p>
-<div class="grid2" style="margin-top:22px;align-items:stretch">
+<div class="grid3 ways" style="margin-top:22px;align-items:stretch">
+<div class="panel"><h2>تحدث معي على واتساب</h2><p>أسرع طريقة. يمكنك الكتابة بالعربية. أنا في باكستان (UTC+5) وأرد عندما أكون متصلًا.</p>
+<div class="btns"><a class="btn wa" id="wa" href="#" data-n="057117462329" rel="noopener nofollow">افتح واتساب</a></div></div>
 <div class="panel"><h2>أرسل بريدًا إلكترونيًا</h2><p>أبسط طريقة. أقرأ كل رسالة بنفسي. يمكنك الكتابة بالعربية، وأرد بالإنجليزية.</p>
 <p class="mailto"><a href="mailto:orders@botrada.com" dir="ltr">orders@botrada.com</a></p>
 <div class="btns"><a class="btn" href="mailto:orders@botrada.com?subject=Question%20about%20a%20bot">افتح البريد</a><button class="btn alt" type="button" id="cp" data-a="orders@botrada.com" data-ok="تم نسخ العنوان.">انسخ العنوان</button></div>
@@ -76,6 +78,11 @@
 </div></footer>
 <script>window.L = {"j_left": "المتبقي بعد التكاليف في كل جولة", "j_left3": "المتبقي بعد ثلاث صفقات في الاتجاه الأفضل", "j_win": "ربح بعد التكاليف", "j_loss": "خسارة بعد التكاليف", "j_gap": "الفرق الظاهر", "j_be": "الفرق اللازم للتعادل", "j_gross": "قبل التكاليف", "j_tgap": "الفرق في المثلث", "j_other": "في الاتجاه المعاكس", "j_costs": "التكاليف تأخذ {n}% من الفرق", "j_all": "التكاليف تأخذ الفرق كله وأكثر", "j_size": "حجم الصفقة", "j_after": "المتبقي بعد التكاليف", "j_fill": "املأ كل الخانات بأرقام لترى النتيجة.", "j_h1": "الأسعار المعروضة مثال، فاكتب أسعارك. اترك تكلفة التحويل 0 إذا كان لديك رصيد في المنصتين وتعيد التوازن لاحقاً.", "j_h2": "الأسعار المعروضة مثال، فاكتب أسعارك. تصلح أي ثلاثة أزواج ما دامت العملتان تُتداولان مقابل بعضهما.", "b_oth": "أخرى", "b_ok": "تم النسخ. الصقها في رسالة بريد إلكتروني أو في رسالة على Fiverr.", "b_sel": "تم التحديد. انسخها ثم الصقها في رسالة بريد إلكتروني أو في رسالة على Fiverr.", "b_q": "حسب الطلب", "b_i1": "مراجحة مثلثية في منصة واحدة، ووضع testnet، وزر إيقاف طارئ، والكود المصدري كاملاً.", "b_i2": "منصتان مع أوامر تلقائية، وحد خسارة يومي، وتنبيهات Telegram، والكود المصدري كاملاً.", "b_i3": "حتى ثلاث منصات، مراجحة بين المنصات ومثلثية، مع لوحة متابعة وضوابط مخاطر ومساعدة في الإعداد.", "b_i4": "يُحدَّد السعر بعد أن أقرأ قواعدك، وتراه قبل أن تطلب.", "p_on": "على {p}", "d_save": "توفّر {p}", "d_buy": "افتح {p}", "s_mo": "أو {r} شهرياً"};</script>
 <script>
+{
+  // the number is stored backwards, so that programs collecting numbers from pages do not pick it up
+  const wa = document.getElementById('wa');
+  wa.href = 'https://wa.me/' + [...wa.dataset.n].reverse().join('') + '?text=' + encodeURIComponent('Hello, I have a question about a trading bot.');
+}
 document.getElementById('cp').addEventListener('click', async e => {
   const b = e.currentTarget, said = document.getElementById('said');
   try { await navigator.clipboard.writeText(b.dataset.a); said.textContent = b.dataset.ok; }

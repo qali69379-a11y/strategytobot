@@ -40,7 +40,9 @@
 <section class="band"><div class="wrap">
 <h1>Talk to me before you order</h1>
 <p class="lead">Ask about an idea, a price, or a bot you already have from me. Questions are free, and you do not have to order.</p>
-<div class="grid2" style="margin-top:22px;align-items:stretch">
+<div class="grid3 ways" style="margin-top:22px;align-items:stretch">
+<div class="panel"><h2>Chat on WhatsApp</h2><p>The quickest way. Write in English. I am in Pakistan (UTC+5) and answer when I am online.</p>
+<div class="btns"><a class="btn wa" id="wa" href="#" data-n="057117462329" rel="noopener nofollow">Open WhatsApp</a></div></div>
 <div class="panel"><h2>Write an email</h2><p>The simplest way. I read every message myself and answer in English.</p>
 <p class="mailto"><a href="mailto:orders@botrada.com" dir="ltr">orders@botrada.com</a></p>
 <div class="btns"><a class="btn" href="mailto:orders@botrada.com?subject=Question%20about%20a%20bot">Open email</a><button class="btn alt" type="button" id="cp" data-a="orders@botrada.com" data-ok="Address copied.">Copy address</button></div>
@@ -90,6 +92,11 @@
 </div></footer>
 <script>{var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}</script>
 <script>
+{
+  // the number is stored backwards, so that programs collecting numbers from pages do not pick it up
+  const wa = document.getElementById('wa');
+  wa.href = 'https://wa.me/' + [...wa.dataset.n].reverse().join('') + '?text=' + encodeURIComponent('Hello, I have a question about a trading bot.');
+}
 document.getElementById('cp').addEventListener('click', async e => {
   const b = e.currentTarget, said = document.getElementById('said');
   try { await navigator.clipboard.writeText(b.dataset.a); said.textContent = b.dataset.ok; }

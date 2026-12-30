@@ -13,6 +13,7 @@ CONTRA = 'https://contra.com/qadir_ali_wvzbukrk/work'
 YOUTUBE = 'https://www.youtube.com/@StrategyToBot'
 TIKTOK = 'https://www.tiktok.com/@strategytobot.dev'
 EMAIL = os.environ.get('ORDER_EMAIL', 'orders@botrada.com')   # must exist before the site goes live (Cloudflare Email Routing)
+WA = '057117462329'   # WhatsApp number with country code, written backwards
 DIRECT_OFF = 10   # percent off the marketplace price for a direct order
 MQL = 'https://www.mql5.com/en/market/product/'
 # order key, marketplace price, text key or name, English name for the message, where, link, monthly rent on MQL5
@@ -96,7 +97,7 @@ def tpl(text, code):
 
 def fill(out):
     """Last step for every page: direct prices such as {D300}, and the order email."""
-    return clean(re.sub(r'\{D(\d+)\}', lambda m: '${:,}'.format(direct(int(m.group(1)))), out).replace('{EMAIL}', EMAIL))
+    return clean(re.sub(r'\{D(\d+)\}', lambda m: '${:,}'.format(direct(int(m.group(1)))), out).replace('{EMAIL}', EMAIL).replace('{WA}', WA))
 
 
 CLEAN = os.environ.get('CLEAN_URLS', '1') == '1'   # Cloudflare Pages serves order.html as /order, so links and canonicals say /order

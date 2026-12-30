@@ -40,7 +40,9 @@
 <section class="band"><div class="wrap">
 <h1>Hubungi saya sebelum memesan</h1>
 <p class="lead">Tanyakan ide, harga, atau bot yang sudah Anda dapat dari saya. Bertanya gratis dan Anda tidak wajib memesan.</p>
-<div class="grid2" style="margin-top:22px;align-items:stretch">
+<div class="grid3 ways" style="margin-top:22px;align-items:stretch">
+<div class="panel"><h2>Chat lewat WhatsApp</h2><p>Cara tercepat. Anda boleh menulis dalam bahasa Indonesia. Saya berada di Pakistan (UTC+5) dan membalas saat sedang online.</p>
+<div class="btns"><a class="btn wa" id="wa" href="#" data-n="057117462329" rel="noopener nofollow">Buka WhatsApp</a></div></div>
 <div class="panel"><h2>Tulis email</h2><p>Cara paling mudah. Saya membaca setiap pesan sendiri. Anda boleh menulis dalam bahasa Indonesia; saya membalas dalam bahasa Inggris.</p>
 <p class="mailto"><a href="mailto:orders@botrada.com" dir="ltr">orders@botrada.com</a></p>
 <div class="btns"><a class="btn" href="mailto:orders@botrada.com?subject=Question%20about%20a%20bot">Buka email</a><button class="btn alt" type="button" id="cp" data-a="orders@botrada.com" data-ok="Alamat disalin.">Salin alamat</button></div>
@@ -76,6 +78,11 @@
 </div></footer>
 <script>window.L = {"j_left": "Sisa setelah biaya, per putaran", "j_left3": "Sisa setelah tiga transaksi, arah terbaik", "j_win": "Untung setelah biaya", "j_loss": "Rugi setelah biaya", "j_gap": "selisih di layar", "j_be": "selisih untuk impas", "j_gross": "sebelum biaya", "j_tgap": "selisih dalam segitiga", "j_other": "arah sebaliknya", "j_costs": "Biaya mengambil {n}% dari selisih", "j_all": "Biaya melebihi seluruh selisih", "j_size": "Ukuran", "j_after": "Sisa setelah biaya", "j_fill": "Isi semua kotak dengan angka untuk melihat hasilnya.", "j_h1": "Harga ini hanya contoh; ketik harga Anda sendiri. Biarkan biaya transfer 0 jika Anda punya saldo di kedua bursa dan menyeimbangkannya nanti.", "j_h2": "Harga ini hanya contoh; ketik harga Anda sendiri. Tiga pasangan apa pun bisa dipakai, asalkan kedua koin diperdagangkan satu sama lain.", "b_oth": "Lainnya", "b_ok": "Tersalin. Tempel di email atau pesan Fiverr.", "b_sel": "Terpilih. Salin, lalu tempel di email atau pesan Fiverr.", "b_q": "Tanya harga", "b_i1": "Arbitrase segitiga di satu bursa, mode testnet, tombol darurat, dan kode sumber lengkap.", "b_i2": "Dua bursa dengan order otomatis, batas rugi harian, notifikasi Telegram, dan kode sumber lengkap.", "b_i3": "Sampai tiga bursa, arbitrase antar bursa dan segitiga, dengan dashboard, kontrol risiko, dan bantuan pemasangan.", "b_i4": "Harga ditentukan setelah saya membaca aturan Anda. Anda melihatnya sebelum memesan.", "p_on": "Di {p}", "d_save": "Anda hemat {p}", "d_buy": "Buka {p}", "s_mo": "atau {r} per bulan"};</script>
 <script>
+{
+  // the number is stored backwards, so that programs collecting numbers from pages do not pick it up
+  const wa = document.getElementById('wa');
+  wa.href = 'https://wa.me/' + [...wa.dataset.n].reverse().join('') + '?text=' + encodeURIComponent('Hello, I have a question about a trading bot.');
+}
 document.getElementById('cp').addEventListener('click', async e => {
   const b = e.currentTarget, said = document.getElementById('said');
   try { await navigator.clipboard.writeText(b.dataset.a); said.textContent = b.dataset.ok; }

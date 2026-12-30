@@ -212,3 +212,6 @@ q_w3: Bütçenizi ve ne zaman gerektiğini.
 q_s: Güvende kalın
 q_s1: Asla şifre veya para çekme izni olan bir API anahtarı istemem.
 q_s2: Kapsamı ve fiyatı yazılı olarak almadan ödeme yapmayın.
+q_wa: WhatsApp'tan yazın
+q_wap: En hızlı yol. Türkçe yazabilirsiniz. Pakistan'dayım (UTC+5) ve çevrimiçi olduğumda yanıt veririm.
+q_wab: WhatsApp'ı aç

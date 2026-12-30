@@ -212,3 +212,6 @@ q_w3: Your budget, and when you need it.
 q_s: Stay safe
 q_s1: I never ask for a password, or for an API key that can withdraw money.
 q_s2: Pay only after you have the scope and the price in writing.
+q_wa: Chat on WhatsApp
+q_wap: The quickest way. Write in English. I am in Pakistan (UTC+5) and answer when I am online.
+q_wab: Open WhatsApp

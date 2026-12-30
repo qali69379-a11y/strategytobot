@@ -212,3 +212,6 @@ q_w3: Anggaran Anda dan kapan Anda membutuhkannya.
 q_s: Tetap aman
 q_s1: Saya tidak pernah meminta kata sandi atau kunci API yang bisa menarik dana.
 q_s2: Bayar hanya setelah lingkup kerja dan harganya tertulis.
+q_wa: Chat lewat WhatsApp
+q_wap: Cara tercepat. Anda boleh menulis dalam bahasa Indonesia. Saya berada di Pakistan (UTC+5) dan membalas saat sedang online.
+q_wab: Buka WhatsApp

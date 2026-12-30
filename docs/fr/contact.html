@@ -40,7 +40,9 @@
 <section class="band"><div class="wrap">
 <h1>Parlez-moi avant de commander</h1>
 <p class="lead">Une idée, un prix ou un bot que vous avez déjà reçu de moi : demandez. C'est gratuit et vous n'êtes pas obligé de commander.</p>
-<div class="grid2" style="margin-top:22px;align-items:stretch">
+<div class="grid3 ways" style="margin-top:22px;align-items:stretch">
+<div class="panel"><h2>Discuter sur WhatsApp</h2><p>Le plus rapide. Vous pouvez écrire en français. Je suis au Pakistan (UTC+5) et je réponds quand je suis en ligne.</p>
+<div class="btns"><a class="btn wa" id="wa" href="#" data-n="057117462329" rel="noopener nofollow">Ouvrir WhatsApp</a></div></div>
 <div class="panel"><h2>Écrire un e-mail</h2><p>Le plus simple. Je lis chaque message moi-même. Vous pouvez écrire en français ; je réponds en anglais.</p>
 <p class="mailto"><a href="mailto:orders@botrada.com" dir="ltr">orders@botrada.com</a></p>
 <div class="btns"><a class="btn" href="mailto:orders@botrada.com?subject=Question%20about%20a%20bot">Ouvrir l'e-mail</a><button class="btn alt" type="button" id="cp" data-a="orders@botrada.com" data-ok="Adresse copiée.">Copier l'adresse</button></div>
@@ -76,6 +78,11 @@
 </div></footer>
 <script>window.L = {"j_left": "Reste après les coûts, par tour", "j_left3": "Reste après trois trades, dans le meilleur sens", "j_win": "Gain après les coûts", "j_loss": "Perte après les coûts", "j_gap": "écart affiché", "j_be": "écart pour ne rien perdre", "j_gross": "avant les coûts", "j_tgap": "écart dans le triangle", "j_other": "dans l'autre sens", "j_costs": "Les coûts prennent {n}% de l'écart", "j_all": "Les coûts dépassent tout l'écart", "j_size": "Montant", "j_after": "Reste après les coûts", "j_fill": "Remplissez chaque case avec un nombre pour voir le résultat.", "j_h1": "Les prix sont des exemples ; saisissez les vôtres. Laissez le coût de transfert à 0 si vous avez des fonds sur les deux plateformes et rééquilibrez plus tard.", "j_h2": "Les prix sont des exemples ; saisissez les vôtres. Trois paires quelconques conviennent, si les deux cryptos s'échangent entre elles.", "b_oth": "Autre", "b_ok": "Copié. Collez-le dans un e-mail ou un message Fiverr.", "b_sel": "Sélectionné. Copiez-le, puis collez-le dans un e-mail ou un message Fiverr.", "b_q": "Sur devis", "b_i1": "Arbitrage triangulaire sur une plateforme, mode testnet, arrêt d'urgence et code source complet.", "b_i2": "Deux plateformes avec ordres automatiques, limite de perte quotidienne, alertes Telegram et code source complet.", "b_i3": "Jusqu'à trois plateformes, arbitrage croisé et triangulaire, avec tableau de bord, contrôles du risque et aide à l'installation.", "b_i4": "Le prix est fixé après lecture de vos règles. Vous le voyez avant de commander.", "p_on": "Sur {p}", "d_save": "Vous économisez {p}", "d_buy": "Ouvrir {p}", "s_mo": "ou {r} par mois"};</script>
 <script>
+{
+  // the number is stored backwards, so that programs collecting numbers from pages do not pick it up
+  const wa = document.getElementById('wa');
+  wa.href = 'https://wa.me/' + [...wa.dataset.n].reverse().join('') + '?text=' + encodeURIComponent('Hello, I have a question about a trading bot.');
+}
 document.getElementById('cp').addEventListener('click', async e => {
   const b = e.currentTarget, said = document.getElementById('said');
   try { await navigator.clipboard.writeText(b.dataset.a); said.textContent = b.dataset.ok; }

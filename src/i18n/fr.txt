@@ -212,3 +212,6 @@ q_w3: Votre budget et la date souhaitée.
 q_s: Restez prudent
 q_s1: Je ne demande jamais de mot de passe, ni de clé API permettant de retirer de l'argent.
 q_s2: Ne payez qu'après avoir reçu par écrit le contenu et le prix.
+q_wa: Discuter sur WhatsApp
+q_wap: Le plus rapide. Vous pouvez écrire en français. Je suis au Pakistan (UTC+5) et je réponds quand je suis en ligne.
+q_wab: Ouvrir WhatsApp

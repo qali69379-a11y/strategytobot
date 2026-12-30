@@ -40,7 +40,9 @@
 <section class="band"><div class="wrap">
 <h1>Sipariş vermeden önce bana yazın</h1>
 <p class="lead">Bir fikri, bir fiyatı veya benden aldığınız bir botu sorun. Soru sormak ücretsizdir, sipariş vermek zorunda değilsiniz.</p>
-<div class="grid2" style="margin-top:22px;align-items:stretch">
+<div class="grid3 ways" style="margin-top:22px;align-items:stretch">
+<div class="panel"><h2>WhatsApp'tan yazın</h2><p>En hızlı yol. Türkçe yazabilirsiniz. Pakistan'dayım (UTC+5) ve çevrimiçi olduğumda yanıt veririm.</p>
+<div class="btns"><a class="btn wa" id="wa" href="#" data-n="057117462329" rel="noopener nofollow">WhatsApp'ı aç</a></div></div>
 <div class="panel"><h2>E-posta yazın</h2><p>En kolay yol. Her mesajı kendim okurum. Türkçe yazabilirsiniz, İngilizce yanıt veririm.</p>
 <p class="mailto"><a href="mailto:orders@botrada.com" dir="ltr">orders@botrada.com</a></p>
 <div class="btns"><a class="btn" href="mailto:orders@botrada.com?subject=Question%20about%20a%20bot">E-postayı aç</a><button class="btn alt" type="button" id="cp" data-a="orders@botrada.com" data-ok="Adres kopyalandı.">Adresi kopyala</button></div>
@@ -76,6 +78,11 @@
 </div></footer>
 <script>window.L = {"j_left": "Her turda maliyetten sonra kalan", "j_left3": "Üç işlemden sonra kalan, daha iyi yönde", "j_win": "Maliyetten sonra kâr", "j_loss": "Maliyetten sonra zarar", "j_gap": "ekrandaki fark", "j_be": "başabaş için gereken fark", "j_gross": "maliyetten önce", "j_tgap": "üçgendeki fark", "j_other": "ters yönde", "j_costs": "Maliyetler farkın %{n} kadarını alıyor", "j_all": "Maliyetler farkın tamamını ve fazlasını alıyor", "j_size": "İşlem büyüklüğü", "j_after": "Maliyetten sonra kalan", "j_fill": "Sonucu görmek için tüm kutulara sayı girin.", "j_h1": "Fiyatlar örnektir, kendi fiyatlarınızı yazın. İki borsada da bakiyeniz varsa ve sonradan dengeliyorsanız transfer maliyetini 0 bırakın.", "j_h2": "Fiyatlar örnektir, kendi fiyatlarınızı yazın. İki coin birbirine karşı işlem gördüğü sürece her üç parite olur.", "b_oth": "Diğer", "b_ok": "Kopyalandı. Bir e-postaya veya Fiverr mesajına yapıştırın.", "b_sel": "Seçildi. Kopyalayın, sonra bir e-postaya veya Fiverr mesajına yapıştırın.", "b_q": "Teklif", "b_i1": "Tek borsada üçgen arbitraj, testnet modu, acil durdurma ve tam kaynak kodu.", "b_i2": "Otomatik emirli iki borsa, günlük zarar sınırı, Telegram bildirimleri ve tam kaynak kodu.", "b_i3": "En fazla üç borsa, borsalar arası ve üçgen arbitraj, panel, risk kontrolleri ve kurulum desteği.", "b_i4": "Fiyat, kurallarınızı okuduktan sonra belirlenir. Sipariş vermeden önce görürsünüz.", "p_on": "{p} fiyatı", "d_save": "{p} tasarruf edersiniz", "d_buy": "{p} sayfasını aç", "s_mo": "veya aylık {r}"};</script>
 <script>
+{
+  // the number is stored backwards, so that programs collecting numbers from pages do not pick it up
+  const wa = document.getElementById('wa');
+  wa.href = 'https://wa.me/' + [...wa.dataset.n].reverse().join('') + '?text=' + encodeURIComponent('Hello, I have a question about a trading bot.');
+}
 document.getElementById('cp').addEventListener('click', async e => {
   const b = e.currentTarget, said = document.getElementById('said');
   try { await navigator.clipboard.writeText(b.dataset.a); said.textContent = b.dataset.ok; }
