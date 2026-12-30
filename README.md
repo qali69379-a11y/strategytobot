@@ -6,6 +6,7 @@ Custom trading bots for MT5 and crypto exchanges, and free tools for traders. Th
 
 ## Free tools
 
+- [Crypto arbitrage scanner](crypto-arbitrage-scanner): free Python script, shows price gaps between Binance, OKX, KuCoin, Gate and Bitget after fees
 - [Pine Script to MT5 converter check](https://www.botrada.com/pine-script-to-mt5)
 - [Crypto arbitrage calculator](https://www.botrada.com/crypto-arbitrage-calculator)
 - [XAUUSD gold lot size calculator](https://www.botrada.com/xauusd-lot-size-calculator)
@@ -29,4 +30,4 @@ Trading carries risk. No bot can promise a profit; test on a demo account first.
 
 ## About this repository
 
-The live site is built from the `botrada` branch. This branch (`main`) only forwards the old GitHub Pages address to www.botrada.com.
+The live site is built from the `botrada` branch. This branch (`main`) holds the free arbitrage scanner and forwards the old GitHub Pages address to www.botrada.com.
