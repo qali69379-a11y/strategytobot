@@ -209,8 +209,29 @@ FOOT = '''</main>
 
 
 def ask(code, slug):
-    """The button in the corner of every page that leads to the contact page."""
-    return '' if slug in ('contact.html', 'order.html') else '<a class="btn ask" href="contact.html">%s</a>\n' % W[code]['q_btn']
+    """The corner button of every page. It opens the assistant; without scripts it leads to the contact page."""
+    words = {k[2:]: v for k, v in W[code].items() if k.startswith('c_')}
+    words['n'] = WA
+    return '<a class="btn ask" id="ask" href="contact.html">%s</a>\n<script>window.BC = %s;</script>\n<script src="assets/chat.js" defer></script>\n' % (
+        W[code]['q_btn'], json.dumps(words, ensure_ascii=False).replace('</', '<\\/'))
+
+
+def facts():
+    """What the assistant may say (worker/index.js). Written from the same prices as the pages."""
+    usd = lambda n: '${:,}'.format(n)
+    out = [read('facts.txt').strip(), '', 'PRICES OF CUSTOM WORK (starting prices, December 2026)']
+    for k, n, _, en, at, url, _r in BUILDS:
+        out.append('%s: %s' % (en, 'direct %s, on %s %s' % (usd(direct(n)), at, usd(n)) if n else 'quoted by Qadir after he reads the rules') + '. Order page: %s/order?i=%s' % (SITE, k))
+    out += ['', 'READY-MADE GOLD BOTS FOR MT5']
+    data = {b['key']: b for b in json.loads(read('bots.json'))}
+    for k, n, name, en, at, url, rent in BOTS:
+        d = data[k]
+        text = re.sub(r'<[^>]+>', '', html.unescape(' '.join([d['lead']] + d['intro'] + d['how'] + d['before'])))
+        tests = ' '.join('%s (%s): %s.' % (t['name'], t['setup'], ', '.join('%s %s' % tuple(r) for r in t['rows'])) for t in d['tests'])
+        out += ['%s: direct %s, or on MQL5 %s or %s a month to rent. Free demo on MQL5: %s. Page: %s/%s' % (name, usd(direct(n)), usd(n), rent, url, SITE, d['slug'][:-5]),
+                '%s Backtest, not a promise of future results: %s' % (text, re.sub(r'<[^>]+>', '', html.unescape(tests))), '']
+    with open(os.path.join(HERE, '..', 'worker', 'facts.js'), 'w', encoding='utf-8') as f:
+        f.write('// written by src/build.py, do not edit\nexport const FACTS = %s;\n' % json.dumps('\n'.join(out).strip(), ensure_ascii=False))
 
 
 def faq_ld(faqs):
@@ -362,6 +383,7 @@ def build():
     elif os.path.exists(ads_txt):
         os.remove(ads_txt)
     open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\n\nSitemap: {}/sitemap.xml\n'.format(SITE))
+    facts()
     print('built', len(urls), 'pages for', SITE)
 
 

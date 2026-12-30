@@ -1,7 +1,11 @@
 {
-  // Cloudflare serves the ready-made pages in docs/. Nothing is built there:
-  // run "cd src && python3 build.py" first, then commit docs/.
+  // Cloudflare serves the ready-made pages in docs/, and worker/index.js answers /api/chat.
+  // Nothing is built there: run "cd src && python3 build.py" first, then commit docs/ and worker/facts.js.
   "name": "botrada",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./docs" }
+  "assets": { "directory": "./docs", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "ai": { "binding": "AI" },
+  // at most 8 questions a minute from one visitor
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } }]
 }

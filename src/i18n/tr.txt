@@ -193,7 +193,6 @@ dq3: Hazır botu önce deneyebilir miyim?
 da3: Evet. Her altın botunun MQL5'te, kendi strateji test aracınız için ücretsiz demosu var. Doğrudan sipariş bir MT5 hesap numarası için lisans verir, hesabınız değişirse lisansı taşıyabilirim.
 s_mo: veya aylık {r}
 q_n: İletişim
-q_btn: Sorunuz mu var?
 q_t: İletişim | Trading botu hakkında sorun | Botrada
 q_d: Sipariş vermeden önce MT5 veya kripto için özel trading botu hakkında sorun. E-posta, Fiverr, Upwork veya Contra ile yazın. Soru sormak ücretsiz.
 q_h1: Sipariş vermeden önce bana yazın
@@ -215,3 +214,19 @@ q_s2: Kapsamı ve fiyatı yazılı olarak almadan ödeme yapmayın.
 q_wa: WhatsApp'tan yazın
 q_wap: En hızlı yol. Türkçe yazabilirsiniz. Pakistan'dayım (UTC+5) ve çevrimiçi olduğumda yanıt veririm.
 q_wab: WhatsApp'ı aç
+q_btn: Soru sorun
+c_h: Botrada asistanı
+c_ai: Bu bir yapay zekâ, yanılabilir. Her fiyatı Qadir kendisi onaylar.
+c_hi: Merhaba! Bir bot, bir fiyat veya siparişin nasıl işlediği hakkında sorun. Kendi dilinizde yazabilirsiniz.
+c_ph: Sorunuzu yazın
+c_send: Gönder
+c_wa: WhatsApp'tan Qadir ile konuşun
+c_more: E-posta ve diğer yollar
+c_wait: Yanıt yazılıyor
+c_err: Buna şu anda yanıt veremiyorum. Lütfen Qadir'e WhatsApp'tan veya e-postayla sorun.
+c_slow: Arka arkaya çok soru geldi. Lütfen bir dakika bekleyin.
+c_close: Kapat
+c_priv: Mesajlar Cloudflare'deki bir yapay zekâ hizmetine gider. Şifre veya API anahtarı yazmayın.
+c_q1: MT5 botu ne kadar?
+c_q2: Stratejimi otomatikleştirebilir misiniz?
+c_q3: Nasıl ödeme yaparım?

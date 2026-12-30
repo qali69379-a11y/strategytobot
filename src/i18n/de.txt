@@ -193,7 +193,6 @@ dq3: Kann ich einen fertigen Bot vorher testen?
 da3: Ja. Zu jedem Gold-Bot gibt es auf MQL5 eine kostenlose Demo für Ihren eigenen Strategietester. Die direkte Bestellung gibt Ihnen eine Lizenz für eine MT5-Kontonummer, und ich kann sie übertragen, wenn Sie das Konto wechseln.
 s_mo: oder {r} im Monat
 q_n: Kontakt
-q_btn: Fragen? Schreiben Sie mir
 q_t: Kontakt | Fragen zu einem Trading-Bot | Botrada
 q_d: Fragen Sie vor der Bestellung nach einem eigenen Trading-Bot für MT5 oder Krypto. Per E-Mail oder auf Fiverr, Upwork oder Contra. Fragen kostet nichts.
 q_h1: Sprechen Sie mit mir, bevor Sie bestellen
@@ -215,3 +214,19 @@ q_s2: Zahlen Sie erst, wenn Umfang und Preis schriftlich vorliegen.
 q_wa: Per WhatsApp schreiben
 q_wap: Der schnellste Weg. Sie können auf Deutsch schreiben. Ich bin in Pakistan (UTC+5) und antworte, wenn ich online bin.
 q_wab: WhatsApp öffnen
+q_btn: Frage stellen
+c_h: Botrada-Assistent
+c_ai: Das ist eine KI und sie kann sich irren. Jeden Preis bestätigt Qadir selbst.
+c_hi: Hallo! Fragen Sie nach einem Bot, einem Preis oder dem Ablauf einer Bestellung. Sie können in Ihrer Sprache schreiben.
+c_ph: Ihre Frage
+c_send: Senden
+c_wa: Mit Qadir auf WhatsApp sprechen
+c_more: E-Mail und andere Wege
+c_wait: Antwort wird geschrieben
+c_err: Das kann ich gerade nicht beantworten. Bitte fragen Sie Qadir per WhatsApp oder E-Mail.
+c_slow: Das waren viele Fragen auf einmal. Bitte warten Sie eine Minute.
+c_close: Schließen
+c_priv: Die Nachrichten gehen an einen KI-Dienst bei Cloudflare. Schreiben Sie keine Passwörter oder API-Schlüssel.
+c_q1: Was kostet ein MT5-Bot?
+c_q2: Können Sie meine Strategie automatisieren?
+c_q3: Wie bezahle ich?

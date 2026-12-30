@@ -193,7 +193,6 @@ dq3: Posso testar um robô pronto antes?
 da3: Sim. Cada robô de ouro tem uma demo grátis no MQL5 para o seu próprio testador de estratégias. O pedido direto dá uma licença para um número de conta MT5, e eu posso transferi-la se você mudar de conta.
 s_mo: ou {r} por mês
 q_n: Contato
-q_btn: Dúvidas? Pergunte
 q_t: Contato | Pergunte sobre um robô de trading | Botrada
 q_d: Pergunte sobre um robô de trading sob medida para MT5 ou cripto antes de pedir. Escreva por e-mail, ou no Fiverr, Upwork ou Contra. Perguntar é grátis.
 q_h1: Fale comigo antes de pedir
@@ -215,3 +214,19 @@ q_s2: Pague só depois de ter o escopo e o preço por escrito.
 q_wa: Converse pelo WhatsApp
 q_wap: O jeito mais rápido. Você pode escrever em português. Estou no Paquistão (UTC+5) e respondo quando estou online.
 q_wab: Abrir o WhatsApp
+q_btn: Faça uma pergunta
+c_h: Assistente da Botrada
+c_ai: É uma IA e pode errar. O Qadir confirma cada preço pessoalmente.
+c_hi: Olá! Pergunte sobre um robô, um preço ou como funciona um pedido. Você pode escrever no seu idioma.
+c_ph: Digite sua pergunta
+c_send: Enviar
+c_wa: Falar com o Qadir no WhatsApp
+c_more: E-mail e outras formas
+c_wait: Escrevendo uma resposta
+c_err: Não consigo responder a isso agora. Pergunte ao Qadir no WhatsApp ou por e-mail.
+c_slow: Foram muitas perguntas seguidas. Espere um minuto, por favor.
+c_close: Fechar
+c_priv: As mensagens vão para um serviço de IA na Cloudflare. Não escreva senhas nem chaves de API.
+c_q1: Quanto custa um robô para MT5?
+c_q2: Você pode automatizar minha estratégia?
+c_q3: Como eu pago?

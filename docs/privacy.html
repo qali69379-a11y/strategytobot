@@ -40,6 +40,8 @@
 <p>Some pages may contain affiliate links to brokers or trading tools. If you sign up through one, we may earn a commission at no extra cost to you. These links are always marked, and they never change what the tools calculate.</p>
 <h2>Analytics</h2>
 <p>We use GoatCounter and Cloudflare Web Analytics, two privacy-friendly counters that set no cookies, to count page visits and measure loading speed. These counts do not identify you. Cloudflare also hosts this site and handles visitors' IP addresses to deliver the pages and block attacks.</p>
+<h2>The AI assistant</h2>
+<p>If you use the chat in the corner, your messages are sent to an AI model that runs at Cloudflare, only to write the answer. We do not store the chat; it stays in your browser until you close the tab. Your IP address is used for a moment to limit how many questions one visitor can send. The assistant can be wrong, so check anything important with us. Please do not write passwords, API keys or other private details in it.</p>
 <h2>Links to other sites</h2>
 <p>Links to Fiverr, Upwork, TradingView or brokers take you to sites with their own policies.</p>
 <h2>Changes</h2>
@@ -78,7 +80,9 @@
 <li><a href="https://www.tiktok.com/@strategytobot.dev" rel="noopener">TikTok videos</a></li></ul>
 <p>&copy; <span id="yr">2026</span> Botrada</p></div>
 </div></footer>
-<a class="btn ask" href="contact">Questions? Ask me</a>
+<a class="btn ask" id="ask" href="contact">Ask a question</a>
+<script>window.BC = {"h": "Botrada assistant", "ai": "This is an AI and it can be wrong. Qadir confirms every price himself.", "hi": "Hello! Ask me about a bot, a price or how an order works. You can write in your own language.", "ph": "Type your question", "send": "Send", "wa": "Talk to Qadir on WhatsApp", "more": "Email and other ways", "wait": "Writing an answer", "err": "I cannot answer that right now. Please ask Qadir on WhatsApp or by email.", "slow": "That was a lot of questions at once. Please wait a minute.", "close": "Close", "priv": "Messages go to an AI service at Cloudflare. Do not write passwords or API keys.", "q1": "What does an MT5 bot cost?", "q2": "Can you automate my strategy?", "q3": "How do I pay?", "n": "057117462329"};</script>
+<script src="assets/chat.js" defer></script>
 <script>{var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}</script>
 
 <script src="assets/lang.js"></script>

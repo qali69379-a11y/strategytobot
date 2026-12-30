@@ -193,7 +193,6 @@ dq3: ¿Puedo probar antes un bot ya listo?
 da3: Sí. Cada bot de oro tiene una demo gratis en MQL5 para tu propio probador de estrategias. El pedido directo te da una licencia para un número de cuenta MT5, y puedo pasarla si cambias de cuenta.
 s_mo: o {r} al mes
 q_n: Contacto
-q_btn: ¿Dudas? Pregúntame
 q_t: Contacto | Pregunta por un bot de trading | Botrada
 q_d: Pregunta por un bot de trading a medida para MT5 o cripto antes de pedirlo. Escribe por correo, o en Fiverr, Upwork o Contra. Preguntar es gratis.
 q_h1: Habla conmigo antes de pedir
@@ -215,3 +214,19 @@ q_s2: Paga solo cuando tengas por escrito el alcance y el precio.
 q_wa: Chatea por WhatsApp
 q_wap: La forma más rápida. Puedes escribir en español. Estoy en Pakistán (UTC+5) y respondo cuando estoy en línea.
 q_wab: Abrir WhatsApp
+q_btn: Haz una pregunta
+c_h: Asistente de Botrada
+c_ai: Es una IA y puede equivocarse. Qadir confirma cada precio personalmente.
+c_hi: ¡Hola! Pregúntame por un bot, un precio o cómo funciona un pedido. Puedes escribir en tu idioma.
+c_ph: Escribe tu pregunta
+c_send: Enviar
+c_wa: Hablar con Qadir por WhatsApp
+c_more: Correo y otras formas
+c_wait: Escribiendo una respuesta
+c_err: Ahora no puedo responder a eso. Pregunta a Qadir por WhatsApp o por correo.
+c_slow: Han sido muchas preguntas seguidas. Espera un minuto, por favor.
+c_close: Cerrar
+c_priv: Los mensajes van a un servicio de IA en Cloudflare. No escribas contraseñas ni claves API.
+c_q1: ¿Cuánto cuesta un bot para MT5?
+c_q2: ¿Puedes automatizar mi estrategia?
+c_q3: ¿Cómo pago?

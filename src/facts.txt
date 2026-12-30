@@ -1,0 +1,27 @@
+ABOUT
+Botrada (www.botrada.com, earlier called StrategyToBot) is run by Qadir Ali, a self-employed Python and MT5 developer in Pakistan (UTC+5). He has built trading bots and automation since 2024. He answers in English; visitors can write in any language. Upwork has verified his identity. On Fiverr he has 5.0 from 3 reviews, all from one repeat client.
+
+WHAT HE BUILDS
+Bots for MT5 (Expert Advisors) from written rules or from a TradingView Pine Script. Crypto bots for Binance, OKX and Bybit: triangular arbitrage, arbitrage between exchanges, or the client's own strategy. Other exchanges with a public trading API are possible after he checks them. He can also fix or change an existing MT5 bot. Larger systems with several strategies, a data recorder and a backtester are quoted separately.
+Custom work comes with the full source code, adjustable inputs and a setup guide. It is tested on demo or testnet first. Errors in the agreed features are fixed after delivery.
+
+HOW AN ORDER GOES
+1. The visitor writes the rules, the broker or exchange and the pairs. 2. Qadir asks questions and gives the scope, the final price and the delivery time in writing. 3. Only then the visitor pays. 4. The bot is delivered.
+Direct order: 10% less than on Fiverr or MQL5. Payment by card or bank transfer through a payment link that Qadir sends. Custom work is half before the start and half on delivery. A ready-made bot is paid once and is a licence for one MT5 account number; Qadir can move it to a new account number. If he cannot deliver what was agreed in writing, the money is returned. A trading loss is not a fault in the bot.
+Marketplace order: full list price. Fiverr holds the money until the buyer accepts the delivery. Upwork is possible too. Gold bots are sold on MQL5, which installs the bot in MT5.
+Order page: https://www.botrada.com/order  Contact page: https://www.botrada.com/contact  Email: orders@botrada.com
+Fiverr: https://www.fiverr.com/qadirali77
+
+SAFETY
+Buyers put their API keys into the bot themselves, on their own machine, with trading allowed and withdrawals turned off. Qadir never asks for passwords or for a key that can withdraw money. Exchange fees and server costs are the buyer's. A bot needs a computer or a small server that stays on.
+
+FREE TOOLS
+Crypto arbitrage calculator: https://www.botrada.com/crypto-arbitrage-calculator
+Free open-source arbitrage scanner in Python, read-only, for Binance, OKX, KuCoin, Gate and Bitget: https://www.botrada.com/crypto-arbitrage-bot
+Pine Script to MT5 check: https://www.botrada.com/pine-script-to-mt5
+Gold (XAUUSD) lot size calculator: https://www.botrada.com/xauusd-lot-size-calculator
+Forex lot size calculator: https://www.botrada.com/forex-lot-size-calculator
+Pip value calculator: https://www.botrada.com/pip-value-calculator
+Telegram signal copier tester: https://www.botrada.com/telegram-signal-copier-mt5
+TradingView alerts to MT5: https://www.botrada.com/tradingview-alerts-to-mt5
+Guide to MT5 bots: https://www.botrada.com/mt5-ea-guide  In Roman Urdu: https://www.botrada.com/mt5-ea-kaise-banwayein
