@@ -104,6 +104,40 @@
   ]
  },
  {
+  "slug": "crypto-arbitrage-bot.html",
+  "body": "arbbot.html",
+  "prio": "0.9",
+  "gig": "arb",
+  "title": "Crypto Arbitrage Bot | Free Scanner and Custom Builds | Botrada",
+  "desc": "Free, open-source crypto arbitrage scanner for Binance, OKX, KuCoin, Gate and Bitget: price gaps after fees, no API key. Custom arbitrage bots from $90.",
+  "faqs": [
+   [
+    "Is the scanner really free?",
+    "Yes. The code is public on GitHub under the MIT licence, so you can read it, change it and use it in your own work."
+   ],
+   [
+    "Can the scanner trade for me?",
+    "No. It only reads public prices and shows the gaps. A bot that places orders is a separate build, made for your exchanges and your limits."
+   ],
+   [
+    "Will an arbitrage bot make a profit?",
+    "No one can promise that. Most gaps are smaller than the fees or too small in size, and many bots compete for the rest. Run the scanner for a few days first and see what is there at your own fee level."
+   ],
+   [
+    "Do you need my API keys to build the bot?",
+    "No. You put the keys into the bot yourself, on your own machine. Create them with trading allowed and withdrawals turned off, and never send them in a chat."
+   ],
+   [
+    "Which exchanges can a bot use?",
+    "Binance, OKX and Bybit are the usual ones. Others with a public trading API are possible; tell me which ones you use and I check them before I give a price."
+   ]
+  ],
+  "cta": [
+   "Want the gaps traded, not just shown?",
+   "Tell me your exchanges, coins and fee level. You get the scope and price in writing before you pay."
+  ]
+ },
+ {
   "slug": "pine-script-to-mt5.html",
   "body": "pine.html",
   "scripts": "pine.js",

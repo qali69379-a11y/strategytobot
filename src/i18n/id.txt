@@ -192,3 +192,23 @@ da2: Saya memperbaiki kesalahan pada fitur yang disepakati setelah serah terima.
 dq3: Bisakah saya mencoba bot siap pakai dulu?
 da3: Bisa. Setiap bot emas punya demo gratis di MQL5 untuk strategy tester Anda sendiri. Pesanan langsung memberi lisensi untuk satu nomor akun MT5, dan saya bisa memindahkannya jika Anda ganti akun.
 s_mo: atau {r} per bulan
+q_n: Kontak
+q_btn: Ada pertanyaan?
+q_t: Kontak | Tanya soal bot trading | Botrada
+q_d: Tanyakan bot trading khusus untuk MT5 atau kripto sebelum memesan. Tulis lewat email, atau di Fiverr, Upwork, atau Contra. Bertanya gratis.
+q_h1: Hubungi saya sebelum memesan
+q_lead: Tanyakan ide, harga, atau bot yang sudah Anda dapat dari saya. Bertanya gratis dan Anda tidak wajib memesan.
+q_e: Tulis email
+q_ep: Cara paling mudah. Saya membaca setiap pesan sendiri. Anda boleh menulis dalam bahasa Indonesia; saya membalas dalam bahasa Inggris.
+q_eb: Buka email
+q_ec: Salin alamat
+q_ok: Alamat disalin.
+q_m: Atau tulis di sebuah platform
+q_mp: Jika Anda lebih suka situs yang menyimpan pesan dan menahan pembayaran, tulis kepada saya di sana.
+q_w: Apa yang perlu ditulis
+q_w1: Apa yang harus dilakukan bot, dengan kata-kata sederhana.
+q_w2: Broker atau bursa Anda dan pasangan yang Anda perdagangkan.
+q_w3: Anggaran Anda dan kapan Anda membutuhkannya.
+q_s: Tetap aman
+q_s1: Saya tidak pernah meminta kata sandi atau kunci API yang bisa menarik dana.
+q_s2: Bayar hanya setelah lingkup kerja dan harganya tertulis.

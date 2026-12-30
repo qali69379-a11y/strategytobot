@@ -8,6 +8,7 @@ FIVERR_EA = 'https://www.fiverr.com/qadirali77/develop-a-custom-mt5-expert-advis
 FIVERR_ARB = 'https://www.fiverr.com/qadirali77/develop-a-professional-hft-crypto-arbitrage-bot-and-dark-pool-system'
 FIVERR = 'https://www.fiverr.com/qadirali77'
 UPWORK = 'https://www.upwork.com/freelancers/~0171de03e2a18777f2'
+GITHUB = 'https://github.com/qali69379-a11y/strategytobot/tree/main/crypto-arbitrage-scanner'
 CONTRA = 'https://contra.com/qadir_ali_wvzbukrk/work'
 YOUTUBE = 'https://www.youtube.com/@StrategyToBot'
 TIKTOK = 'https://www.tiktok.com/@strategytobot.dev'
@@ -26,8 +27,10 @@ OUT = os.path.join(HERE, '..', 'docs')
 
 NAV = [
     ('order.html', 'Order'),
+    ('contact.html', 'Contact'),
     ('index.html#bots', 'Gold bots'),
     ('custom-crypto-trading-bot.html', 'Crypto bots'),
+    ('crypto-arbitrage-bot.html', 'Arbitrage bot'),
     ('crypto-arbitrage-calculator.html', 'Arbitrage calculator'),
     ('pine-script-to-mt5.html', 'Pine to MT5'),
     ('xauusd-lot-size-calculator.html', 'Gold lot size'),
@@ -59,7 +62,7 @@ if TRADINGVIEW_LINK: AFF['{AFF_TV}'] = AFF['{AFF_TV}'] % html.escape(TRADINGVIEW
 
 # ---- languages: code -> folder. Each has the three pages in LOC_PAGES, translated in i18n/<code>.txt ----
 LANGS = ['es', 'pt', 'ar', 'tr', 'id', 'fr', 'de']
-LOC_PAGES = ['index.html', 'order.html', 'custom-crypto-trading-bot.html', 'crypto-arbitrage-calculator.html']
+LOC_PAGES = ['index.html', 'order.html', 'contact.html', 'custom-crypto-trading-bot.html', 'crypto-arbitrage-calculator.html']
 
 
 def words(code):
@@ -170,6 +173,7 @@ FOOT = '''</main>
 <p>Trading carries risk. These tools are for planning and education, not financial advice. No bot or strategy can promise a profit; test on a demo account first.</p></div>
 <div><p><b>Tools</b></p><ul>
 <li><a href="crypto-arbitrage-calculator.html">Crypto arbitrage calculator</a></li>
+<li><a href="crypto-arbitrage-bot.html">Free arbitrage scanner</a></li>
 <li><a href="custom-crypto-trading-bot.html">Custom crypto bot</a></li>
 <li><a href="pine-script-to-mt5.html">Pine Script to MT5 check</a></li>
 <li><a href="telegram-signal-copier-mt5.html">Telegram signal tester</a></li>
@@ -182,6 +186,7 @@ FOOT = '''</main>
 <li><a href="mt5-ea-kaise-banwayein.html">MT5 EA guide (Roman Urdu)</a></li></ul></div>
 <div><p><b>Site</b></p><ul>
 <li><a href="order.html">Order a bot</a></li>
+<li><a href="contact.html">Contact</a></li>
 <li><a href="trendbreak-gold.html">TrendBreak Gold</a></li>
 <li><a href="goldstride-intraday.html">GoldStride Intraday</a></li>
 <li><a href="gold-triad-fast.html">Gold Triad Fast</a></li>
@@ -194,12 +199,17 @@ FOOT = '''</main>
 <li><a href="{tiktok}" rel="noopener">TikTok videos</a></li></ul>
 <p>&copy; <span id="yr">2026</span> {brand}</p></div>
 </div></footer>
-<script>{{var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}}</script>
+{ask}<script>{{var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}}</script>
 {scripts}
 <script src="assets/lang.js"></script>
 {counter}</body>
 </html>
 '''
+
+
+def ask(code, slug):
+    """The button in the corner of every page that leads to the contact page."""
+    return '' if slug in ('contact.html', 'order.html') else '<a class="btn ask" href="contact.html">%s</a>\n' % W[code]['q_btn']
 
 
 def faq_ld(faqs):
@@ -218,7 +228,7 @@ def page(slug, title, desc, body, faqs=None, cta=None, scripts='', extra_head=''
     ads = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" crossorigin="anonymous"></script>\n' % ADSENSE_CLIENT) if ADSENSE_CLIENT else ''
     out = HEAD.format(title=html.escape(title), desc=html.escape(desc), url=url, brand=BRAND, nav=nav, alts=alternates(slug), lang=switcher('en', slug), tag=W['en']['tag'],
                       adsense=ads, extra_head=extra_head, ld=json.dumps(data, ensure_ascii=False))
-    b = body.replace('{FIVERR_EA}', FIVERR_EA).replace('{FIVERR_ARB}', FIVERR_ARB).replace('{FIVERR}', FIVERR).replace('{UPWORK}', UPWORK).replace('{CONTRA}', CONTRA).replace('{YOUTUBE}', YOUTUBE).replace('{TIKTOK}', TIKTOK)
+    b = body.replace('{FIVERR_EA}', FIVERR_EA).replace('{FIVERR_ARB}', FIVERR_ARB).replace('{FIVERR}', FIVERR).replace('{UPWORK}', UPWORK).replace('{CONTRA}', CONTRA).replace('{YOUTUBE}', YOUTUBE).replace('{TIKTOK}', TIKTOK).replace('{GITHUB}', GITHUB)
     for k, v in AFF.items():
         b = b.replace(k, v)
     if faqs:
@@ -227,7 +237,7 @@ def page(slug, title, desc, body, faqs=None, cta=None, scripts='', extra_head=''
     if cta:
         out += CTA.format(h=cta[0], p=cta[1], fiverr=FIVERR_ARB if gig == 'arb' else FIVERR_EA, upwork=UPWORK)
     counter = ('<script data-goatcounter="https://%s.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n' % GOATCOUNTER) if GOATCOUNTER else ''
-    out += FOOT.format(fiverr=FIVERR, upwork=UPWORK, contra=CONTRA, youtube=YOUTUBE, tiktok=TIKTOK, brand=BRAND, scripts=scripts, counter=counter)
+    out += FOOT.format(fiverr=FIVERR, upwork=UPWORK, contra=CONTRA, youtube=YOUTUBE, tiktok=TIKTOK, brand=BRAND, scripts=scripts, counter=counter, ask=ask('en', slug))
     with open(os.path.join(OUT, slug), 'w') as f:
         f.write(fill(out))
     return url
@@ -240,6 +250,7 @@ LOC_FOOT = '''</main>
 <li><a href="crypto-arbitrage-calculator.html">[[n_calc]]</a></li>
 <li><a href="custom-crypto-trading-bot.html">[[n_bot]]</a></li>
 <li><a href="index.html#bots">[[n_gold]]</a></li>
+<li><a href="contact.html">[[q_n]]</a></li>
 <li><a href="../index.html" hreflang="en">[[f3]]</a></li>
 <li><a href="../about.html" hreflang="en">[[f_about]]</a></li>
 <li><a href="../privacy.html" hreflang="en">[[f_priv]]</a></li></ul></div>
@@ -256,21 +267,21 @@ LOC_FOOT = '''</main>
 
 def loc_page(code, slug):
     w = W[code]
-    src, js, t, faq, gig = {'order.html': ('order.html', 'order.js', 'd', [('dq%d' % i, 'da%d' % i) for i in (1, 2, 3)], FIVERR),
+    src, js, t, faq, gig = {'contact.html': ('contact.html', 'contact.js', 'q', [], FIVERR), 'order.html': ('order.html', 'order.js', 'd', [('dq%d' % i, 'da%d' % i) for i in (1, 2, 3)], FIVERR),
                             'index.html': ('home.html', 'home.js', 'h', [('bq%d' % i, 'ba%d' % i) for i in (1, 5, 3)], FIVERR),
                             'custom-crypto-trading-bot.html': ('cryptobot.html', 'cryptobot.js', 'b', [('bq%d' % i, 'ba%d' % i) for i in range(1, 6)], FIVERR_ARB),
                             'crypto-arbitrage-calculator.html': ('arb.html', 'arb.js', 'a', [('aq%d' % i, 'aa%d' % i) for i in range(1, 6)], FIVERR_ARB)}[slug]
     faqs = [(w[q], w[a]) for q, a in faq]
     nav = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == slug else '', w[k]) for h, k in (
-        ('custom-crypto-trading-bot.html', 'n_bot'), ('crypto-arbitrage-calculator.html', 'n_calc'), ('index.html#bots', 'n_gold'), ('order.html', 'd_h1')))
+        ('custom-crypto-trading-bot.html', 'n_bot'), ('crypto-arbitrage-calculator.html', 'n_calc'), ('index.html#bots', 'n_gold'), ('order.html', 'd_h1'), ('contact.html', 'q_n')))
     head = HEAD.format(title=html.escape(w[t + '_t']), desc=html.escape(w[t + '_d']), url=full(code, slug), brand=BRAND, nav=nav, alts=alternates(slug),
-                       lang=switcher(code, slug), tag=w['tag'], adsense='', extra_head='', ld=json.dumps(faq_ld(faqs) if slug != 'index.html' else
-                       {"@context": "https://schema.org", "@type": "WebPage", "name": w['h_t'], "inLanguage": code}, ensure_ascii=False))
+                       lang=switcher(code, slug), tag=w['tag'], adsense='', extra_head='', ld=json.dumps(faq_ld(faqs) if faqs and slug != 'index.html' else
+                       {"@context": "https://schema.org", "@type": "ContactPage" if slug == 'contact.html' else "WebPage", "name": w[t + '_t'], "inLanguage": code}, ensure_ascii=False))
     head = head.replace('<html lang="en">', '<html lang="%s"%s>' % (code, ' dir="rtl"' if code == 'ar' else ''), 1)
     if code == 'ar':
         head = head.replace('family=Space+Grotesk:wght@600;700', 'family=Space+Grotesk:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700')
     cta = CTA.format(h='[[x_h]]', p='[[x_p]]', fiverr=gig, upwork=UPWORK).replace('Order direct', '[[o_d]]').replace('Order on Fiverr', '[[o_f]]').replace('Hire on Upwork', '[[o_u]]')
-    out = read('i18n/' + src).replace('{FAQ}', faq_html(faqs)) + ('' if slug == 'order.html' else cta) + LOC_FOOT
+    out = read('i18n/' + src).replace('{FAQ}', faq_html(faqs)) + ('' if slug in ('order.html', 'contact.html') else cta) + LOC_FOOT + ask(code, slug)
     out = tpl(out, code)
     for k, v in (('{FIVERR_EA}', FIVERR_EA), ('{FIVERR_ARB}', FIVERR_ARB), ('{FIVERR}', FIVERR), ('{UPWORK}', UPWORK), ('{CONTRA}', CONTRA), ('{YOUTUBE}', YOUTUBE), ('{TIKTOK}', TIKTOK)):
         out = out.replace(k, v)
@@ -332,6 +343,8 @@ def build():
                           tuple(p['cta']) if p.get('cta') else None, scripts, p.get('extra_head', ''), gig=p.get('gig')), p.get('prio', '0.8')))
     w = W['en']
     urls.append((page('order.html', w['d_t'], w['d_d'], tpl(read('i18n/order.html'), 'en'), [(w['dq%d' % i], w['da%d' % i]) for i in (1, 2, 3)], None, read('order.js')), '0.9'))
+    urls.append((page('contact.html', w['q_t'], w['q_d'], tpl(read('i18n/contact.html'), 'en'), None, None, read('contact.js'),
+                      ld={"@context": "https://schema.org", "@type": "ContactPage", "name": w['q_t']}), '0.7'))
     for b in json.loads(read('bots.json')):
         urls.append((bot_page(b), '0.9'))
     for c in LANGS:

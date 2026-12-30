@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Arbitrage Bot | Free Scanner and Custom Builds | Botrada</title>
+<meta name="description" content="Free, open-source crypto arbitrage scanner for Binance, OKX, KuCoin, Gate and Bitget: price gaps after fees, no API key. Custom arbitrage bots from $90.">
+<link rel="canonical" href="https://www.botrada.com/crypto-arbitrage-bot">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Botrada">
+<meta property="og:title" content="Crypto Arbitrage Bot | Free Scanner and Custom Builds | Botrada">
+<meta property="og:description" content="Free, open-source crypto arbitrage scanner for Binance, OKX, KuCoin, Gate and Bitget: price gaps after fees, no API key. Custom arbitrage bots from $90.">
+<meta property="og:url" content="https://www.botrada.com/crypto-arbitrage-bot">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1240e0">
+<meta name="google-site-verification" content="8qqaK3TCgr9NzYvJz9P9WUsTXbviXWaueoZxMj81qQY" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the scanner really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The code is public on GitHub under the MIT licence, so you can read it, change it and use it in your own work."}}, {"@type": "Question", "name": "Can the scanner trade for me?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only reads public prices and shows the gaps. A bot that places orders is a separate build, made for your exchanges and your limits."}}, {"@type": "Question", "name": "Will an arbitrage bot make a profit?", "acceptedAnswer": {"@type": "Answer", "text": "No one can promise that. Most gaps are smaller than the fees or too small in size, and many bots compete for the rest. Run the scanner for a few days first and see what is there at your own fee level."}}, {"@type": "Question", "name": "Do you need my API keys to build the bot?", "acceptedAnswer": {"@type": "Answer", "text": "No. You put the keys into the bot yourself, on your own machine. Create them with trading allowed and withdrawals turned off, and never send them in a chat."}}, {"@type": "Question", "name": "Which exchanges can a bot use?", "acceptedAnswer": {"@type": "Answer", "text": "Binance, OKX and Bybit are the usual ones. Others with a public trading API are possible; tell me which ones you use and I check them before I give a price."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="./">Bot<span>rada</span></a><span class="tagline">Custom trading bots</span>
+<details class="lang"><summary>English</summary><ul id="langs" data-off><li><a href="./" data-lang="en" hreflang="en" lang="en" dir="ltr" data-bar="This page is available in English." data-go="Read in English" aria-current="true">English</a></li><li><a href="es/" data-lang="es" hreflang="es" lang="es" dir="ltr" data-bar="Esta página está disponible en español." data-go="Leer en español">Español</a></li><li><a href="pt/" data-lang="pt" hreflang="pt" lang="pt" dir="ltr" data-bar="Esta página está disponível em português." data-go="Ler em português">Português</a></li><li><a href="ar/" data-lang="ar" hreflang="ar" lang="ar" dir="rtl" data-bar="هذه الصفحة متاحة باللغة العربية." data-go="اقرأ بالعربية">العربية</a></li><li><a href="tr/" data-lang="tr" hreflang="tr" lang="tr" dir="ltr" data-bar="Bu sayfa Türkçe olarak da var." data-go="Türkçe oku">Türkçe</a></li><li><a href="id/" data-lang="id" hreflang="id" lang="id" dir="ltr" data-bar="Halaman ini tersedia dalam bahasa Indonesia." data-go="Baca dalam bahasa Indonesia">Bahasa Indonesia</a></li><li><a href="fr/" data-lang="fr" hreflang="fr" lang="fr" dir="ltr" data-bar="Cette page existe en français." data-go="Lire en français">Français</a></li><li><a href="de/" data-lang="de" hreflang="de" lang="de" dir="ltr" data-bar="Diese Seite gibt es auch auf Deutsch." data-go="Auf Deutsch lesen">Deutsch</a></li></ul></details><nav class="nav" aria-label="Main"><a href="order">Order</a><a href="contact">Contact</a><a href="./#bots">Gold bots</a><a href="custom-crypto-trading-bot">Crypto bots</a><a href="crypto-arbitrage-bot" aria-current="page">Arbitrage bot</a><a href="crypto-arbitrage-calculator">Arbitrage calculator</a><a href="pine-script-to-mt5">Pine to MT5</a><a href="xauusd-lot-size-calculator">Gold lot size</a><a href="forex-lot-size-calculator">Forex lot size</a><a href="pip-value-calculator">Pip value</a><a href="telegram-signal-copier-mt5">Signal copier</a><a href="tradingview-alerts-to-mt5">Alerts to MT5</a><a href="mt5-ea-guide">EA guide</a><a href="mt5-ea-kaise-banwayein">Urdu</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap cols">
+<div class="prose">
+<h1>Crypto arbitrage bot: start with a free scanner</h1>
+<p class="lead">See the real price gaps between Binance, OKX, KuCoin, Gate and Bitget after fees, on your own computer. If you then want a bot that trades them, I build it.</p>
+<p>The scanner only reads public prices. It needs no API key and no account, and it cannot place an order.</p>
+<div class="btns"><a class="btn" href="https://github.com/qali69379-a11y/strategytobot/tree/main/crypto-arbitrage-scanner" rel="noopener">Get the free scanner on GitHub</a><a class="btn alt" href="#builds">See bot prices</a></div>
+</div>
+<div class="panel" style="align-self:start"><h2>Run it in one minute</h2>
+<p>It needs Python 3.8 or newer and nothing else. Download <b>scanner.py</b> and type:</p>
+<pre class="cmd">python3 scanner.py</pre>
+<p style="margin-top:12px">Only your coins, again every 10 seconds:</p>
+<pre class="cmd">python3 scanner.py --coins BTC,ETH,SOL --watch 10</pre>
+<p style="margin-top:12px">Three-step loops on one exchange:</p>
+<pre class="cmd">python3 scanner.py --triangular okx</pre>
+<p class="small" style="margin:12px 0 0">On Windows, type <b>py</b> in place of python3.</p></div>
+</div></section>
+
+<section class="band zone"><div class="wrap">
+<h2>What one real scan showed</h2>
+<p class="lead">30 December 2026, 07:57 UTC, with a 0.10% fee on each side.</p>
+<div class="grid2" style="margin-top:18px">
+<div class="panel"><table>
+<thead><tr><th>Coin</th><th>Buy, then sell</th><th class="n">Gap</th><th class="n">After fees</th><th class="n">Size</th></tr></thead>
+<tbody>
+<tr><td>TAO</td><td>Binance to KuCoin</td><td class="n">1.59%</td><td class="n buy">1.39%</td><td class="n">$2,876</td></tr>
+<tr><td>AKT</td><td>KuCoin to Gate</td><td class="n">1.13%</td><td class="n buy">0.93%</td><td class="n">$32</td></tr>
+<tr><td>ZEC</td><td>KuCoin to OKX</td><td class="n">0.51%</td><td class="n buy">0.31%</td><td class="n">$24</td></tr>
+<tr><td>SOL</td><td>Binance to KuCoin</td><td class="n">0.17%</td><td class="n sell">-0.03%</td><td class="n">$19</td></tr>
+<tr><td>XRP</td><td>Binance to KuCoin</td><td class="n">0.09%</td><td class="n sell">-0.11%</td><td class="n">$2,360</td></tr>
+</tbody></table>
+<p class="small" style="margin:12px 0 0">Size is what you could trade at that price, in USDT.</p></div>
+<div class="prose">
+<p>At first look, 59 gaps were above the fees. The scanner then asked for the live order book of the best 20, and 11 were still there.</p>
+<p>Most of those were worth about $30 or less at that price. The big one, TAO, was still there half a minute later. A gap that stays open like that often means deposits or withdrawals of the coin are closed on one side.</p>
+<p>That is what arbitrage looks like in practice. The large coins sat below the fees, so a bot earns its place by being fast, by having low fees, and by saying no most of the time.</p>
+</div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>What a trading bot adds to the scanner</h2>
+<div class="grid2" style="margin-top:18px">
+<div class="prose"><ul>
+<li>A live order book for each exchange, in place of a scan every few seconds</li>
+<li>Both orders sent together, and a rule for when only one of them fills</li>
+<li>A daily loss limit and a kill switch</li></ul></div>
+<div class="prose"><ul>
+<li>Testnet or paper mode first, before real funds</li>
+<li>Telegram alerts, and a dashboard in the full system</li>
+<li>The full source code, running on your own computer or server with your own keys</li></ul></div>
+</div></div></section>
+
+<section class="band zone" id="builds"><div class="wrap">
+<h2>Bots I build</h2>
+<div class="grid3" style="margin-top:18px">
+<div class="card bot"><h3>Triangular bot</h3><p>Three trades on one exchange, with testnet mode and a kill switch.</p><p class="two-p"><span><b>$90</b> direct</span><span>$100 on Fiverr</span></p><div class="btns"><a class="btn" href="order?i=tri">Order</a></div></div>
+<div class="card bot"><h3>Two-exchange bot</h3><p>Automatic orders on two exchanges, a daily loss limit and Telegram alerts.</p><p class="two-p"><span><b>$270</b> direct</span><span>$300 on Fiverr</span></p><div class="btns"><a class="btn" href="order?i=cross">Order</a></div></div>
+<div class="card bot"><h3>Full arbitrage system</h3><p>Up to three exchanges, cross-exchange and triangular, with a dashboard and risk controls.</p><p class="two-p"><span><b>$630</b> direct</span><span>$700 on Fiverr</span></p><div class="btns"><a class="btn" href="order?i=full">Order</a></div></div>
+</div>
+<p style="margin-top:18px">These are starting prices from December 2026. A larger system with several strategies, a data recorder and a backtester is quoted separately, after I read what you need. <a href="contact">Ask me about it</a>.</p>
+</div></section>
+
+<section class="band"><div class="wrap prose">
+<h2>Questions about the scanner and the bots</h2>
+<details><summary>Is the scanner really free?</summary><p>Yes. The code is public on GitHub under the MIT licence, so you can read it, change it and use it in your own work.</p></details>
+<details><summary>Can the scanner trade for me?</summary><p>No. It only reads public prices and shows the gaps. A bot that places orders is a separate build, made for your exchanges and your limits.</p></details>
+<details><summary>Will an arbitrage bot make a profit?</summary><p>No one can promise that. Most gaps are smaller than the fees or too small in size, and many bots compete for the rest. Run the scanner for a few days first and see what is there at your own fee level.</p></details>
+<details><summary>Do you need my API keys to build the bot?</summary><p>No. You put the keys into the bot yourself, on your own machine. Create them with trading allowed and withdrawals turned off, and never send them in a chat.</p></details>
+<details><summary>Which exchanges can a bot use?</summary><p>Binance, OKX and Bybit are the usual ones. Others with a public trading API are possible; tell me which ones you use and I check them before I give a price.</p></details>
+<p class="small" style="margin-top:18px"><a href="crypto-arbitrage-calculator">Crypto arbitrage calculator</a> &middot; <a href="custom-crypto-trading-bot">Describe your own bot</a></p>
+</div></section>
+<section class="band cta" id="order"><div class="wrap">
+<div><h2>Want the gaps traded, not just shown?</h2><p class="lead">Tell me your exchanges, coins and fee level. You get the scope and price in writing before you pay.</p></div>
+<div class="btns"><a class="btn" href="order">Order direct</a><a class="btn alt" href="https://www.fiverr.com/qadirali77/develop-a-professional-hft-crypto-arbitrage-bot-and-dark-pool-system" rel="noopener">Order on Fiverr</a><a class="btn alt" href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Hire on Upwork</a></div>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap">
+<div><p><b class="brand">Bot<span>rada</span></b></p>
+<p>Free tools for traders who want their rules to run as a bot on MT5 or a crypto exchange, and custom bot builds. Order direct, or through Fiverr or Upwork.</p>
+<p>Trading carries risk. These tools are for planning and education, not financial advice. No bot or strategy can promise a profit; test on a demo account first.</p></div>
+<div><p><b>Tools</b></p><ul>
+<li><a href="crypto-arbitrage-calculator">Crypto arbitrage calculator</a></li>
+<li><a href="crypto-arbitrage-bot">Free arbitrage scanner</a></li>
+<li><a href="custom-crypto-trading-bot">Custom crypto bot</a></li>
+<li><a href="pine-script-to-mt5">Pine Script to MT5 check</a></li>
+<li><a href="telegram-signal-copier-mt5">Telegram signal tester</a></li>
+<li><a href="xauusd-lot-size-calculator">XAUUSD lot size calculator</a></li>
+<li><a href="tradingview-alerts-to-mt5">TradingView alerts to MT5</a></li>
+<li><a href="forex-lot-size-calculator">Forex lot size calculator</a></li>
+<li><a href="pip-value-calculator">Pip value calculator</a></li>
+<li><a href="xauusdm-contract-size">XAUUSDm contract size</a></li>
+<li><a href="mt5-ea-guide">MT5 EA guide</a></li>
+<li><a href="mt5-ea-kaise-banwayein">MT5 EA guide (Roman Urdu)</a></li></ul></div>
+<div><p><b>Site</b></p><ul>
+<li><a href="order">Order a bot</a></li>
+<li><a href="contact">Contact</a></li>
+<li><a href="trendbreak-gold">TrendBreak Gold</a></li>
+<li><a href="goldstride-intraday">GoldStride Intraday</a></li>
+<li><a href="gold-triad-fast">Gold Triad Fast</a></li>
+<li><a href="about">About the developer</a></li>
+<li><a href="privacy">Privacy policy</a></li>
+<li><a href="https://www.fiverr.com/qadirali77" rel="noopener">Fiverr profile</a></li>
+<li><a href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Upwork profile</a></li>
+<li><a href="https://contra.com/qadir_ali_wvzbukrk/work" rel="noopener">Contra portfolio</a></li>
+<li><a href="https://www.youtube.com/@StrategyToBot" rel="noopener">YouTube videos</a></li>
+<li><a href="https://www.tiktok.com/@strategytobot.dev" rel="noopener">TikTok videos</a></li></ul>
+<p>&copy; <span id="yr">2026</span> Botrada</p></div>
+</div></footer>
+<a class="btn ask" href="contact">Questions? Ask me</a>
+<script>{var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}</script>
+
+<script src="assets/lang.js"></script>
+<script data-goatcounter="https://strategytobot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -192,3 +192,23 @@ da2: Teslimattan sonra, anlaştığımız özelliklerdeki hataları düzeltirim.
 dq3: Hazır botu önce deneyebilir miyim?
 da3: Evet. Her altın botunun MQL5'te, kendi strateji test aracınız için ücretsiz demosu var. Doğrudan sipariş bir MT5 hesap numarası için lisans verir, hesabınız değişirse lisansı taşıyabilirim.
 s_mo: veya aylık {r}
+q_n: İletişim
+q_btn: Sorunuz mu var?
+q_t: İletişim | Trading botu hakkında sorun | Botrada
+q_d: Sipariş vermeden önce MT5 veya kripto için özel trading botu hakkında sorun. E-posta, Fiverr, Upwork veya Contra ile yazın. Soru sormak ücretsiz.
+q_h1: Sipariş vermeden önce bana yazın
+q_lead: Bir fikri, bir fiyatı veya benden aldığınız bir botu sorun. Soru sormak ücretsizdir, sipariş vermek zorunda değilsiniz.
+q_e: E-posta yazın
+q_ep: En kolay yol. Her mesajı kendim okurum. Türkçe yazabilirsiniz, İngilizce yanıt veririm.
+q_eb: E-postayı aç
+q_ec: Adresi kopyala
+q_ok: Adres kopyalandı.
+q_m: Ya da bir platformdan yazın
+q_mp: Mesajları saklayan ve ödemeyi tutan bir site isterseniz bana oradan yazın.
+q_w: Ne yazmalı
+q_w1: Botun ne yapması gerektiğini sade sözlerle.
+q_w2: Aracı kurumunuzu veya borsanızı ve işlem yaptığınız pariteleri.
+q_w3: Bütçenizi ve ne zaman gerektiğini.
+q_s: Güvende kalın
+q_s1: Asla şifre veya para çekme izni olan bir API anahtarı istemem.
+q_s2: Kapsamı ve fiyatı yazılı olarak almadan ödeme yapmayın.

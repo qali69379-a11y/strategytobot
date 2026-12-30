@@ -192,3 +192,23 @@ da2: Eu corrijo erros nas funções combinadas depois da entrega. Se eu não con
 dq3: Posso testar um robô pronto antes?
 da3: Sim. Cada robô de ouro tem uma demo grátis no MQL5 para o seu próprio testador de estratégias. O pedido direto dá uma licença para um número de conta MT5, e eu posso transferi-la se você mudar de conta.
 s_mo: ou {r} por mês
+q_n: Contato
+q_btn: Dúvidas? Pergunte
+q_t: Contato | Pergunte sobre um robô de trading | Botrada
+q_d: Pergunte sobre um robô de trading sob medida para MT5 ou cripto antes de pedir. Escreva por e-mail, ou no Fiverr, Upwork ou Contra. Perguntar é grátis.
+q_h1: Fale comigo antes de pedir
+q_lead: Pergunte sobre uma ideia, um preço ou um robô que você já tem de mim. Perguntar é grátis e você não precisa pedir nada.
+q_e: Escreva um e-mail
+q_ep: O jeito mais simples. Eu mesmo leio cada mensagem. Você pode escrever em português; respondo em inglês.
+q_eb: Abrir e-mail
+q_ec: Copiar endereço
+q_ok: Endereço copiado.
+q_m: Ou escreva em uma plataforma
+q_mp: Se você prefere um site que guarde as mensagens e segure o pagamento, escreva para mim lá.
+q_w: O que escrever
+q_w1: O que o robô deve fazer, em palavras simples.
+q_w2: Sua corretora ou exchange e os pares que você opera.
+q_w3: Seu orçamento e para quando você precisa.
+q_s: Sua segurança
+q_s1: Nunca peço senha nem chave de API que permita sacar dinheiro.
+q_s2: Pague só depois de ter o escopo e o preço por escrito.

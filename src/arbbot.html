@@ -1,0 +1,66 @@
+<section class="band"><div class="wrap cols">
+<div class="prose">
+<h1>Crypto arbitrage bot: start with a free scanner</h1>
+<p class="lead">See the real price gaps between Binance, OKX, KuCoin, Gate and Bitget after fees, on your own computer. If you then want a bot that trades them, I build it.</p>
+<p>The scanner only reads public prices. It needs no API key and no account, and it cannot place an order.</p>
+<div class="btns"><a class="btn" href="{GITHUB}" rel="noopener">Get the free scanner on GitHub</a><a class="btn alt" href="#builds">See bot prices</a></div>
+</div>
+<div class="panel" style="align-self:start"><h2>Run it in one minute</h2>
+<p>It needs Python 3.8 or newer and nothing else. Download <b>scanner.py</b> and type:</p>
+<pre class="cmd">python3 scanner.py</pre>
+<p style="margin-top:12px">Only your coins, again every 10 seconds:</p>
+<pre class="cmd">python3 scanner.py --coins BTC,ETH,SOL --watch 10</pre>
+<p style="margin-top:12px">Three-step loops on one exchange:</p>
+<pre class="cmd">python3 scanner.py --triangular okx</pre>
+<p class="small" style="margin:12px 0 0">On Windows, type <b>py</b> in place of python3.</p></div>
+</div></section>
+
+<section class="band zone"><div class="wrap">
+<h2>What one real scan showed</h2>
+<p class="lead">30 December 2026, 07:57 UTC, with a 0.10% fee on each side.</p>
+<div class="grid2" style="margin-top:18px">
+<div class="panel"><table>
+<thead><tr><th>Coin</th><th>Buy, then sell</th><th class="n">Gap</th><th class="n">After fees</th><th class="n">Size</th></tr></thead>
+<tbody>
+<tr><td>TAO</td><td>Binance to KuCoin</td><td class="n">1.59%</td><td class="n buy">1.39%</td><td class="n">$2,876</td></tr>
+<tr><td>AKT</td><td>KuCoin to Gate</td><td class="n">1.13%</td><td class="n buy">0.93%</td><td class="n">$32</td></tr>
+<tr><td>ZEC</td><td>KuCoin to OKX</td><td class="n">0.51%</td><td class="n buy">0.31%</td><td class="n">$24</td></tr>
+<tr><td>SOL</td><td>Binance to KuCoin</td><td class="n">0.17%</td><td class="n sell">-0.03%</td><td class="n">$19</td></tr>
+<tr><td>XRP</td><td>Binance to KuCoin</td><td class="n">0.09%</td><td class="n sell">-0.11%</td><td class="n">$2,360</td></tr>
+</tbody></table>
+<p class="small" style="margin:12px 0 0">Size is what you could trade at that price, in USDT.</p></div>
+<div class="prose">
+<p>At first look, 59 gaps were above the fees. The scanner then asked for the live order book of the best 20, and 11 were still there.</p>
+<p>Most of those were worth about $30 or less at that price. The big one, TAO, was still there half a minute later. A gap that stays open like that often means deposits or withdrawals of the coin are closed on one side.</p>
+<p>That is what arbitrage looks like in practice. The large coins sat below the fees, so a bot earns its place by being fast, by having low fees, and by saying no most of the time.</p>
+</div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>What a trading bot adds to the scanner</h2>
+<div class="grid2" style="margin-top:18px">
+<div class="prose"><ul>
+<li>A live order book for each exchange, in place of a scan every few seconds</li>
+<li>Both orders sent together, and a rule for when only one of them fills</li>
+<li>A daily loss limit and a kill switch</li></ul></div>
+<div class="prose"><ul>
+<li>Testnet or paper mode first, before real funds</li>
+<li>Telegram alerts, and a dashboard in the full system</li>
+<li>The full source code, running on your own computer or server with your own keys</li></ul></div>
+</div></div></section>
+
+<section class="band zone" id="builds"><div class="wrap">
+<h2>Bots I build</h2>
+<div class="grid3" style="margin-top:18px">
+<div class="card bot"><h3>Triangular bot</h3><p>Three trades on one exchange, with testnet mode and a kill switch.</p><p class="two-p"><span><b>{D100}</b> direct</span><span>$100 on Fiverr</span></p><div class="btns"><a class="btn" href="order.html?i=tri">Order</a></div></div>
+<div class="card bot"><h3>Two-exchange bot</h3><p>Automatic orders on two exchanges, a daily loss limit and Telegram alerts.</p><p class="two-p"><span><b>{D300}</b> direct</span><span>$300 on Fiverr</span></p><div class="btns"><a class="btn" href="order.html?i=cross">Order</a></div></div>
+<div class="card bot"><h3>Full arbitrage system</h3><p>Up to three exchanges, cross-exchange and triangular, with a dashboard and risk controls.</p><p class="two-p"><span><b>{D700}</b> direct</span><span>$700 on Fiverr</span></p><div class="btns"><a class="btn" href="order.html?i=full">Order</a></div></div>
+</div>
+<p style="margin-top:18px">These are starting prices from December 2026. A larger system with several strategies, a data recorder and a backtester is quoted separately, after I read what you need. <a href="contact.html">Ask me about it</a>.</p>
+</div></section>
+
+<section class="band"><div class="wrap prose">
+<h2>Questions about the scanner and the bots</h2>
+{FAQ}
+<p class="small" style="margin-top:18px"><a href="crypto-arbitrage-calculator.html">Crypto arbitrage calculator</a> &middot; <a href="custom-crypto-trading-bot.html">Describe your own bot</a></p>
+</div></section>

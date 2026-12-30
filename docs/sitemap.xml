@@ -3,6 +3,7 @@
   <url><loc>https://www.botrada.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://www.botrada.com/crypto-arbitrage-calculator</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.botrada.com/custom-crypto-trading-bot</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.botrada.com/crypto-arbitrage-bot</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.botrada.com/pine-script-to-mt5</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/telegram-signal-copier-mt5</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/xauusd-lot-size-calculator</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -15,35 +16,43 @@
   <url><loc>https://www.botrada.com/about</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.botrada.com/privacy</loc><changefreq>weekly</changefreq><priority>0.3</priority></url>
   <url><loc>https://www.botrada.com/order</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.botrada.com/contact</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.botrada.com/trendbreak-gold</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.botrada.com/goldstride-intraday</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.botrada.com/gold-triad-fast</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.botrada.com/es/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/es/order</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.botrada.com/es/contact</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/es/custom-crypto-trading-bot</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/es/crypto-arbitrage-calculator</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/pt/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/pt/order</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.botrada.com/pt/contact</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/pt/custom-crypto-trading-bot</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/pt/crypto-arbitrage-calculator</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/ar/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/ar/order</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.botrada.com/ar/contact</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/ar/custom-crypto-trading-bot</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/ar/crypto-arbitrage-calculator</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/tr/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/tr/order</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.botrada.com/tr/contact</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/tr/custom-crypto-trading-bot</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/tr/crypto-arbitrage-calculator</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/id/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/id/order</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.botrada.com/id/contact</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/id/custom-crypto-trading-bot</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/id/crypto-arbitrage-calculator</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/fr/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/fr/order</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.botrada.com/fr/contact</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/fr/custom-crypto-trading-bot</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/fr/crypto-arbitrage-calculator</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/de/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/de/order</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.botrada.com/de/contact</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/de/custom-crypto-trading-bot</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.botrada.com/de/crypto-arbitrage-calculator</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

@@ -192,3 +192,23 @@ da2: Fehler in den vereinbarten Funktionen behebe ich nach der Lieferung. Kann i
 dq3: Kann ich einen fertigen Bot vorher testen?
 da3: Ja. Zu jedem Gold-Bot gibt es auf MQL5 eine kostenlose Demo für Ihren eigenen Strategietester. Die direkte Bestellung gibt Ihnen eine Lizenz für eine MT5-Kontonummer, und ich kann sie übertragen, wenn Sie das Konto wechseln.
 s_mo: oder {r} im Monat
+q_n: Kontakt
+q_btn: Fragen? Schreiben Sie mir
+q_t: Kontakt | Fragen zu einem Trading-Bot | Botrada
+q_d: Fragen Sie vor der Bestellung nach einem eigenen Trading-Bot für MT5 oder Krypto. Per E-Mail oder auf Fiverr, Upwork oder Contra. Fragen kostet nichts.
+q_h1: Sprechen Sie mit mir, bevor Sie bestellen
+q_lead: Fragen Sie nach einer Idee, einem Preis oder einem Bot, den Sie schon von mir haben. Fragen kostet nichts und verpflichtet zu nichts.
+q_e: E-Mail schreiben
+q_ep: Der einfachste Weg. Ich lese jede Nachricht selbst. Sie können auf Deutsch schreiben, ich antworte auf Englisch.
+q_eb: E-Mail öffnen
+q_ec: Adresse kopieren
+q_ok: Adresse kopiert.
+q_m: Oder auf einer Plattform schreiben
+q_mp: Wenn Sie lieber eine Seite nutzen, die Nachrichten speichert und die Zahlung verwahrt, schreiben Sie mir dort.
+q_w: Was Sie schreiben sollten
+q_w1: Was der Bot tun soll, in einfachen Worten.
+q_w2: Ihren Broker oder Ihre Börse und die Paare, die Sie handeln.
+q_w3: Ihr Budget und bis wann Sie den Bot brauchen.
+q_s: Zu Ihrer Sicherheit
+q_s1: Ich frage nie nach einem Passwort oder nach einem API-Schlüssel, der Geld abheben kann.
+q_s2: Zahlen Sie erst, wenn Umfang und Preis schriftlich vorliegen.

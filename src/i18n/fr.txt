@@ -192,3 +192,23 @@ da2: Je corrige les erreurs des fonctions convenues après la livraison. Si je n
 dq3: Puis-je d'abord tester un bot prêt à l'emploi ?
 da3: Oui. Chaque bot or a une démo gratuite sur MQL5 pour votre propre testeur de stratégie. La commande directe donne une licence pour un numéro de compte MT5, et je peux la transférer si vous changez de compte.
 s_mo: ou {r} par mois
+q_n: Contact
+q_btn: Une question ?
+q_t: Contact | Une question sur un bot de trading | Botrada
+q_d: Posez vos questions sur un bot de trading sur mesure pour MT5 ou la crypto avant de commander. Par e-mail, ou sur Fiverr, Upwork ou Contra. C'est gratuit.
+q_h1: Parlez-moi avant de commander
+q_lead: Une idée, un prix ou un bot que vous avez déjà reçu de moi : demandez. C'est gratuit et vous n'êtes pas obligé de commander.
+q_e: Écrire un e-mail
+q_ep: Le plus simple. Je lis chaque message moi-même. Vous pouvez écrire en français ; je réponds en anglais.
+q_eb: Ouvrir l'e-mail
+q_ec: Copier l'adresse
+q_ok: Adresse copiée.
+q_m: Ou écrire sur une plateforme
+q_mp: Si vous préférez un site qui garde les messages et bloque le paiement, écrivez-moi là-bas.
+q_w: Que faut-il écrire
+q_w1: Ce que le bot doit faire, avec des mots simples.
+q_w2: Votre courtier ou votre exchange, et les paires que vous tradez.
+q_w3: Votre budget et la date souhaitée.
+q_s: Restez prudent
+q_s1: Je ne demande jamais de mot de passe, ni de clé API permettant de retirer de l'argent.
+q_s2: Ne payez qu'après avoir reçu par écrit le contenu et le prix.

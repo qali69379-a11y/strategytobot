@@ -192,3 +192,23 @@ da2: I fix errors in the agreed features after delivery. If I cannot deliver wha
 dq3: Can I test a ready-made bot first?
 da3: Yes. Every gold bot has a free demo on MQL5 for your own strategy tester. A direct order gives you a licence for one MT5 account number, and I can move it if you change your account.
 s_mo: or {r} a month
+q_n: Contact
+q_btn: Questions? Ask me
+q_t: Contact | Ask About a Trading Bot | Botrada
+q_d: Ask about a custom MT5 or crypto trading bot before you order. Write by email, or on Fiverr, Upwork or Contra. Questions are free.
+q_h1: Talk to me before you order
+q_lead: Ask about an idea, a price, or a bot you already have from me. Questions are free, and you do not have to order.
+q_e: Write an email
+q_ep: The simplest way. I read every message myself and answer in English.
+q_eb: Open email
+q_ec: Copy address
+q_ok: Address copied.
+q_m: Or write on a platform
+q_mp: If you prefer a site that keeps the messages and holds the payment, write to me there.
+q_w: What to write
+q_w1: What the bot should do, in plain words.
+q_w2: Your broker or exchange, and the pairs you trade.
+q_w3: Your budget, and when you need it.
+q_s: Stay safe
+q_s1: I never ask for a password, or for an API key that can withdraw money.
+q_s2: Pay only after you have the scope and the price in writing.
