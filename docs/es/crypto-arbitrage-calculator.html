@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de arbitraje de criptomonedas | Comisiones y slippage</title>
+<meta name="description" content="Calculadora de arbitraje cripto gratis. Escribe dos precios o un triángulo y mira la ganancia después de comisiones, slippage y transferencia.">
+<link rel="canonical" href="https://qali69379-a11y.github.io/strategytobot/es/crypto-arbitrage-calculator.html">
+<link rel="alternate" hreflang="en" href="https://qali69379-a11y.github.io/strategytobot/crypto-arbitrage-calculator.html">
+<link rel="alternate" hreflang="es" href="https://qali69379-a11y.github.io/strategytobot/es/crypto-arbitrage-calculator.html">
+<link rel="alternate" hreflang="pt" href="https://qali69379-a11y.github.io/strategytobot/pt/crypto-arbitrage-calculator.html">
+<link rel="alternate" hreflang="ar" href="https://qali69379-a11y.github.io/strategytobot/ar/crypto-arbitrage-calculator.html">
+<link rel="alternate" hreflang="tr" href="https://qali69379-a11y.github.io/strategytobot/tr/crypto-arbitrage-calculator.html">
+<link rel="alternate" hreflang="id" href="https://qali69379-a11y.github.io/strategytobot/id/crypto-arbitrage-calculator.html">
+<link rel="alternate" hreflang="fr" href="https://qali69379-a11y.github.io/strategytobot/fr/crypto-arbitrage-calculator.html">
+<link rel="alternate" hreflang="de" href="https://qali69379-a11y.github.io/strategytobot/de/crypto-arbitrage-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://qali69379-a11y.github.io/strategytobot/crypto-arbitrage-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StrategyToBot">
+<meta property="og:title" content="Calculadora de arbitraje de criptomonedas | Comisiones y slippage">
+<meta property="og:description" content="Calculadora de arbitraje cripto gratis. Escribe dos precios o un triángulo y mira la ganancia después de comisiones, slippage y transferencia.">
+<meta property="og:url" content="https://qali69379-a11y.github.io/strategytobot/es/crypto-arbitrage-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1240e0">
+<meta name="google-site-verification" content="8qqaK3TCgr9NzYvJz9P9WUsTXbviXWaueoZxMj81qQY" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿El arbitraje de criptomonedas sigue siendo rentable?", "acceptedAnswer": {"@type": "Answer", "text": "A veces, pero la mayoría de las diferencias visibles son menores que las comisiones o desaparecen antes de que se ejecute la segunda orden. Usa tus propias comisiones en la calculadora y no cuentes con una ganancia diaria fija."}}, {"@type": "Question", "name": "¿Qué diferencia necesito para no perder?", "acceptedAnswer": {"@type": "Answer", "text": "Más o menos las dos comisiones más el slippage de ambos lados. Con comisiones del 0.1% y un slippage del 0.02% por lado, los precios deben estar separados cerca de un 0.24% antes de que quede algo."}}, {"@type": "Question", "name": "¿Tengo que mover monedas entre exchanges en cada operación?", "acceptedAnswer": {"@type": "Answer", "text": "No. Muchos bots tienen USDT en un exchange y la moneda en el otro, operan en los dos a la vez y equilibran después. En ese caso pon el coste de transferencia en 0 y añádelo cuando muevas fondos."}}, {"@type": "Question", "name": "¿Qué es el arbitraje triangular?", "acceptedAnswer": {"@type": "Answer", "text": "Tres operaciones en un mismo exchange, por ejemplo de USDT a BTC, de BTC a ETH y de ETH a USDT. Si los tres precios no coinciden, queda una pequeña diferencia, y pagas la comisión tres veces."}}, {"@type": "Question", "name": "¿La calculadora usa precios en vivo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tú escribes los precios, por eso sirve para cualquier moneda y exchange. Un bot, en cambio, lee los libros de órdenes en vivo."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Strategy<span>To</span>Bot</a>
+<details class="lang"><summary>Español</summary><ul id="langs"><li><a href="../crypto-arbitrage-calculator.html" data-lang="en" hreflang="en" lang="en" dir="ltr" data-bar="This page is available in English." data-go="Read in English">English</a></li><li><a href="../es/crypto-arbitrage-calculator.html" data-lang="es" hreflang="es" lang="es" dir="ltr" data-bar="Esta página está disponible en español." data-go="Leer en español" aria-current="true">Español</a></li><li><a href="../pt/crypto-arbitrage-calculator.html" data-lang="pt" hreflang="pt" lang="pt" dir="ltr" data-bar="Esta página está disponível em português." data-go="Ler em português">Português</a></li><li><a href="../ar/crypto-arbitrage-calculator.html" data-lang="ar" hreflang="ar" lang="ar" dir="rtl" data-bar="هذه الصفحة متاحة باللغة العربية." data-go="اقرأ بالعربية">العربية</a></li><li><a href="../tr/crypto-arbitrage-calculator.html" data-lang="tr" hreflang="tr" lang="tr" dir="ltr" data-bar="Bu sayfa Türkçe olarak da var." data-go="Türkçe oku">Türkçe</a></li><li><a href="../id/crypto-arbitrage-calculator.html" data-lang="id" hreflang="id" lang="id" dir="ltr" data-bar="Halaman ini tersedia dalam bahasa Indonesia." data-go="Baca dalam bahasa Indonesia">Bahasa Indonesia</a></li><li><a href="../fr/crypto-arbitrage-calculator.html" data-lang="fr" hreflang="fr" lang="fr" dir="ltr" data-bar="Cette page existe en français." data-go="Lire en français">Français</a></li><li><a href="../de/crypto-arbitrage-calculator.html" data-lang="de" hreflang="de" lang="de" dir="ltr" data-bar="Diese Seite gibt es auch auf Deutsch." data-go="Auf Deutsch lesen">Deutsch</a></li></ul></details><nav class="nav" aria-label="Main"><a href="custom-crypto-trading-bot.html">Bots de cripto</a><a href="crypto-arbitrage-calculator.html" aria-current="page">Calculadora de arbitraje</a><a href="index.html#bots">Bots de oro para MT5</a><a href="index.html#hire">Precios</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<h1>Calculadora de arbitraje de criptomonedas</h1>
+<p class="lead">Mira cuánto vale de verdad una diferencia de precio después de las dos comisiones, el slippage y el coste de transferencia. Sirve para dos exchanges o para un triángulo en uno solo.</p>
+<div class="tool" style="margin-top:20px">
+<form class="panel" id="f" novalidate>
+<div class="field"><label id="mode-l">Tipo de arbitraje</label>
+<div class="seg" role="group" aria-labelledby="mode-l"><button type="button" id="m-cross" aria-pressed="true">Dos exchanges</button><button type="button" id="m-tri" aria-pressed="false">Triangular</button></div></div>
+<div class="field"><label for="size">Tamaño de la operación (USDT)</label><input id="size" type="number" inputmode="decimal" min="0" step="any" value="1000"></div>
+<div id="box-cross">
+<div class="row2">
+<div class="field"><label for="buy">Precio de compra, exchange A</label><input id="buy" type="number" inputmode="decimal" min="0" step="any" value="60000"></div>
+<div class="field"><label for="sell">Precio de venta, exchange B</label><input id="sell" type="number" inputmode="decimal" min="0" step="any" value="60180"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="feeA">Comisión en A (%)</label><input id="feeA" type="number" inputmode="decimal" min="0" step="any" value="0.1"></div>
+<div class="field"><label for="feeB">Comisión en B (%)</label><input id="feeB" type="number" inputmode="decimal" min="0" step="any" value="0.1"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="slip">Slippage por lado (%)</label><input id="slip" type="number" inputmode="decimal" min="0" step="any" value="0.02"></div>
+<div class="field"><label for="xfer">Coste de transferencia (USDT)</label><input id="xfer" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+</div>
+</div>
+<div id="box-tri" hidden>
+<div class="field"><label for="p1">Precio de BTC en USDT</label><input id="p1" type="number" inputmode="decimal" min="0" step="any" value="60000"></div>
+<div class="row2">
+<div class="field"><label for="p2">Precio de ETH en BTC</label><input id="p2" type="number" inputmode="decimal" min="0" step="any" value="0.05"></div>
+<div class="field"><label for="p3">Precio de ETH en USDT</label><input id="p3" type="number" inputmode="decimal" min="0" step="any" value="3015"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="fee">Comisión por operación (%)</label><input id="fee" type="number" inputmode="decimal" min="0" step="any" value="0.1"></div>
+<div class="field"><label for="slip3">Slippage por operación (%)</label><input id="slip3" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+</div>
+</div>
+<p class="small" style="margin:0" id="hint"></p>
+</form>
+<div class="result" aria-live="polite" id="out"></div>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap cols">
+<div class="prose">
+<h2>Por qué la mayoría de las diferencias no son dinero gratis</h2>
+<p>Una diferencia del 0.30% entre dos exchanges parece buena. Con una comisión del 0.1% y un slippage del 0.02% en cada lado, cerca del 0.24% se pierde antes de empezar. En una operación de $1,000 quedan unos $0.60, no $3.</p>
+<p>Tres cosas deciden el resto. El precio que ves debe seguir ahí cuando llega tu orden. Debe haber volumen suficiente a ese precio para tu tamaño. Y las dos órdenes tienen que ejecutarse, o te quedas con una moneda que no querías.</p>
+<p>Por eso importa más la diferencia para no perder que la que ves en pantalla. Nada la reduce tanto como unas comisiones más bajas.</p>
+</div>
+<div class="prose">
+<h2>Lo que tiene que hacer un bot</h2>
+<p>A mano, dos órdenes en dos exchanges tardan demasiado. Un bot hace el mismo cálculo con cada cambio de precio:</p>
+<ul>
+<li>mantiene el libro de órdenes en vivo de cada exchange, no solo el último precio</li>
+<li>tiene en cuenta comisiones y profundidad antes de enviar nada</li>
+<li>envía las dos órdenes a la vez y resuelve el caso en que solo se ejecuta una</li>
+<li>se detiene en un límite de pérdida diaria y tiene parada de emergencia</li>
+<li>funciona primero en testnet, antes de usar fondos reales</li>
+</ul>
+<p>Aun así, muchos bots compiten por las mismas diferencias, así que nadie puede prometer una ganancia diaria. Ten cuidado con quien lo haga.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="grid2">
+<div class="prose"><h2>Preguntas sobre el arbitraje de criptomonedas</h2>
+<details><summary>¿El arbitraje de criptomonedas sigue siendo rentable?</summary><p>A veces, pero la mayoría de las diferencias visibles son menores que las comisiones o desaparecen antes de que se ejecute la segunda orden. Usa tus propias comisiones en la calculadora y no cuentes con una ganancia diaria fija.</p></details>
+<details><summary>¿Qué diferencia necesito para no perder?</summary><p>Más o menos las dos comisiones más el slippage de ambos lados. Con comisiones del 0.1% y un slippage del 0.02% por lado, los precios deben estar separados cerca de un 0.24% antes de que quede algo.</p></details>
+<details><summary>¿Tengo que mover monedas entre exchanges en cada operación?</summary><p>No. Muchos bots tienen USDT en un exchange y la moneda en el otro, operan en los dos a la vez y equilibran después. En ese caso pon el coste de transferencia en 0 y añádelo cuando muevas fondos.</p></details>
+<details><summary>¿Qué es el arbitraje triangular?</summary><p>Tres operaciones en un mismo exchange, por ejemplo de USDT a BTC, de BTC a ETH y de ETH a USDT. Si los tres precios no coinciden, queda una pequeña diferencia, y pagas la comisión tres veces.</p></details>
+<details><summary>¿La calculadora usa precios en vivo?</summary><p>No. Tú escribes los precios, por eso sirve para cualquier moneda y exchange. Un bot, en cambio, lee los libros de órdenes en vivo.</p></details></div>
+<div class="panel"><h3>¿Quieres que este cálculo se haga solo?</h3>
+<p>Creo bots de arbitraje para Binance, OKX y Bybit, con modo testnet, parada de emergencia y el código fuente completo. Los triangulares empiezan en $100 y los de dos exchanges en $300.</p>
+<div class="btns"><a class="btn" href="custom-crypto-trading-bot.html">Describe tu bot</a><a class="btn alt" href="https://www.fiverr.com/qadirali77/develop-a-professional-hft-crypto-arbitrage-bot-and-dark-pool-system" rel="noopener">Ver el servicio en Fiverr</a></div></div>
+</div>
+</div></section>
+<section class="band cta" id="order"><div class="wrap">
+<div><h2>¿No sabes si tu idea se puede automatizar?</h2><p class="lead">Envía las reglas de todos modos. Recibes una respuesta clara, con alcance y precio, antes de hacer el pedido.</p></div>
+<div class="btns"><a class="btn" href="https://www.fiverr.com/qadirali77/develop-a-professional-hft-crypto-arbitrage-bot-and-dark-pool-system" rel="noopener">Pedir en Fiverr</a><a class="btn alt" href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Contratar en Upwork</a></div>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap">
+<div><p><b class="brand">Strategy<span>To</span>Bot</b></p><p>Bots de trading a medida para MT5 y exchanges de criptomonedas, con pedido a través de Fiverr o Upwork.</p><p>El trading conlleva riesgo. Este sitio sirve para planificar y aprender, no es asesoramiento financiero. Ningún bot puede prometer ganancias: prueba primero en una cuenta demo.</p></div>
+<div><ul>
+<li><a href="crypto-arbitrage-calculator.html">Calculadora de arbitraje</a></li>
+<li><a href="custom-crypto-trading-bot.html">Bots de cripto</a></li>
+<li><a href="index.html#bots">Bots de oro para MT5</a></li>
+<li><a href="../index.html" hreflang="en">Más herramientas (en inglés)</a></li>
+<li><a href="../about.html" hreflang="en">Sobre el desarrollador</a></li>
+<li><a href="../privacy.html" hreflang="en">Política de privacidad</a></li></ul></div>
+<div><ul>
+<li><a href="https://www.fiverr.com/qadirali77" rel="noopener">Fiverr</a></li>
+<li><a href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Upwork</a></li>
+<li><a href="https://contra.com/qadir_ali_wvzbukrk/work" rel="noopener">Contra</a></li>
+<li><a href="https://www.youtube.com/@StrategyToBot" rel="noopener">YouTube</a></li>
+<li><a href="https://www.tiktok.com/@strategytobot.dev" rel="noopener">TikTok</a></li></ul>
+<p>&copy; 2026 StrategyToBot</p></div>
+</div></footer>
+<script>window.L = {"j_left": "Queda después de costes, por ronda", "j_left3": "Queda después de tres operaciones, en la mejor dirección", "j_win": "Ganancia después de costes", "j_loss": "Pérdida después de costes", "j_gap": "diferencia en pantalla", "j_be": "diferencia para no perder", "j_gross": "antes de costes", "j_tgap": "diferencia en el triángulo", "j_other": "en sentido contrario", "j_costs": "Los costes se llevan el {n}% de la diferencia", "j_all": "Los costes se llevan toda la diferencia y más", "j_size": "Tamaño", "j_after": "Queda después de costes", "j_fill": "Rellena todas las casillas con un número para ver el resultado.", "j_h1": "Los precios son de ejemplo; escribe los tuyos. Deja el coste de transferencia en 0 si tienes fondos en los dos exchanges y los equilibras después.", "j_h2": "Los precios son de ejemplo; escribe los tuyos. Sirve con tres pares cualesquiera, siempre que las dos monedas coticen entre sí.", "b_oth": "Otro", "b_ok": "Copiado. Abre Fiverr, pulsa Contact y pégalo.", "b_sel": "Seleccionado. Cópialo y pégalo en Fiverr.", "b_q": "A consultar", "b_i1": "Arbitraje triangular en un exchange, modo testnet, parada de emergencia y código fuente completo.", "b_i2": "Dos exchanges con órdenes automáticas, límite de pérdida diaria, alertas por Telegram y código fuente completo.", "b_i3": "Hasta tres exchanges, arbitraje cruzado y triangular, con panel, controles de riesgo y ayuda con la instalación.", "b_i4": "El precio se fija después de leer tus reglas. Lo ves antes de hacer el pedido."};</script>
+<script src="../assets/arb.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), out = $('out');
+  let mode = 'cross';
+  const t = (k, en) => (window.L && L[k]) || en;
+  const usd = x => (x < 0 ? '\u2212' : '') + '$' + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pct = (x, d = 3) => (x < 0 ? '\u2212' : '') + Math.abs(x).toFixed(d) + '%';
+  const stat = (v, l) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`;
+  const val = ids => Object.fromEntries(ids.map(i => [i, $(i).value === '' ? NaN : +$(i).value]));
+  const tag = n => n > 0 ? `<span class="tag t-ok">${t('j_win', 'Profit after costs')}</span>` : `<span class="tag t-hard">${t('j_loss', 'Loss after costs')}</span>`;
+  const cost = (gross, costs) => gross > 0 ? `<div><div class="k" style="margin-bottom:6px">${costs >= gross ? t('j_all', 'Costs take the whole gap and more') : t('j_costs', 'Costs take {n}% of the gap').replace('{n}', Math.round(costs / gross * 100))}</div><div class="meter"><i style="width:${Math.min(100, costs / gross * 100)}%"></i></div></div>` : '';
+  const sizes = fn => `<div class="scroll"><table style="color:#e9ecf6"><thead><tr><th style="color:#a9b3d6">${t('j_size', 'Trade size')}</th><th class="n" style="color:#a9b3d6">${t('j_after', 'Left after costs')}</th></tr></thead><tbody>${[100, 1000, 5000, 20000].map(s => `<tr><td>$${s.toLocaleString('en-US')}</td><td class="n">${usd(fn(s))}</td></tr>`).join('')}</tbody></table></div>`;
+  const empty = `<div class="k">${t('j_after', 'Left after costs')}</div><div class="fig-num">&ndash;</div><p>${t('j_fill', 'Fill in every box with a number to see the result.')}</p>`;
+  const render = () => {
+    if (mode === 'cross') {
+      const v = val(['size', 'buy', 'sell', 'feeA', 'feeB', 'slip', 'xfer']), r = Arb.cross(v);
+      if (!r) { out.innerHTML = empty; return; }
+      out.innerHTML = `<div class="k">${t('j_left', 'Left after costs, per round')}</div><div class="fig-num">${usd(r.net)}</div><div>${tag(r.net)}</div>
+        <div class="stats">${stat(pct(r.gapPct), t('j_gap', 'gap on the screen'))}${stat(pct(r.breakEvenPct), t('j_be', 'gap needed to break even'))}${stat(usd(r.gross), t('j_gross', 'before costs'))}</div>
+        ${cost(r.gross, r.costs)}${sizes(s => Arb.cross({ ...v, size: s }).net)}`;
+    } else {
+      const v = val(['size', 'p1', 'p2', 'p3', 'fee', 'slip3']), q = { ...v, slip: v.slip3 }, r = Arb.tri(q);
+      if (!r) { out.innerHTML = empty; return; }
+      const b = r[r.best], way = { fwd: 'USDT \u2192 BTC \u2192 ETH \u2192 USDT', rev: 'USDT \u2192 ETH \u2192 BTC \u2192 USDT' }, other = r.best === 'fwd' ? 'rev' : 'fwd';
+      out.innerHTML = `<div class="k">${t('j_left3', 'Left after three trades, better direction')}</div><div class="fig-num">${usd(b.net)}</div><div>${tag(b.net)}</div>
+        <p style="margin:0" dir="ltr">${way[r.best]}</p>
+        <div class="stats">${stat(pct(b.gapPct), t('j_tgap', 'gap in the triangle'))}${stat(pct(r.breakEvenPct), t('j_be', 'gap needed to break even'))}${stat(usd(r[other].net), t('j_other', 'the other way round'))}</div>
+        ${cost(b.gross, b.costs)}${sizes(s => Arb.tri({ ...q, size: s })[r.best].net)}`;
+    }
+  };
+  const HINT = { cross: t('j_h1', 'Example prices are filled in; type your own. Keep the transfer cost at 0 if you hold funds on both exchanges and rebalance later.'), tri: t('j_h2', 'Example prices are filled in; type your own. Any three pairs work, as long as the two coins trade against each other.') };
+  const set = m => { mode = m; for (const k of ['cross', 'tri']) { $('m-' + k).setAttribute('aria-pressed', k === m); $('box-' + k).hidden = k !== m; } $('hint').textContent = HINT[m]; render(); };
+  $('m-cross').addEventListener('click', () => set('cross'));
+  $('m-tri').addEventListener('click', () => set('tri'));
+  $('f').addEventListener('submit', e => e.preventDefault());
+  $('f').addEventListener('input', render);
+  set('cross');
+}
+</script>
+
+<script src="../assets/lang.js"></script>
+<script data-goatcounter="https://strategytobot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

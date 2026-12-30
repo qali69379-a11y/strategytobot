@@ -7,7 +7,7 @@
     ['One-line forex', 'EURUSD long 1.0842 sl 1.0815 tp 1.0880 tp 1.0910'],
     ['Follow-up', 'Move SL to breakeven on XAUUSD, TP1 hit']
   ];
-  const FIVERR = '{FIVERR_EA}', UPWORK = '{UPWORK}';
+  const GIG = '{FIVERR_EA}', UPW = '{UPWORK}';
   const ta = document.getElementById('sig'), sfx = document.getElementById('suffix'), lots = document.getElementById('lots'), out = document.getElementById('out');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   document.getElementById('presets').innerHTML = PRESETS.map((p, i) => `<button class="chip" type="button" data-i="${i}">${esc(p[0])}</button>`).join('');
@@ -36,7 +36,7 @@
       <p style="margin:0" class="k">${s.tp.length > 1 ? `With ${lot} lots per signal, a copier opens ${s.tp.length + (s.tpOpen ? 1 : 0)} positions of ${lot} or splits ${lot} between targets, as you choose.` : `Opens ${lot} lots per signal.`}</p>`}
       ${s.issues.length || s.notes.length ? `<ul class="finds">${s.issues.map(x => `<li><span class="note" style="color:#ffb4bd">${esc(x)}</span></li>`).join('')}${s.notes.map(x => `<li><span class="note">${esc(x)}</span></li>`).join('')}</ul>` : ''}
       ${s.manage ? '' : `<div><div class="k" style="margin-bottom:6px">What the EA receives</div><pre>${esc(json)}</pre></div>`}
-      <div class="btns" style="margin-top:0">${s.manage ? '' : '<button class="btn" type="button" id="copy">Copy JSON</button>'}<a class="btn alt" href="${FIVERR}" rel="noopener">Build my copier on Fiverr</a><a class="btn alt" href="${UPWORK}" rel="noopener">Upwork</a></div>
+      <div class="btns" style="margin-top:0">${s.manage ? '' : '<button class="btn" type="button" id="copy">Copy JSON</button>'}<a class="btn alt" href="${GIG}" rel="noopener">Build my copier on Fiverr</a><a class="btn alt" href="${UPW}" rel="noopener">Upwork</a></div>
       <p class="k" id="copied" style="margin:0"></p>`;
   };
   out.addEventListener('click', e => {

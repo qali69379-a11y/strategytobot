@@ -134,3 +134,26 @@ input:disabled{opacity:.5}
 .tool>.panel{display:flex;flex-direction:column}
 .tool>.panel textarea{flex:1 1 auto}
 .tool>form.panel{align-self:start}
+
+/* languages */
+.lang{position:relative;order:2;margin-inline-start:auto}
+.lang{border:0;padding:0}
+.lang summary{list-style:none;min-height:40px;padding:8px 12px;border:1px solid rgba(255,255,255,.45);border-radius:6px;font-size:15px;font-weight:500;line-height:1.4;white-space:nowrap}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"";display:inline-block;width:7px;height:7px;margin-inline-start:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+.lang ul{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:20;list-style:none;margin:0;padding:6px;min-width:190px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px rgba(5,10,40,.28)}
+.lang ul a{display:block;padding:10px 12px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:16px}
+.lang ul a:hover,.lang ul a[aria-current]{background:var(--zone)}
+.top .nav{order:3;flex-basis:100%}
+.langbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px max(5vw,16px);background:var(--code);color:#e9ecf6;font-size:15px}
+.langbar a{color:#fff;font-weight:600;padding:8px 0}
+.langbar button{margin-inline-start:auto;width:44px;height:40px;border:0;background:none;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+[dir=rtl] body{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-family:"IBM Plex Sans Arabic","Space Grotesk",sans-serif;letter-spacing:0;line-height:1.35}
+[dir=rtl] th,[dir=rtl] td{text-align:right}
+[dir=rtl] td.n,[dir=rtl] th.n{text-align:left}
+[dir=rtl] .btn,[dir=rtl] .seg button,[dir=rtl] .chip,[dir=rtl] .tag,[dir=rtl] input,[dir=rtl] select,[dir=rtl] textarea{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif!important}
+[dir=rtl] .fig-num,[dir=rtl] .stat b,[dir=rtl] .brand{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .fig-num,[dir=rtl] .stat b{text-align:right}
+[dir=rtl] input[type=number]{direction:ltr;text-align:right}
+[dir=rtl] #msg{direction:ltr;text-align:left}

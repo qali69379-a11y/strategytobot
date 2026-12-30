@@ -34,6 +34,76 @@
   ]
  },
  {
+  "slug": "crypto-arbitrage-calculator.html",
+  "body": "arb.html",
+  "scripts": "arb.js",
+  "prio": "0.9",
+  "gig": "arb",
+  "title": "Crypto Arbitrage Calculator | Fees, Slippage, Break-Even Gap",
+  "desc": "Free crypto arbitrage calculator. Enter two exchange prices or a triangle and see profit after fees, slippage and transfer cost, plus the break-even gap.",
+  "faqs": [
+   [
+    "Is crypto arbitrage still profitable?",
+    "Sometimes, but most gaps you can see are smaller than the fees, or gone before the second order fills. Use your own fee level in the calculator, and do not count on a fixed daily return."
+   ],
+   [
+    "What gap do I need to break even?",
+    "Roughly both trading fees plus slippage on both sides. With 0.1% fees and 0.02% slippage per side, the two prices must be about 0.24% apart before anything is left."
+   ],
+   [
+    "Do I have to move coins between exchanges for every trade?",
+    "No. Many bots keep USDT on one exchange and the coin on the other, trade both at once and rebalance later. Set the transfer cost to 0 for that, and add it when you do move funds."
+   ],
+   [
+    "What is triangular arbitrage?",
+    "Three trades on one exchange, such as USDT to BTC, BTC to ETH and ETH back to USDT. If the three prices do not agree, a small difference is left, and you pay the trading fee three times."
+   ],
+   [
+    "Does this calculator use live prices?",
+    "No. You type the prices, so it works for any coin and any exchange. A bot reads live order books instead."
+   ]
+  ],
+  "cta": [
+   "Want a bot to watch the gaps for you?",
+   "Send your exchanges, pairs and fee level. You get scope and price first, then tested source code."
+  ]
+ },
+ {
+  "slug": "custom-crypto-trading-bot.html",
+  "body": "cryptobot.html",
+  "scripts": "cryptobot.js",
+  "prio": "0.9",
+  "gig": "arb",
+  "title": "Custom Crypto Trading Bot Developer | Binance, OKX, Bybit",
+  "desc": "Order a custom crypto trading or arbitrage bot for Binance, OKX and Bybit from $100. Testnet first, kill switch, full source code. Describe your bot free.",
+  "faqs": [
+   [
+    "Will the bot make a profit?",
+    "No one can promise that. The bot follows your rules and limits. Whether they make money depends on the market, your fees and your speed."
+   ],
+   [
+    "Do you need my API keys?",
+    "No. You put the keys into the bot yourself, on your own machine. Create them with trading allowed and withdrawals turned off, and never send them in a chat."
+   ],
+   [
+    "Which countries do you work with?",
+    "Any country where you can order on Fiverr or Upwork. Check that your exchange serves your country, because that depends on local rules."
+   ],
+   [
+    "What do I need to run it?",
+    "An account with API access on each exchange, and a computer or small server that stays on. For low-latency bots, a server close to the exchange matters."
+   ],
+   [
+    "Do I own the code?",
+    "Yes. You get the full source code and a setup guide, and you can change it later or have someone else change it."
+   ]
+  ],
+  "cta": [
+   "Not sure if your idea can be automated?",
+   "Send the rules anyway. You get a straight answer, with scope and price, before you order."
+  ]
+ },
+ {
   "slug": "pine-script-to-mt5.html",
   "body": "pine.html",
   "scripts": "pine.js",

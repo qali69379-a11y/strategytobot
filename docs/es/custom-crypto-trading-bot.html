@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot de trading de criptomonedas a medida | Binance, OKX, Bybit</title>
+<meta name="description" content="Pide un bot de trading o arbitraje cripto a medida para Binance, OKX y Bybit desde $100. Primero en testnet y con todo el código fuente.">
+<link rel="canonical" href="https://qali69379-a11y.github.io/strategytobot/es/custom-crypto-trading-bot.html">
+<link rel="alternate" hreflang="en" href="https://qali69379-a11y.github.io/strategytobot/custom-crypto-trading-bot.html">
+<link rel="alternate" hreflang="es" href="https://qali69379-a11y.github.io/strategytobot/es/custom-crypto-trading-bot.html">
+<link rel="alternate" hreflang="pt" href="https://qali69379-a11y.github.io/strategytobot/pt/custom-crypto-trading-bot.html">
+<link rel="alternate" hreflang="ar" href="https://qali69379-a11y.github.io/strategytobot/ar/custom-crypto-trading-bot.html">
+<link rel="alternate" hreflang="tr" href="https://qali69379-a11y.github.io/strategytobot/tr/custom-crypto-trading-bot.html">
+<link rel="alternate" hreflang="id" href="https://qali69379-a11y.github.io/strategytobot/id/custom-crypto-trading-bot.html">
+<link rel="alternate" hreflang="fr" href="https://qali69379-a11y.github.io/strategytobot/fr/custom-crypto-trading-bot.html">
+<link rel="alternate" hreflang="de" href="https://qali69379-a11y.github.io/strategytobot/de/custom-crypto-trading-bot.html">
+<link rel="alternate" hreflang="x-default" href="https://qali69379-a11y.github.io/strategytobot/custom-crypto-trading-bot.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StrategyToBot">
+<meta property="og:title" content="Bot de trading de criptomonedas a medida | Binance, OKX, Bybit">
+<meta property="og:description" content="Pide un bot de trading o arbitraje cripto a medida para Binance, OKX y Bybit desde $100. Primero en testnet y con todo el código fuente.">
+<meta property="og:url" content="https://qali69379-a11y.github.io/strategytobot/es/custom-crypto-trading-bot.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1240e0">
+<meta name="google-site-verification" content="8qqaK3TCgr9NzYvJz9P9WUsTXbviXWaueoZxMj81qQY" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿El bot dará ganancias?", "acceptedAnswer": {"@type": "Answer", "text": "Nadie puede prometerlo. El bot sigue tus reglas y límites. Que ganen dinero depende del mercado, de tus comisiones y de tu velocidad."}}, {"@type": "Question", "name": "¿Necesitas mis claves API?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tú mismo pones las claves en el bot, en tu propio equipo. Créalas con permiso para operar y con los retiros desactivados, y nunca las envíes por chat."}}, {"@type": "Question", "name": "¿Con qué países trabajas?", "acceptedAnswer": {"@type": "Answer", "text": "Con cualquier país desde el que puedas pedir en Fiverr o Upwork. Comprueba que tu exchange opera en tu país, porque eso depende de las normas locales."}}, {"@type": "Question", "name": "¿Qué necesito para usarlo?", "acceptedAnswer": {"@type": "Answer", "text": "Una cuenta con acceso API en cada exchange y un ordenador o un servidor pequeño siempre encendido. Para bots de baja latencia importa que el servidor esté cerca del exchange."}}, {"@type": "Question", "name": "¿El código es mío?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Recibes el código fuente completo y una guía de instalación, y después puedes cambiarlo tú o encargárselo a otra persona."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Strategy<span>To</span>Bot</a>
+<details class="lang"><summary>Español</summary><ul id="langs"><li><a href="../custom-crypto-trading-bot.html" data-lang="en" hreflang="en" lang="en" dir="ltr" data-bar="This page is available in English." data-go="Read in English">English</a></li><li><a href="../es/custom-crypto-trading-bot.html" data-lang="es" hreflang="es" lang="es" dir="ltr" data-bar="Esta página está disponible en español." data-go="Leer en español" aria-current="true">Español</a></li><li><a href="../pt/custom-crypto-trading-bot.html" data-lang="pt" hreflang="pt" lang="pt" dir="ltr" data-bar="Esta página está disponível em português." data-go="Ler em português">Português</a></li><li><a href="../ar/custom-crypto-trading-bot.html" data-lang="ar" hreflang="ar" lang="ar" dir="rtl" data-bar="هذه الصفحة متاحة باللغة العربية." data-go="اقرأ بالعربية">العربية</a></li><li><a href="../tr/custom-crypto-trading-bot.html" data-lang="tr" hreflang="tr" lang="tr" dir="ltr" data-bar="Bu sayfa Türkçe olarak da var." data-go="Türkçe oku">Türkçe</a></li><li><a href="../id/custom-crypto-trading-bot.html" data-lang="id" hreflang="id" lang="id" dir="ltr" data-bar="Halaman ini tersedia dalam bahasa Indonesia." data-go="Baca dalam bahasa Indonesia">Bahasa Indonesia</a></li><li><a href="../fr/custom-crypto-trading-bot.html" data-lang="fr" hreflang="fr" lang="fr" dir="ltr" data-bar="Cette page existe en français." data-go="Lire en français">Français</a></li><li><a href="../de/custom-crypto-trading-bot.html" data-lang="de" hreflang="de" lang="de" dir="ltr" data-bar="Diese Seite gibt es auch auf Deutsch." data-go="Auf Deutsch lesen">Deutsch</a></li></ul></details><nav class="nav" aria-label="Main"><a href="custom-crypto-trading-bot.html" aria-current="page">Bots de cripto</a><a href="crypto-arbitrage-calculator.html">Calculadora de arbitraje</a><a href="index.html#bots">Bots de oro para MT5</a><a href="index.html#hire">Precios</a></nav>
+</div></header>
+<main>
+<section class="band"><div class="wrap">
+<h1>Un bot de trading de cripto hecho con tus propias reglas</h1>
+<p class="lead">Para Binance, OKX y Bybit. Describe el bot aquí, copia el mensaje y envíalo por Fiverr. Conoces el alcance y el precio antes de pagar, y al final recibes todo el código fuente.</p>
+<div class="tool" style="margin-top:20px">
+<form class="panel" id="f" novalidate>
+<div class="field"><label for="type">¿Qué debe hacer el bot?</label><select id="type">
+<option value="tri" data-en="Triangular arbitrage on one exchange">Arbitraje triangular en un exchange</option>
+<option value="cross" data-en="Arbitrage between two exchanges">Arbitraje entre dos exchanges</option>
+<option value="full" data-en="Full arbitrage system, up to three exchanges">Sistema de arbitraje completo, hasta tres exchanges</option>
+<option value="own" data-en="Trade my own strategy">Operar con mi propia estrategia</option>
+</select></div>
+<div class="field"><label id="ex-l">Exchanges</label><div class="chips" role="group" aria-labelledby="ex-l" id="ex" style="margin:0"></div></div>
+<div class="row2">
+<div class="field"><label for="pairs">Pares</label><input id="pairs" type="text" value="BTC/USDT, ETH/USDT"></div>
+<div class="field"><label for="run">¿Dónde va a funcionar?</label><select id="run"><option data-en="My own server">En mi servidor</option><option data-en="My PC">En mi PC</option><option data-en="Not sure yet">Aún no lo sé</option></select></div>
+</div>
+<div class="field"><label for="rules">Tus reglas, con palabras sencillas</label><textarea id="rules" style="min-height:130px;white-space:pre-wrap;font:16px/1.5 Inter,system-ui,sans-serif" placeholder="Cuándo comprar, cuándo vender y cuánto arriesgar"></textarea></div>
+<p class="small" style="margin:0">Nada de lo que escribes sale de esta página. Nunca pongas claves API ni contraseñas en un mensaje.</p>
+</form>
+<div class="result" id="out"><div class="k">Desde</div><div class="fig-num" id="price"></div><p id="inc" style="margin:0"></p>
+<div><div class="k" style="margin-bottom:6px">Tu mensaje</div><pre id="msg" style="white-space:pre-wrap"></pre></div>
+<div class="btns" style="margin-top:auto"><button class="btn" type="button" id="copy">Copiar mensaje</button><a class="btn alt" id="go" href="https://www.fiverr.com/qadirali77/develop-a-professional-hft-crypto-arbitrage-bot-and-dark-pool-system" rel="noopener">Abrir Fiverr</a></div>
+<p class="small" style="margin:0;color:#a9b3d6">El mensaje está en inglés para que el desarrollador lo entienda enseguida. Puedes escribir tus reglas en español.</p>
+<p class="small" id="said" role="status" style="margin:0;color:#a9b3d6;min-height:1.5em"></p></div>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap">
+<h2>Qué recibes por cada precio</h2>
+<div class="grid3" style="margin-top:18px">
+<div class="panel"><h3>Bot triangular</h3><p><b class="fig-num" style="font-size:40px">$100</b></p><p>Arbitraje triangular en un exchange, modo testnet, parada de emergencia y código fuente completo.</p></div>
+<div class="panel"><h3>Bot para dos exchanges</h3><p><b class="fig-num" style="font-size:40px">$300</b></p><p>Dos exchanges con órdenes automáticas, límite de pérdida diaria, alertas por Telegram y código fuente completo.</p></div>
+<div class="panel"><h3>Sistema de arbitraje completo</h3><p><b class="fig-num" style="font-size:40px">$700</b></p><p>Hasta tres exchanges, arbitraje cruzado y triangular, con panel, controles de riesgo y ayuda con la instalación.</p></div>
+</div>
+<p class="small" style="margin-top:14px">Precios iniciales del servicio en Fiverr, diciembre de 2026. Un bot para tu propia estrategia se presupuesta después de leer las reglas. El servidor y las comisiones del exchange corren por tu cuenta.</p>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div class="prose">
+<h2>Cómo es un pedido</h2>
+<p><b>Envías las reglas.</b> Las leo y pregunto lo que no esté claro.</p>
+<p><b>Recibes alcance y precio.</b> Nada empieza hasta que estés de acuerdo, y Fiverr retiene el pago.</p>
+<p><b>Primero funciona en testnet.</b> Lo ves enviar órdenes con dinero de prueba antes de usar fondos reales.</p>
+<p><b>Recibes el código.</b> Código fuente completo, guía de instalación y corrección de errores tras la entrega para lo acordado.</p>
+</div>
+<div class="prose">
+<h2>Comprobado, no prometido</h2>
+<p><b>5.0 en Fiverr</b> con 3 reseñas, todas de un mismo cliente de Turquía que volvió a pedir más trabajo.</p>
+<p><b>0.4 microsegundos</b> para leer una actualización del mercado, medido con datos en vivo de Binance en mi propia prueba.</p>
+<p><b>30 de 30</b> órdenes aceptadas en testnet, con cancelación automática de las órdenes abiertas.</p>
+<p class="small">La velocidad que obtengas depende de tu servidor y de tu cuenta en el exchange. No se promete ninguna ganancia.</p>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap prose">
+<h2>Preguntas antes de hacer el pedido</h2>
+<details><summary>¿El bot dará ganancias?</summary><p>Nadie puede prometerlo. El bot sigue tus reglas y límites. Que ganen dinero depende del mercado, de tus comisiones y de tu velocidad.</p></details>
+<details><summary>¿Necesitas mis claves API?</summary><p>No. Tú mismo pones las claves en el bot, en tu propio equipo. Créalas con permiso para operar y con los retiros desactivados, y nunca las envíes por chat.</p></details>
+<details><summary>¿Con qué países trabajas?</summary><p>Con cualquier país desde el que puedas pedir en Fiverr o Upwork. Comprueba que tu exchange opera en tu país, porque eso depende de las normas locales.</p></details>
+<details><summary>¿Qué necesito para usarlo?</summary><p>Una cuenta con acceso API en cada exchange y un ordenador o un servidor pequeño siempre encendido. Para bots de baja latencia importa que el servidor esté cerca del exchange.</p></details>
+<details><summary>¿El código es mío?</summary><p>Sí. Recibes el código fuente completo y una guía de instalación, y después puedes cambiarlo tú o encargárselo a otra persona.</p></details>
+<p class="small" style="margin-top:18px"><a href="crypto-arbitrage-calculator.html">Calculadora de arbitraje</a> &middot; <a href="index.html#bots">Bots de oro para MT5</a></p>
+</div></section>
+<section class="band cta" id="order"><div class="wrap">
+<div><h2>¿No sabes si tu idea se puede automatizar?</h2><p class="lead">Envía las reglas de todos modos. Recibes una respuesta clara, con alcance y precio, antes de hacer el pedido.</p></div>
+<div class="btns"><a class="btn" href="https://www.fiverr.com/qadirali77/develop-a-professional-hft-crypto-arbitrage-bot-and-dark-pool-system" rel="noopener">Pedir en Fiverr</a><a class="btn alt" href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Contratar en Upwork</a></div>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap">
+<div><p><b class="brand">Strategy<span>To</span>Bot</b></p><p>Bots de trading a medida para MT5 y exchanges de criptomonedas, con pedido a través de Fiverr o Upwork.</p><p>El trading conlleva riesgo. Este sitio sirve para planificar y aprender, no es asesoramiento financiero. Ningún bot puede prometer ganancias: prueba primero en una cuenta demo.</p></div>
+<div><ul>
+<li><a href="crypto-arbitrage-calculator.html">Calculadora de arbitraje</a></li>
+<li><a href="custom-crypto-trading-bot.html">Bots de cripto</a></li>
+<li><a href="index.html#bots">Bots de oro para MT5</a></li>
+<li><a href="../index.html" hreflang="en">Más herramientas (en inglés)</a></li>
+<li><a href="../about.html" hreflang="en">Sobre el desarrollador</a></li>
+<li><a href="../privacy.html" hreflang="en">Política de privacidad</a></li></ul></div>
+<div><ul>
+<li><a href="https://www.fiverr.com/qadirali77" rel="noopener">Fiverr</a></li>
+<li><a href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Upwork</a></li>
+<li><a href="https://contra.com/qadir_ali_wvzbukrk/work" rel="noopener">Contra</a></li>
+<li><a href="https://www.youtube.com/@StrategyToBot" rel="noopener">YouTube</a></li>
+<li><a href="https://www.tiktok.com/@strategytobot.dev" rel="noopener">TikTok</a></li></ul>
+<p>&copy; 2026 StrategyToBot</p></div>
+</div></footer>
+<script>window.L = {"j_left": "Queda después de costes, por ronda", "j_left3": "Queda después de tres operaciones, en la mejor dirección", "j_win": "Ganancia después de costes", "j_loss": "Pérdida después de costes", "j_gap": "diferencia en pantalla", "j_be": "diferencia para no perder", "j_gross": "antes de costes", "j_tgap": "diferencia en el triángulo", "j_other": "en sentido contrario", "j_costs": "Los costes se llevan el {n}% de la diferencia", "j_all": "Los costes se llevan toda la diferencia y más", "j_size": "Tamaño", "j_after": "Queda después de costes", "j_fill": "Rellena todas las casillas con un número para ver el resultado.", "j_h1": "Los precios son de ejemplo; escribe los tuyos. Deja el coste de transferencia en 0 si tienes fondos en los dos exchanges y los equilibras después.", "j_h2": "Los precios son de ejemplo; escribe los tuyos. Sirve con tres pares cualesquiera, siempre que las dos monedas coticen entre sí.", "b_oth": "Otro", "b_ok": "Copiado. Abre Fiverr, pulsa Contact y pégalo.", "b_sel": "Seleccionado. Cópialo y pégalo en Fiverr.", "b_q": "A consultar", "b_i1": "Arbitraje triangular en un exchange, modo testnet, parada de emergencia y código fuente completo.", "b_i2": "Dos exchanges con órdenes automáticas, límite de pérdida diaria, alertas por Telegram y código fuente completo.", "b_i3": "Hasta tres exchanges, arbitraje cruzado y triangular, con panel, controles de riesgo y ayuda con la instalación.", "b_i4": "El precio se fija después de leer tus reglas. Lo ves antes de hacer el pedido."};</script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const t = (k, en) => (window.L && L[k]) || en;
+  const T = {
+    tri: ['$100', t('b_i1', 'Triangular arbitrage on one exchange, testnet mode, kill switch, full source code.')],
+    cross: ['$300', t('b_i2', 'Two exchanges, automatic orders, daily loss limit, Telegram alerts, full source code.')],
+    full: ['$700', t('b_i3', 'Up to three exchanges, cross-exchange and triangular, dashboard, risk controls, setup support.')],
+    own: [t('b_q', 'Quote'), t('b_i4', 'Priced after I read your rules. You see the price before you order.')]
+  };
+  const EX = ['Binance', 'OKX', 'Bybit', 'Other'], on = new Set(['Binance']);
+  $('ex').innerHTML = EX.map(e => `<button class="chip" type="button" data-e="${e}">${e === 'Other' ? t('b_oth', e) : e}</button>`).join('');
+  const en = id => { const o = $(id).selectedOptions[0]; return o.dataset.en || o.textContent; };
+  const text = () => {
+    const rules = $('rules').value.trim(), pairs = $('pairs').value.trim();
+    return ['I need a crypto trading bot.', '', 'Type: ' + en('type'), 'Exchanges: ' + ([...on].join(', ') || 'not decided'),
+      'Pairs: ' + (pairs || 'not decided'), 'Runs on: ' + en('run'), '', 'My rules: ' + (rules || 'I will explain them in chat.'), '', 'Please tell me the scope, price and delivery time.'].join('\n');
+  };
+  const render = () => {
+    const [p, inc] = T[$('type').value];
+    $('price').textContent = p; $('inc').textContent = inc; $('msg').textContent = text();
+    for (const b of $('ex').children) { const s = on.has(b.dataset.e); b.setAttribute('aria-pressed', s); b.style.cssText = s ? 'background:var(--co);border-color:var(--co);color:#fff' : ''; }
+    $('said').textContent = '';
+  };
+  $('ex').addEventListener('click', e => { const k = e.target.dataset.e; if (!k) return; on.has(k) ? on.delete(k) : on.add(k); render(); });
+  $('f').addEventListener('submit', e => e.preventDefault());
+  $('f').addEventListener('input', render);
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(text()); $('said').textContent = t('b_ok', 'Copied. Open Fiverr, press Contact and paste it.'); }
+    catch { const r = document.createRange(); r.selectNodeContents($('msg')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('said').textContent = t('b_sel', 'Selected. Copy it, then paste it on Fiverr.'); }
+  });
+  render();
+}
+</script>
+
+<script src="../assets/lang.js"></script>
+<script data-goatcounter="https://strategytobot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

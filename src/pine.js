@@ -41,7 +41,7 @@ plotshape(buy, style=shape.triangleup, location=location.belowbar)
 label.new(bar_index, high, "BO")
 alertcondition(buy, "Breakout", "Price broke the last pivot high")`
   };
-  const FIVERR = '{FIVERR_EA}', UPWORK = '{UPWORK}';
+  const GIG = '{FIVERR_EA}', UPW = '{UPWORK}';
   const ta = document.getElementById('pine'), out = document.getElementById('out');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const tagFor = w => w >= 2 ? '<span class="tag t-hard">Needs care</span>' : (w === 1 ? '<span class="tag t-mid">Hand-coded</span>' : '<span class="tag t-ok">Direct</span>');
@@ -67,7 +67,7 @@ alertcondition(buy, "Breakout", "Price broke the last pivot high")`
       </div>
       <ul class="finds">${r.found.map(f => `<li><b>${esc(f.label)}</b>${tagFor(f.w)}<span class="to">MT5: ${esc(f.mt5)}</span>${f.note ? `<span class="note">${esc(f.note)}</span>` : ''}</li>`).join('') || '<li><b>Only basic logic found</b><span class="tag t-ok">Direct</span></li>'}</ul>
       <p style="margin:0">Usual package: <b>${esc(pk.name)}</b>, from <b>${price}</b> on Fiverr. Final price after the script is reviewed.</p>
-      <div class="btns" style="margin-top:0"><button class="btn" type="button" id="copy">Copy summary for your message</button><a class="btn alt" href="${FIVERR}" rel="noopener">Order on Fiverr</a><a class="btn alt" href="${UPWORK}" rel="noopener">Upwork</a></div>
+      <div class="btns" style="margin-top:0"><button class="btn" type="button" id="copy">Copy summary for your message</button><a class="btn alt" href="${GIG}" rel="noopener">Order on Fiverr</a><a class="btn alt" href="${UPW}" rel="noopener">Upwork</a></div>
       <p class="k" id="copied" style="margin:0"></p>`;
   };
   out.addEventListener('click', e => {

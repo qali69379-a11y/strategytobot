@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://qali69379-a11y.github.io/strategytobot/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/crypto-arbitrage-calculator.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/custom-crypto-trading-bot.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://qali69379-a11y.github.io/strategytobot/pine-script-to-mt5.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://qali69379-a11y.github.io/strategytobot/telegram-signal-copier-mt5.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://qali69379-a11y.github.io/strategytobot/xauusd-lot-size-calculator.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -12,4 +14,28 @@
   <url><loc>https://qali69379-a11y.github.io/strategytobot/xauusdm-contract-size.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://qali69379-a11y.github.io/strategytobot/about.html</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://qali69379-a11y.github.io/strategytobot/privacy.html</loc><changefreq>weekly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/trendbreak-gold.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/goldstride-intraday.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/gold-triad-fast.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/es/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/es/custom-crypto-trading-bot.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/es/crypto-arbitrage-calculator.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/pt/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/pt/custom-crypto-trading-bot.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/pt/crypto-arbitrage-calculator.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/ar/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/ar/custom-crypto-trading-bot.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/ar/crypto-arbitrage-calculator.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/tr/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/tr/custom-crypto-trading-bot.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/tr/crypto-arbitrage-calculator.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/id/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/id/custom-crypto-trading-bot.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/id/crypto-arbitrage-calculator.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/fr/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/fr/custom-crypto-trading-bot.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/fr/crypto-arbitrage-calculator.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/de/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/de/custom-crypto-trading-bot.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://qali69379-a11y.github.io/strategytobot/de/crypto-arbitrage-calculator.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

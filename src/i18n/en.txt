@@ -1,0 +1,164 @@
+name: English
+bar: This page is available in English.
+go: Read in English
+n_bot: Crypto bots
+n_calc: Arbitrage calculator
+n_gold: Gold bots for MT5
+n_price: Prices
+f1: Custom trading bots for MT5 and crypto exchanges, ordered through Fiverr or Upwork.
+f2: Trading carries risk. This site is for planning and education, not financial advice. No bot can promise a profit, so test on a demo account first.
+f3: More tools (English)
+f_about: About the developer
+f_priv: Privacy policy
+o_f: Order on Fiverr
+o_u: Hire on Upwork
+x_h: Not sure if your idea can be automated?
+x_p: Send the rules anyway. You get a straight answer, with scope and price, before you order.
+h_t: Custom Trading Bots for MT5 and Crypto | StrategyToBot
+h_d: Custom trading bots for MT5, Binance, OKX and Bybit, built from your own rules with full source code. Free arbitrage calculator and ready-made gold bots.
+h_h1: Your trading strategy, running by itself
+h_lead: I turn your rules into a bot for MT5 or a crypto exchange. You order on Fiverr or Upwork, and the full source code is yours.
+h_b1: Describe your bot
+h_note: Illustration: a trading rule placing a buy with stop loss and take profit on MT5.
+h_s: Where to start
+c1_p: See what a price gap is worth after fees and slippage, on two exchanges or in a triangle.
+c1_go: Check a gap
+c2_h: Custom crypto bot
+c2_p: Choose the type of bot and the exchanges, write your rules, and get a ready message with the starting price.
+g_h: Ready-made gold bots for MT5
+g_lead: Sold on the official MQL5 Market, where every bot has a free demo for your own strategy tester.
+g1: Slow trend bot for the 4-hour gold chart, no martingale and no grid. About 1 in 3 backtest trades won, with small losing years in 2022 and 2024.
+g2: 15-minute gold breakouts with a trailing stop, no martingale and no grid. About 4 in 10 backtest trades won, and 2022 was a losing year.
+g3: A pullback strategy on the 1, 3 and 5-minute charts, no martingale and no grid, about 8 to 9 trades a day in the 2026 test. Needs $3,000 or more: a $1,000 backtest was down 60% at its worst point.
+g_or: <b>{p}</b> or {r} a month
+g_go: Try the free demo
+g_n: Prices from December 2026; MQL5 shows the current one. Backtests are not a promise of future results.
+s_h: Services and starting prices
+s_p: Built by Qadir Ali, a Python and MT5 bot developer working since 2024. Fiverr or Upwork holds your money until you accept the delivery.
+s_n: Prices as listed in December 2026. The final price is confirmed after I read your rules.
+s_c1: Service
+s_c2: From
+s1: Fix or small change to an MT5 bot
+s2: MT5 bot from your rules or Pine Script
+s3: Advanced MT5 bot: several symbols, on-chart panel, Telegram alerts
+s4: Crypto arbitrage bot with kill switch and testnet mode
+s5: Hourly work: signal copiers, Python bots, integrations
+s_hr: {p} per hour
+a_t: Crypto Arbitrage Calculator | Fees, Slippage, Break-Even Gap
+a_d: Free crypto arbitrage calculator. Enter two exchange prices or a triangle and see profit after fees, slippage and transfer cost, plus the break-even gap.
+a_h1: Crypto arbitrage calculator
+a_lead: See what a price gap is really worth after both trading fees, slippage and transfer cost. Works for two exchanges, or for a triangle on one exchange.
+a_type: Type of arbitrage
+a_m1: Two exchanges
+a_m2: Triangular
+a_size: Trade size (USDT)
+a_buy: Buy price, exchange A
+a_sell: Sell price, exchange B
+a_feeA: Fee on A (%)
+a_feeB: Fee on B (%)
+a_slip: Slippage per side (%)
+a_xfer: Transfer cost (USDT)
+a_p1: BTC price in USDT
+a_p2: ETH price in BTC
+a_p3: ETH price in USDT
+a_fee: Fee per trade (%)
+a_slip3: Slippage per trade (%)
+j_left: Left after costs, per round
+j_left3: Left after three trades, better direction
+j_win: Profit after costs
+j_loss: Loss after costs
+j_gap: gap on the screen
+j_be: gap needed to break even
+j_gross: before costs
+j_tgap: gap in the triangle
+j_other: the other way round
+j_costs: Costs take {n}% of the gap
+j_all: Costs take the whole gap and more
+j_size: Trade size
+j_after: Left after costs
+j_fill: Fill in every box with a number to see the result.
+j_h1: Example prices are filled in; type your own. Keep the transfer cost at 0 if you hold funds on both exchanges and rebalance later.
+j_h2: Example prices are filled in; type your own. Any three pairs work, as long as the two coins trade against each other.
+w_h: Why most gaps are not free money
+w1: A 0.30% gap between two exchanges looks good. With a 0.1% fee on each side and 0.02% slippage per side, about 0.24% is gone before you start. On a $1,000 trade that leaves around $0.60, not $3.
+w2: Three things decide the rest. The price you see must still be there when your order arrives. There must be enough volume at that price for your size. And both orders have to fill, or you are left holding a coin you did not want.
+w3: That is why the break-even gap matters more than the gap on the screen. Lower fees move it more than anything else.
+v_h: What a bot has to do
+v0: By hand, two orders on two exchanges take far too long. A bot does the same check on every price change:
+v1: keeps a live order book for each exchange, not only the last price
+v2: takes fees and depth into account before it sends anything
+v3: sends both orders together and handles the case where only one fills
+v4: stops at a daily loss limit, and has a kill switch
+v5: runs on testnet first, before real funds
+v6: Even then, many bots compete for the same gaps, so no one can promise a daily return. Be careful with anyone who does.
+aq_h: Questions about crypto arbitrage
+aq1: Is crypto arbitrage still profitable?
+aa1: Sometimes, but most gaps you can see are smaller than the fees, or gone before the second order fills. Use your own fee level in the calculator, and do not count on a fixed daily return.
+aq2: What gap do I need to break even?
+aa2: Roughly both trading fees plus slippage on both sides. With 0.1% fees and 0.02% slippage per side, the two prices must be about 0.24% apart before anything is left.
+aq3: Do I have to move coins between exchanges for every trade?
+aa3: No. Many bots keep USDT on one exchange and the coin on the other, trade both at once and rebalance later. Set the transfer cost to 0 for that, and add it when you do move funds.
+aq4: What is triangular arbitrage?
+aa4: Three trades on one exchange, such as USDT to BTC, BTC to ETH and ETH back to USDT. If the three prices do not agree, a small difference is left, and you pay the trading fee three times.
+aq5: Does this calculator use live prices?
+aa5: No. You type the prices, so it works for any coin and any exchange. A bot reads live order books instead.
+p_h: Want this check to run by itself?
+p_p: I build arbitrage bots for Binance, OKX and Bybit, with testnet mode, a kill switch and the full source code. Triangular bots start at $100, two exchanges at $300.
+p_g: See the Fiverr gig
+b_t: Custom Crypto Trading Bot Developer | Binance, OKX, Bybit
+b_d: Order a custom crypto trading or arbitrage bot for Binance, OKX and Bybit from $100. Testnet first, kill switch, full source code. Describe your bot free.
+b_h1: A crypto trading bot built from your own rules
+b_lead: For Binance, OKX and Bybit. Describe the bot here, copy the message, and send it on Fiverr. You get the scope and price before you pay, and the full source code at the end.
+b_what: What should the bot do?
+b_o1: Triangular arbitrage on one exchange
+b_o2: Arbitrage between two exchanges
+b_o3: Full arbitrage system, up to three exchanges
+b_o4: Trade my own strategy
+b_ex: Exchanges
+b_oth: Other
+b_pairs: Pairs
+b_run: Where will it run?
+b_r1: My own server
+b_r2: My PC
+b_r3: Not sure yet
+b_rules: Your rules, in plain words
+b_ph: When to buy, when to sell, and how much to risk
+b_safe: Nothing you type leaves this page. Never put API keys or passwords in a message.
+b_from: Starts at
+b_msg: Your message
+b_en: 
+b_copy: Copy message
+b_open: Open Fiverr
+b_ok: Copied. Open Fiverr, press Contact and paste it.
+b_sel: Selected. Copy it, then paste it on Fiverr.
+b_q: Quote
+b_i1: Triangular arbitrage on one exchange, testnet mode, kill switch and full source code.
+b_i2: Two exchanges with automatic orders, a daily loss limit, Telegram alerts and full source code.
+b_i3: Up to three exchanges, cross-exchange and triangular, with a dashboard, risk controls and setup support.
+b_i4: Priced after I read your rules. You see the price before you order.
+b_get: What you get for each price
+b_k1: Triangular bot
+b_k2: Two-exchange bot
+b_k3: Full arbitrage system
+b_pn: Starting prices of the Fiverr gig, December 2026. A bot for your own strategy is quoted after I read the rules. Server and exchange fees are yours.
+b_how: How an order goes
+b_s1: <b>You send the rules.</b> I read them and ask about anything that is not clear.
+b_s2: <b>You get scope and price.</b> Nothing starts until you agree, and Fiverr holds the payment.
+b_s3: <b>It runs on testnet first.</b> You see it place orders with test money before any real funds.
+b_s4: <b>You get the code.</b> Full source, setup guide, and bug fixing after delivery for the agreed features.
+b_ch: Checked, not claimed
+b_c1: <b>5.0 on Fiverr</b> from 3 reviews, all from one repeat client in Turkey who came back for more work.
+b_c2: <b>0.4 microseconds</b> to read one market update, measured on live Binance data in my own test.
+b_c3: <b>30 of 30</b> testnet orders accepted, with open orders cancelled automatically.
+b_cn: Speed on your side depends on the server and exchange account you use. No profit is promised.
+bq_h: Questions before you order
+bq1: Will the bot make a profit?
+ba1: No one can promise that. The bot follows your rules and limits. Whether they make money depends on the market, your fees and your speed.
+bq2: Do you need my API keys?
+ba2: No. You put the keys into the bot yourself, on your own machine. Create them with trading allowed and withdrawals turned off, and never send them in a chat.
+bq3: Which countries do you work with?
+ba3: Any country where you can order on Fiverr or Upwork. Check that your exchange serves your country, because that depends on local rules.
+bq4: What do I need to run it?
+ba4: An account with API access on each exchange, and a computer or small server that stays on. For low-latency bots, a server close to the exchange matters.
+bq5: Do I own the code?
+ba5: Yes. You get the full source code and a setup guide, and you can change it later or have someone else change it.

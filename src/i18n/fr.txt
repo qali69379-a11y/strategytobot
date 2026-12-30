@@ -1,0 +1,164 @@
+name: Français
+bar: Cette page existe en français.
+go: Lire en français
+n_bot: Bots crypto
+n_calc: Calculateur d'arbitrage
+n_gold: Bots or pour MT5
+n_price: Tarifs
+f1: Bots de trading sur mesure pour MT5 et les plateformes crypto, à commander sur Fiverr ou Upwork.
+f2: Le trading comporte des risques. Ce site sert à préparer et à apprendre, ce n'est pas un conseil financier. Aucun bot ne peut promettre un gain : testez d'abord sur un compte démo.
+f3: Autres outils (en anglais)
+f_about: À propos du développeur
+f_priv: Politique de confidentialité
+o_f: Commander sur Fiverr
+o_u: Engager sur Upwork
+x_h: Vous ne savez pas si votre idée peut être automatisée ?
+x_p: Envoyez quand même vos règles. Vous recevez une réponse claire, avec le périmètre et le prix, avant de commander.
+h_t: Bots de trading sur mesure pour MT5 et crypto | StrategyToBot
+h_d: Bots de trading sur mesure pour MT5, Binance, OKX et Bybit, créés avec vos propres règles et livrés avec le code source. Calculateur d'arbitrage gratuit.
+h_h1: Votre stratégie de trading, en marche toute seule
+h_lead: Je transforme vos règles en bot pour MT5 ou une plateforme crypto. Vous commandez sur Fiverr ou Upwork, et le code source complet est à vous.
+h_b1: Décrire votre bot
+h_note: Illustration : une règle de trading ouvre un achat avec stop loss et take profit sur MT5.
+h_s: Par où commencer
+c1_p: Voyez ce que vaut un écart de prix après les frais et le slippage, entre deux plateformes ou en triangle.
+c1_go: Calculer un écart
+c2_h: Bot crypto sur mesure
+c2_p: Choisissez le type de bot et les plateformes, écrivez vos règles et obtenez un message prêt avec le prix de départ.
+g_h: Bots or prêts à l'emploi pour MT5
+g_lead: Vendus sur le MQL5 Market officiel, où chaque bot a une démo gratuite pour votre propre testeur de stratégie.
+g1: Bot de tendance lent pour l'or en 4 heures, sans martingale ni grille. En backtest, environ 1 trade sur 3 est gagnant, avec de petites pertes sur les années 2022 et 2024.
+g2: Cassures de l'or en 15 minutes avec stop suiveur, sans martingale ni grille. En backtest, environ 4 trades sur 10 sont gagnants, et 2022 a été une année de perte.
+g3: Une stratégie de repli en 1, 3 et 5 minutes, sans martingale ni grille, environ 8 à 9 trades par jour dans le test de 2026. Il faut $3,000 ou plus : un backtest avec $1,000 a baissé de 60 % au pire moment.
+g_or: <b>{p}</b> ou {r} par mois
+g_go: Essayer la démo gratuite
+g_n: Prix de décembre 2026 ; MQL5 affiche le prix actuel. Un backtest ne promet pas de résultats futurs.
+s_h: Services et prix de départ
+s_p: Réalisés par Qadir Ali, développeur de bots Python et MT5 depuis 2024. Fiverr ou Upwork garde votre argent jusqu'à ce que vous acceptiez la livraison.
+s_n: Prix affichés en décembre 2026. Le prix final est confirmé après lecture de vos règles.
+s_c1: Service
+s_c2: À partir de
+s1: Correction ou petite modification d'un bot MT5
+s2: Bot MT5 à partir de vos règles ou d'un Pine Script
+s3: Bot MT5 avancé : plusieurs symboles, panneau sur le graphique, alertes Telegram
+s4: Bot d'arbitrage crypto avec arrêt d'urgence et mode testnet
+s5: Travail à l'heure : copie de signaux, bots Python, intégrations
+s_hr: {p} de l'heure
+a_t: Calculateur d'arbitrage crypto | Frais, slippage, seuil
+a_d: Calculateur d'arbitrage crypto gratuit. Saisissez deux prix ou un triangle et voyez le gain après frais, slippage et transfert, avec l'écart minimum.
+a_h1: Calculateur d'arbitrage crypto
+a_lead: Voyez ce que vaut vraiment un écart de prix après les deux frais, le slippage et le coût de transfert. Pour deux plateformes, ou pour un triangle sur une seule.
+a_type: Type d'arbitrage
+a_m1: Deux plateformes
+a_m2: Triangulaire
+a_size: Montant du trade (USDT)
+a_buy: Prix d'achat, plateforme A
+a_sell: Prix de vente, plateforme B
+a_feeA: Frais sur A (%)
+a_feeB: Frais sur B (%)
+a_slip: Slippage par côté (%)
+a_xfer: Coût de transfert (USDT)
+a_p1: Prix du BTC en USDT
+a_p2: Prix de l'ETH en BTC
+a_p3: Prix de l'ETH en USDT
+a_fee: Frais par trade (%)
+a_slip3: Slippage par trade (%)
+j_left: Reste après les coûts, par tour
+j_left3: Reste après trois trades, dans le meilleur sens
+j_win: Gain après les coûts
+j_loss: Perte après les coûts
+j_gap: écart affiché
+j_be: écart pour ne rien perdre
+j_gross: avant les coûts
+j_tgap: écart dans le triangle
+j_other: dans l'autre sens
+j_costs: Les coûts prennent {n}% de l'écart
+j_all: Les coûts dépassent tout l'écart
+j_size: Montant
+j_after: Reste après les coûts
+j_fill: Remplissez chaque case avec un nombre pour voir le résultat.
+j_h1: Les prix sont des exemples ; saisissez les vôtres. Laissez le coût de transfert à 0 si vous avez des fonds sur les deux plateformes et rééquilibrez plus tard.
+j_h2: Les prix sont des exemples ; saisissez les vôtres. Trois paires quelconques conviennent, si les deux cryptos s'échangent entre elles.
+w_h: Pourquoi la plupart des écarts ne sont pas de l'argent gratuit
+w1: Un écart de 0.30% entre deux plateformes semble intéressant. Avec 0.1% de frais et 0.02% de slippage de chaque côté, environ 0.24% disparaît avant même de commencer. Sur un trade de $1,000, il reste environ $0.60, et non $3.
+w2: Trois choses décident du reste. Le prix affiché doit encore être là quand votre ordre arrive. Il faut assez de volume à ce prix pour votre montant. Et les deux ordres doivent être exécutés, sinon vous gardez une crypto dont vous ne vouliez pas.
+w3: C'est pourquoi l'écart minimum compte plus que l'écart affiché. Rien ne le réduit autant que des frais plus bas.
+v_h: Ce qu'un bot doit faire
+v0: À la main, deux ordres sur deux plateformes prennent bien trop de temps. Un bot refait le même calcul à chaque changement de prix :
+v1: il garde un carnet d'ordres en direct pour chaque plateforme, pas seulement le dernier prix
+v2: il compte les frais et la profondeur avant d'envoyer quoi que ce soit
+v3: il envoie les deux ordres ensemble et gère le cas où un seul est exécuté
+v4: il s'arrête à une limite de perte quotidienne et possède un arrêt d'urgence
+v5: il tourne d'abord sur testnet, avant les fonds réels
+v6: Même ainsi, beaucoup de bots visent les mêmes écarts, donc personne ne peut promettre un gain quotidien. Méfiez-vous de ceux qui le font.
+aq_h: Questions sur l'arbitrage crypto
+aq1: L'arbitrage crypto est-il encore rentable ?
+aa1: Parfois, mais la plupart des écarts visibles sont inférieurs aux frais, ou disparaissent avant l'exécution du second ordre. Utilisez vos propres frais dans le calculateur et ne comptez pas sur un gain quotidien fixe.
+aq2: Quel écart faut-il pour ne rien perdre ?
+aa2: À peu près les deux frais plus le slippage des deux côtés. Avec 0.1% de frais et 0.02% de slippage par côté, les deux prix doivent être séparés d'environ 0.24% avant qu'il reste quelque chose.
+aq3: Dois-je transférer des cryptos entre plateformes à chaque trade ?
+aa3: Non. Beaucoup de bots gardent des USDT sur une plateforme et la crypto sur l'autre, tradent sur les deux en même temps et rééquilibrent plus tard. Mettez alors le coût de transfert à 0, et ajoutez-le quand vous déplacez des fonds.
+aq4: Qu'est-ce que l'arbitrage triangulaire ?
+aa4: Trois trades sur une même plateforme, par exemple USDT vers BTC, BTC vers ETH, puis ETH vers USDT. Si les trois prix ne concordent pas, il reste une petite différence, et vous payez les frais trois fois.
+aq5: Ce calculateur utilise-t-il des prix en direct ?
+aa5: Non. Vous saisissez les prix, il convient donc à toute crypto et toute plateforme. Un bot, lui, lit les carnets d'ordres en direct.
+p_h: Vous voulez que ce calcul tourne tout seul ?
+p_p: Je crée des bots d'arbitrage pour Binance, OKX et Bybit, avec mode testnet, arrêt d'urgence et code source complet. Les bots triangulaires commencent à $100, ceux pour deux plateformes à $300.
+p_g: Voir l'offre sur Fiverr
+b_t: Développeur de bot de trading crypto | Binance, OKX, Bybit
+b_d: Commandez un bot de trading ou d'arbitrage crypto sur mesure pour Binance, OKX et Bybit dès $100. Testnet d'abord, code source complet.
+b_h1: Un bot de trading crypto créé avec vos propres règles
+b_lead: Pour Binance, OKX et Bybit. Décrivez le bot ici, copiez le message et envoyez-le sur Fiverr. Vous connaissez le périmètre et le prix avant de payer, et vous recevez tout le code source à la fin.
+b_what: Que doit faire le bot ?
+b_o1: Arbitrage triangulaire sur une plateforme
+b_o2: Arbitrage entre deux plateformes
+b_o3: Système d'arbitrage complet, jusqu'à trois plateformes
+b_o4: Trader ma propre stratégie
+b_ex: Plateformes
+b_oth: Autre
+b_pairs: Paires
+b_run: Où va-t-il tourner ?
+b_r1: Sur mon serveur
+b_r2: Sur mon PC
+b_r3: Je ne sais pas encore
+b_rules: Vos règles, en mots simples
+b_ph: Quand acheter, quand vendre et combien risquer
+b_safe: Rien de ce que vous écrivez ne quitte cette page. Ne mettez jamais de clés API ni de mots de passe dans un message.
+b_from: À partir de
+b_msg: Votre message
+b_en: Le message est en anglais pour que le développeur le comprenne tout de suite. Vous pouvez écrire vos règles en français.
+b_copy: Copier le message
+b_open: Ouvrir Fiverr
+b_ok: Copié. Ouvrez Fiverr, cliquez sur Contact et collez-le.
+b_sel: Sélectionné. Copiez-le, puis collez-le sur Fiverr.
+b_q: Sur devis
+b_i1: Arbitrage triangulaire sur une plateforme, mode testnet, arrêt d'urgence et code source complet.
+b_i2: Deux plateformes avec ordres automatiques, limite de perte quotidienne, alertes Telegram et code source complet.
+b_i3: Jusqu'à trois plateformes, arbitrage croisé et triangulaire, avec tableau de bord, contrôles du risque et aide à l'installation.
+b_i4: Le prix est fixé après lecture de vos règles. Vous le voyez avant de commander.
+b_get: Ce que vous obtenez pour chaque prix
+b_k1: Bot triangulaire
+b_k2: Bot pour deux plateformes
+b_k3: Système d'arbitrage complet
+b_pn: Prix de départ de l'offre Fiverr, décembre 2026. Un bot pour votre propre stratégie est chiffré après lecture des règles. Le serveur et les frais de plateforme sont à votre charge.
+b_how: Comment se passe une commande
+b_s1: <b>Vous envoyez les règles.</b> Je les lis et je pose des questions sur ce qui n'est pas clair.
+b_s2: <b>Vous recevez le périmètre et le prix.</b> Rien ne commence sans votre accord, et Fiverr garde le paiement.
+b_s3: <b>Il tourne d'abord sur testnet.</b> Vous le voyez passer des ordres avec de l'argent de test avant tout fonds réel.
+b_s4: <b>Vous recevez le code.</b> Code source complet, guide d'installation et correction des bugs après la livraison pour les fonctions convenues.
+b_ch: Vérifié, pas seulement annoncé
+b_c1: <b>5.0 sur Fiverr</b> avec 3 avis, tous d'un même client en Turquie revenu pour d'autres travaux.
+b_c2: <b>0.4 microseconde</b> pour lire une mise à jour du marché, mesurée sur des données Binance en direct lors de mon propre test.
+b_c3: <b>30 ordres sur 30</b> acceptés sur testnet, avec annulation automatique des ordres ouverts.
+b_cn: La vitesse chez vous dépend du serveur et du compte utilisés. Aucun gain n'est promis.
+bq_h: Questions avant de commander
+bq1: Le bot sera-t-il rentable ?
+ba1: Personne ne peut le promettre. Le bot suit vos règles et vos limites. Leur résultat dépend du marché, de vos frais et de votre vitesse.
+bq2: Avez-vous besoin de mes clés API ?
+ba2: Non. Vous mettez vous-même les clés dans le bot, sur votre machine. Créez-les avec le trading autorisé et les retraits désactivés, et ne les envoyez jamais dans une conversation.
+bq3: Avec quels pays travaillez-vous ?
+ba3: Tout pays depuis lequel vous pouvez commander sur Fiverr ou Upwork. Vérifiez que votre plateforme est disponible dans votre pays, car cela dépend des règles locales.
+bq4: De quoi ai-je besoin pour l'utiliser ?
+ba4: D'un compte avec accès API sur chaque plateforme, et d'un ordinateur ou petit serveur toujours allumé. Pour les bots à faible latence, un serveur proche de la plateforme compte.
+bq5: Le code m'appartient-il ?
+ba5: Oui. Vous recevez le code source complet et un guide d'installation, et vous pouvez le modifier plus tard ou le confier à quelqu'un d'autre.

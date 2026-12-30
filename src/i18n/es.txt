@@ -1,0 +1,164 @@
+name: Español
+bar: Esta página está disponible en español.
+go: Leer en español
+n_bot: Bots de cripto
+n_calc: Calculadora de arbitraje
+n_gold: Bots de oro para MT5
+n_price: Precios
+f1: Bots de trading a medida para MT5 y exchanges de criptomonedas, con pedido a través de Fiverr o Upwork.
+f2: El trading conlleva riesgo. Este sitio sirve para planificar y aprender, no es asesoramiento financiero. Ningún bot puede prometer ganancias: prueba primero en una cuenta demo.
+f3: Más herramientas (en inglés)
+f_about: Sobre el desarrollador
+f_priv: Política de privacidad
+o_f: Pedir en Fiverr
+o_u: Contratar en Upwork
+x_h: ¿No sabes si tu idea se puede automatizar?
+x_p: Envía las reglas de todos modos. Recibes una respuesta clara, con alcance y precio, antes de hacer el pedido.
+h_t: Bots de trading a medida para MT5 y cripto | StrategyToBot
+h_d: Bots de trading a medida para MT5, Binance, OKX y Bybit, creados con tus propias reglas y con el código fuente completo. Calculadora de arbitraje gratis.
+h_h1: Tu estrategia de trading, funcionando sola
+h_lead: Convierto tus reglas en un bot para MT5 o para un exchange de cripto. Haces el pedido en Fiverr o Upwork y el código fuente completo es tuyo.
+h_b1: Describe tu bot
+h_note: Ilustración: una regla de trading abre una compra con stop loss y take profit en MT5.
+h_s: Por dónde empezar
+c1_p: Mira cuánto vale una diferencia de precio después de comisiones y slippage, entre dos exchanges o en un triángulo.
+c1_go: Calcular una diferencia
+c2_h: Bot de cripto a medida
+c2_p: Elige el tipo de bot y los exchanges, escribe tus reglas y obtén un mensaje listo con el precio inicial.
+g_h: Bots de oro ya listos para MT5
+g_lead: Se venden en el MQL5 Market oficial, donde cada bot tiene una demo gratis para tu propio probador de estrategias.
+g1: Bot de tendencia lento para el gráfico de oro de 4 horas, sin martingala ni grid. En el backtest ganó cerca de 1 de cada 3 operaciones, con pequeñas pérdidas anuales en 2022 y 2024.
+g2: Rupturas del oro en 15 minutos con stop dinámico, sin martingala ni grid. En el backtest ganó cerca de 4 de cada 10 operaciones, y 2022 fue un año con pérdidas.
+g3: Una estrategia de retrocesos en gráficos de 1, 3 y 5 minutos, sin martingala ni grid, con unas 8 o 9 operaciones al día en la prueba de 2026. Necesita $3,000 o más: un backtest con $1,000 llegó a caer un 60%.
+g_or: <b>{p}</b> o {r} al mes
+g_go: Probar la demo gratis
+g_n: Precios de diciembre de 2026; MQL5 muestra el actual. Un backtest no promete resultados futuros.
+s_h: Servicios y precios iniciales
+s_p: Hechos por Qadir Ali, desarrollador de bots en Python y MT5 desde 2024. Fiverr o Upwork retiene tu dinero hasta que aceptas la entrega.
+s_n: Precios publicados en diciembre de 2026. El precio final se confirma después de leer tus reglas.
+s_c1: Servicio
+s_c2: Desde
+s1: Arreglo o cambio pequeño en un bot de MT5
+s2: Bot de MT5 con tus reglas o tu Pine Script
+s3: Bot de MT5 avanzado: varios símbolos, panel en el gráfico, alertas por Telegram
+s4: Bot de arbitraje cripto con parada de emergencia y modo testnet
+s5: Trabajo por horas: copiadores de señales, bots en Python, integraciones
+s_hr: {p} por hora
+a_t: Calculadora de arbitraje de criptomonedas | Comisiones y slippage
+a_d: Calculadora de arbitraje cripto gratis. Escribe dos precios o un triángulo y mira la ganancia después de comisiones, slippage y transferencia.
+a_h1: Calculadora de arbitraje de criptomonedas
+a_lead: Mira cuánto vale de verdad una diferencia de precio después de las dos comisiones, el slippage y el coste de transferencia. Sirve para dos exchanges o para un triángulo en uno solo.
+a_type: Tipo de arbitraje
+a_m1: Dos exchanges
+a_m2: Triangular
+a_size: Tamaño de la operación (USDT)
+a_buy: Precio de compra, exchange A
+a_sell: Precio de venta, exchange B
+a_feeA: Comisión en A (%)
+a_feeB: Comisión en B (%)
+a_slip: Slippage por lado (%)
+a_xfer: Coste de transferencia (USDT)
+a_p1: Precio de BTC en USDT
+a_p2: Precio de ETH en BTC
+a_p3: Precio de ETH en USDT
+a_fee: Comisión por operación (%)
+a_slip3: Slippage por operación (%)
+j_left: Queda después de costes, por ronda
+j_left3: Queda después de tres operaciones, en la mejor dirección
+j_win: Ganancia después de costes
+j_loss: Pérdida después de costes
+j_gap: diferencia en pantalla
+j_be: diferencia para no perder
+j_gross: antes de costes
+j_tgap: diferencia en el triángulo
+j_other: en sentido contrario
+j_costs: Los costes se llevan el {n}% de la diferencia
+j_all: Los costes se llevan toda la diferencia y más
+j_size: Tamaño
+j_after: Queda después de costes
+j_fill: Rellena todas las casillas con un número para ver el resultado.
+j_h1: Los precios son de ejemplo; escribe los tuyos. Deja el coste de transferencia en 0 si tienes fondos en los dos exchanges y los equilibras después.
+j_h2: Los precios son de ejemplo; escribe los tuyos. Sirve con tres pares cualesquiera, siempre que las dos monedas coticen entre sí.
+w_h: Por qué la mayoría de las diferencias no son dinero gratis
+w1: Una diferencia del 0.30% entre dos exchanges parece buena. Con una comisión del 0.1% y un slippage del 0.02% en cada lado, cerca del 0.24% se pierde antes de empezar. En una operación de $1,000 quedan unos $0.60, no $3.
+w2: Tres cosas deciden el resto. El precio que ves debe seguir ahí cuando llega tu orden. Debe haber volumen suficiente a ese precio para tu tamaño. Y las dos órdenes tienen que ejecutarse, o te quedas con una moneda que no querías.
+w3: Por eso importa más la diferencia para no perder que la que ves en pantalla. Nada la reduce tanto como unas comisiones más bajas.
+v_h: Lo que tiene que hacer un bot
+v0: A mano, dos órdenes en dos exchanges tardan demasiado. Un bot hace el mismo cálculo con cada cambio de precio:
+v1: mantiene el libro de órdenes en vivo de cada exchange, no solo el último precio
+v2: tiene en cuenta comisiones y profundidad antes de enviar nada
+v3: envía las dos órdenes a la vez y resuelve el caso en que solo se ejecuta una
+v4: se detiene en un límite de pérdida diaria y tiene parada de emergencia
+v5: funciona primero en testnet, antes de usar fondos reales
+v6: Aun así, muchos bots compiten por las mismas diferencias, así que nadie puede prometer una ganancia diaria. Ten cuidado con quien lo haga.
+aq_h: Preguntas sobre el arbitraje de criptomonedas
+aq1: ¿El arbitraje de criptomonedas sigue siendo rentable?
+aa1: A veces, pero la mayoría de las diferencias visibles son menores que las comisiones o desaparecen antes de que se ejecute la segunda orden. Usa tus propias comisiones en la calculadora y no cuentes con una ganancia diaria fija.
+aq2: ¿Qué diferencia necesito para no perder?
+aa2: Más o menos las dos comisiones más el slippage de ambos lados. Con comisiones del 0.1% y un slippage del 0.02% por lado, los precios deben estar separados cerca de un 0.24% antes de que quede algo.
+aq3: ¿Tengo que mover monedas entre exchanges en cada operación?
+aa3: No. Muchos bots tienen USDT en un exchange y la moneda en el otro, operan en los dos a la vez y equilibran después. En ese caso pon el coste de transferencia en 0 y añádelo cuando muevas fondos.
+aq4: ¿Qué es el arbitraje triangular?
+aa4: Tres operaciones en un mismo exchange, por ejemplo de USDT a BTC, de BTC a ETH y de ETH a USDT. Si los tres precios no coinciden, queda una pequeña diferencia, y pagas la comisión tres veces.
+aq5: ¿La calculadora usa precios en vivo?
+aa5: No. Tú escribes los precios, por eso sirve para cualquier moneda y exchange. Un bot, en cambio, lee los libros de órdenes en vivo.
+p_h: ¿Quieres que este cálculo se haga solo?
+p_p: Creo bots de arbitraje para Binance, OKX y Bybit, con modo testnet, parada de emergencia y el código fuente completo. Los triangulares empiezan en $100 y los de dos exchanges en $300.
+p_g: Ver el servicio en Fiverr
+b_t: Bot de trading de criptomonedas a medida | Binance, OKX, Bybit
+b_d: Pide un bot de trading o arbitraje cripto a medida para Binance, OKX y Bybit desde $100. Primero en testnet y con todo el código fuente.
+b_h1: Un bot de trading de cripto hecho con tus propias reglas
+b_lead: Para Binance, OKX y Bybit. Describe el bot aquí, copia el mensaje y envíalo por Fiverr. Conoces el alcance y el precio antes de pagar, y al final recibes todo el código fuente.
+b_what: ¿Qué debe hacer el bot?
+b_o1: Arbitraje triangular en un exchange
+b_o2: Arbitraje entre dos exchanges
+b_o3: Sistema de arbitraje completo, hasta tres exchanges
+b_o4: Operar con mi propia estrategia
+b_ex: Exchanges
+b_oth: Otro
+b_pairs: Pares
+b_run: ¿Dónde va a funcionar?
+b_r1: En mi servidor
+b_r2: En mi PC
+b_r3: Aún no lo sé
+b_rules: Tus reglas, con palabras sencillas
+b_ph: Cuándo comprar, cuándo vender y cuánto arriesgar
+b_safe: Nada de lo que escribes sale de esta página. Nunca pongas claves API ni contraseñas en un mensaje.
+b_from: Desde
+b_msg: Tu mensaje
+b_en: El mensaje está en inglés para que el desarrollador lo entienda enseguida. Puedes escribir tus reglas en español.
+b_copy: Copiar mensaje
+b_open: Abrir Fiverr
+b_ok: Copiado. Abre Fiverr, pulsa Contact y pégalo.
+b_sel: Seleccionado. Cópialo y pégalo en Fiverr.
+b_q: A consultar
+b_i1: Arbitraje triangular en un exchange, modo testnet, parada de emergencia y código fuente completo.
+b_i2: Dos exchanges con órdenes automáticas, límite de pérdida diaria, alertas por Telegram y código fuente completo.
+b_i3: Hasta tres exchanges, arbitraje cruzado y triangular, con panel, controles de riesgo y ayuda con la instalación.
+b_i4: El precio se fija después de leer tus reglas. Lo ves antes de hacer el pedido.
+b_get: Qué recibes por cada precio
+b_k1: Bot triangular
+b_k2: Bot para dos exchanges
+b_k3: Sistema de arbitraje completo
+b_pn: Precios iniciales del servicio en Fiverr, diciembre de 2026. Un bot para tu propia estrategia se presupuesta después de leer las reglas. El servidor y las comisiones del exchange corren por tu cuenta.
+b_how: Cómo es un pedido
+b_s1: <b>Envías las reglas.</b> Las leo y pregunto lo que no esté claro.
+b_s2: <b>Recibes alcance y precio.</b> Nada empieza hasta que estés de acuerdo, y Fiverr retiene el pago.
+b_s3: <b>Primero funciona en testnet.</b> Lo ves enviar órdenes con dinero de prueba antes de usar fondos reales.
+b_s4: <b>Recibes el código.</b> Código fuente completo, guía de instalación y corrección de errores tras la entrega para lo acordado.
+b_ch: Comprobado, no prometido
+b_c1: <b>5.0 en Fiverr</b> con 3 reseñas, todas de un mismo cliente de Turquía que volvió a pedir más trabajo.
+b_c2: <b>0.4 microsegundos</b> para leer una actualización del mercado, medido con datos en vivo de Binance en mi propia prueba.
+b_c3: <b>30 de 30</b> órdenes aceptadas en testnet, con cancelación automática de las órdenes abiertas.
+b_cn: La velocidad que obtengas depende de tu servidor y de tu cuenta en el exchange. No se promete ninguna ganancia.
+bq_h: Preguntas antes de hacer el pedido
+bq1: ¿El bot dará ganancias?
+ba1: Nadie puede prometerlo. El bot sigue tus reglas y límites. Que ganen dinero depende del mercado, de tus comisiones y de tu velocidad.
+bq2: ¿Necesitas mis claves API?
+ba2: No. Tú mismo pones las claves en el bot, en tu propio equipo. Créalas con permiso para operar y con los retiros desactivados, y nunca las envíes por chat.
+bq3: ¿Con qué países trabajas?
+ba3: Con cualquier país desde el que puedas pedir en Fiverr o Upwork. Comprueba que tu exchange opera en tu país, porque eso depende de las normas locales.
+bq4: ¿Qué necesito para usarlo?
+ba4: Una cuenta con acceso API en cada exchange y un ordenador o un servidor pequeño siempre encendido. Para bots de baja latencia importa que el servidor esté cerca del exchange.
+bq5: ¿El código es mío?
+ba5: Sí. Recibes el código fuente completo y una guía de instalación, y después puedes cambiarlo tú o encargárselo a otra persona.

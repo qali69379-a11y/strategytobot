@@ -1,0 +1,69 @@
+<section class="band"><div class="wrap">
+<h1>Crypto arbitrage calculator</h1>
+<p class="lead">See what a price gap is really worth after both trading fees, slippage and transfer cost. Works for two exchanges, or for a triangle on one exchange.</p>
+<div class="tool" style="margin-top:20px">
+<form class="panel" id="f" novalidate>
+<div class="field"><label id="mode-l">Type of arbitrage</label>
+<div class="seg" role="group" aria-labelledby="mode-l"><button type="button" id="m-cross" aria-pressed="true">Two exchanges</button><button type="button" id="m-tri" aria-pressed="false">Triangular</button></div></div>
+<div class="field"><label for="size">Trade size (USDT)</label><input id="size" type="number" inputmode="decimal" min="0" step="any" value="1000"></div>
+<div id="box-cross">
+<div class="row2">
+<div class="field"><label for="buy">Buy price, exchange A</label><input id="buy" type="number" inputmode="decimal" min="0" step="any" value="60000"></div>
+<div class="field"><label for="sell">Sell price, exchange B</label><input id="sell" type="number" inputmode="decimal" min="0" step="any" value="60180"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="feeA">Fee on A (%)</label><input id="feeA" type="number" inputmode="decimal" min="0" step="any" value="0.1"></div>
+<div class="field"><label for="feeB">Fee on B (%)</label><input id="feeB" type="number" inputmode="decimal" min="0" step="any" value="0.1"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="slip">Slippage per side (%)</label><input id="slip" type="number" inputmode="decimal" min="0" step="any" value="0.02"></div>
+<div class="field"><label for="xfer">Transfer cost (USDT)</label><input id="xfer" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+</div>
+</div>
+<div id="box-tri" hidden>
+<div class="field"><label for="p1">BTC price in USDT</label><input id="p1" type="number" inputmode="decimal" min="0" step="any" value="60000"></div>
+<div class="row2">
+<div class="field"><label for="p2">ETH price in BTC</label><input id="p2" type="number" inputmode="decimal" min="0" step="any" value="0.05"></div>
+<div class="field"><label for="p3">ETH price in USDT</label><input id="p3" type="number" inputmode="decimal" min="0" step="any" value="3015"></div>
+</div>
+<div class="row2">
+<div class="field"><label for="fee">Fee per trade (%)</label><input id="fee" type="number" inputmode="decimal" min="0" step="any" value="0.1"></div>
+<div class="field"><label for="slip3">Slippage per trade (%)</label><input id="slip3" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+</div>
+</div>
+<p class="small" style="margin:0" id="hint"></p>
+</form>
+<div class="result" aria-live="polite" id="out"></div>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap cols">
+<div class="prose">
+<h2>Why most gaps are not free money</h2>
+<p>A 0.30% gap between two exchanges looks good. With a 0.1% fee on each side and 0.02% slippage per side, about 0.24% is gone before you start. On a $1,000 trade that leaves around $0.60, not $3.</p>
+<p>Three things decide the rest. The price you see must still be there when your order arrives. There must be enough volume at that price for your size. And both orders have to fill, or you are left holding a coin you did not want.</p>
+<p>That is why the break-even gap matters more than the gap on the screen. Lower fees move it more than anything else.</p>
+</div>
+<div class="prose">
+<h2>What a bot has to do</h2>
+<p>By hand, two orders on two exchanges take far too long. A bot does the same check on every price change:</p>
+<ul>
+<li>keeps a live order book for each exchange, not only the last price</li>
+<li>takes fees and depth into account before it sends anything</li>
+<li>sends both orders together and handles the case where only one fills</li>
+<li>stops at a daily loss limit, and has a kill switch</li>
+<li>runs on testnet first, before real funds</li>
+</ul>
+<p>Even then, many bots compete for the same gaps, so no one can promise a daily return. Be careful with anyone who does.</p>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="grid2">
+<div class="prose"><h2>Questions about crypto arbitrage</h2>
+{FAQ}</div>
+<div class="panel"><h3>Want this check to run by itself?</h3>
+<p>I build arbitrage bots for Binance, OKX and Bybit, with testnet mode, a kill switch and the full source code. Triangular bots start at $100, two exchanges at $300.</p>
+<div class="btns"><a class="btn" href="custom-crypto-trading-bot.html">Describe your bot</a><a class="btn alt" href="{FIVERR_ARB}" rel="noopener">See the Fiverr gig</a></div></div>
+</div>
+</div></section>

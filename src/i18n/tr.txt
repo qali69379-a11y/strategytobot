@@ -1,0 +1,164 @@
+name: Türkçe
+bar: Bu sayfa Türkçe olarak da var.
+go: Türkçe oku
+n_bot: Kripto botları
+n_calc: Arbitraj hesaplama
+n_gold: MT5 altın botları
+n_price: Fiyatlar
+f1: MT5 ve kripto borsaları için özel trading botları. Sipariş Fiverr veya Upwork üzerinden verilir.
+f2: İşlem yapmak risk içerir. Bu site planlama ve öğrenme içindir, yatırım tavsiyesi değildir. Hiçbir bot kâr sözü veremez, bu yüzden önce demo hesapta deneyin.
+f3: Diğer araçlar (İngilizce)
+f_about: Geliştirici hakkında
+f_priv: Gizlilik politikası
+o_f: Fiverr'da sipariş ver
+o_u: Upwork'te işe al
+x_h: Fikrinizin otomatikleşip otomatikleşemeyeceğinden emin değil misiniz?
+x_p: Yine de kuralları gönderin. Sipariş vermeden önce kapsamı ve fiyatı içeren net bir yanıt alırsınız.
+h_t: MT5 ve kripto için özel trading botları | StrategyToBot
+h_d: MT5, Binance, OKX ve Bybit için kendi kurallarınızla yazılan özel trading botları, tam kaynak koduyla. Ücretsiz arbitraj hesaplama ve hazır altın botları.
+h_h1: İşlem stratejiniz kendi kendine çalışsın
+h_lead: Kurallarınızı MT5 veya bir kripto borsası için bota dönüştürüyorum. Siparişi Fiverr veya Upwork'ten verirsiniz, kaynak kodunun tamamı sizin olur.
+h_b1: Botunuzu anlatın
+h_note: Örnek çizim: bir işlem kuralı MT5'te stop loss ve take profit ile alış açıyor.
+h_s: Nereden başlamalı
+c1_p: Fiyat farkının komisyon ve kaymadan sonra ne kadar ettiğini görün, iki borsa arasında veya üçgende.
+c1_go: Farkı hesapla
+c2_h: Özel kripto botu
+c2_p: Bot türünü ve borsaları seçin, kurallarınızı yazın, başlangıç fiyatıyla birlikte hazır bir mesaj alın.
+g_h: MT5 için hazır altın botları
+g_lead: Resmi MQL5 Market'te satılıyor. Her botun, kendi strateji test aracınızda deneyebileceğiniz ücretsiz demosu var.
+g1: 4 saatlik altın grafiği için yavaş bir trend botu, martingale ve grid yok. Geriye dönük testte yaklaşık her 3 işlemden 1'i kazandı, 2022 ve 2024 küçük zararla kapandı.
+g2: 15 dakikalık altın kırılımları ve takip eden stop, martingale ve grid yok. Geriye dönük testte yaklaşık her 10 işlemden 4'ü kazandı, 2022 zararla kapandı.
+g3: 1, 3 ve 5 dakikalık grafiklerde geri çekilme stratejisi, martingale ve grid yok, 2026 testinde günde yaklaşık 8-9 işlem. $3,000 veya daha fazla bakiye ister: $1,000 ile yapılan bir test en kötü noktada %60 düştü.
+g_or: <b>{p}</b> veya aylık {r}
+g_go: Ücretsiz demoyu dene
+g_n: Fiyatlar Aralık 2026'ya aittir, güncel fiyat MQL5'te görünür. Geriye dönük test gelecek için söz değildir.
+s_h: Hizmetler ve başlangıç fiyatları
+s_p: 2024'ten beri Python ve MT5 botları geliştiren Qadir Ali tarafından yapılır. Siz teslimatı onaylayana kadar paranız Fiverr veya Upwork'te bekler.
+s_n: Aralık 2026'da yayınlanan fiyatlar. Kesin fiyat, kurallarınızı okuduktan sonra netleşir.
+s_c1: Hizmet
+s_c2: Başlangıç
+s1: MT5 botunda düzeltme veya küçük değişiklik
+s2: Kurallarınızdan veya Pine Script'ten MT5 botu
+s3: Gelişmiş MT5 botu: birden fazla sembol, grafik paneli, Telegram bildirimleri
+s4: Acil durdurma ve testnet modu olan kripto arbitraj botu
+s5: Saatlik iş: sinyal kopyalama, Python botları, entegrasyonlar
+s_hr: Saatlik {p}
+a_t: Kripto arbitraj hesaplama | Komisyon, kayma, başabaş farkı
+a_d: Ücretsiz kripto arbitraj hesaplama aracı. İki borsa fiyatı veya üçgen girin, komisyon, kayma ve transfer maliyetinden sonra kalan kârı görün.
+a_h1: Kripto arbitraj hesaplama
+a_lead: Bir fiyat farkının iki komisyon, kayma ve transfer maliyetinden sonra gerçekte ne ettiğini görün. İki borsa arasında veya tek borsadaki üçgende çalışır.
+a_type: Arbitraj türü
+a_m1: İki borsa
+a_m2: Üçgen
+a_size: İşlem büyüklüğü (USDT)
+a_buy: Alış fiyatı, A borsası
+a_sell: Satış fiyatı, B borsası
+a_feeA: A komisyonu (%)
+a_feeB: B komisyonu (%)
+a_slip: Her taraf için kayma (%)
+a_xfer: Transfer maliyeti (USDT)
+a_p1: BTC fiyatı (USDT)
+a_p2: ETH fiyatı (BTC)
+a_p3: ETH fiyatı (USDT)
+a_fee: İşlem başına komisyon (%)
+a_slip3: İşlem başına kayma (%)
+j_left: Her turda maliyetten sonra kalan
+j_left3: Üç işlemden sonra kalan, daha iyi yönde
+j_win: Maliyetten sonra kâr
+j_loss: Maliyetten sonra zarar
+j_gap: ekrandaki fark
+j_be: başabaş için gereken fark
+j_gross: maliyetten önce
+j_tgap: üçgendeki fark
+j_other: ters yönde
+j_costs: Maliyetler farkın %{n} kadarını alıyor
+j_all: Maliyetler farkın tamamını ve fazlasını alıyor
+j_size: İşlem büyüklüğü
+j_after: Maliyetten sonra kalan
+j_fill: Sonucu görmek için tüm kutulara sayı girin.
+j_h1: Fiyatlar örnektir, kendi fiyatlarınızı yazın. İki borsada da bakiyeniz varsa ve sonradan dengeliyorsanız transfer maliyetini 0 bırakın.
+j_h2: Fiyatlar örnektir, kendi fiyatlarınızı yazın. İki coin birbirine karşı işlem gördüğü sürece her üç parite olur.
+w_h: Çoğu fark neden bedava para değildir
+w1: İki borsa arasında %0.30 fark iyi görünür. Her tarafta %0.1 komisyon ve %0.02 kayma varsa, daha başlamadan yaklaşık %0.24 gider. $1,000'lık işlemde $3 değil, yaklaşık $0.60 kalır.
+w2: Gerisini üç şey belirler. Emriniz ulaştığında gördüğünüz fiyat hâlâ orada olmalı. O fiyatta sizin büyüklüğünüze yetecek hacim olmalı. İki emir de gerçekleşmeli, yoksa istemediğiniz bir coin elinizde kalır.
+w3: Bu yüzden başabaş farkı, ekrandaki farktan daha önemlidir. Onu en çok düşüren şey daha düşük komisyondur.
+v_h: Bir botun yapması gerekenler
+v0: İki borsada iki emri elle vermek çok uzun sürer. Bot aynı hesabı her fiyat değişiminde yapar:
+v1: yalnızca son fiyatı değil, her borsanın canlı emir defterini tutar
+v2: emir göndermeden önce komisyonu ve derinliği hesaba katar
+v3: iki emri birlikte gönderir ve yalnızca birinin gerçekleştiği durumu yönetir
+v4: günlük zarar sınırında durur ve acil durdurması vardır
+v5: gerçek paradan önce testnet'te çalışır
+v6: Yine de aynı farklar için birçok bot yarışır, bu yüzden kimse günlük kazanç sözü veremez. Bunu vaat edenlere dikkat edin.
+aq_h: Kripto arbitraj hakkında sorular
+aq1: Kripto arbitraj hâlâ kârlı mı?
+aa1: Bazen, ama görünen farkların çoğu komisyondan küçüktür veya ikinci emir gerçekleşmeden kaybolur. Hesaplamada kendi komisyon oranınızı kullanın ve sabit günlük kazanca güvenmeyin.
+aq2: Başabaş için ne kadar fark gerekir?
+aa2: Kabaca iki komisyon artı iki taraftaki kayma. Her tarafta %0.1 komisyon ve %0.02 kayma ile, elinizde bir şey kalması için fiyatlar arasında yaklaşık %0.24 fark olmalıdır.
+aq3: Her işlemde coinleri borsalar arasında taşımam gerekir mi?
+aa3: Hayır. Birçok bot bir borsada USDT, diğerinde coin tutar, ikisinde aynı anda işlem yapar ve sonra dengeler. Bu durumda transfer maliyetini 0 yapın, para taşıdığınızda ekleyin.
+aq4: Üçgen arbitraj nedir?
+aa4: Tek borsada üç işlem, örneğin USDT'den BTC'ye, BTC'den ETH'ye ve ETH'den tekrar USDT'ye. Üç fiyat uyuşmazsa küçük bir fark kalır ve komisyonu üç kez ödersiniz.
+aq5: Bu araç canlı fiyat kullanıyor mu?
+aa5: Hayır. Fiyatları siz yazarsınız, bu yüzden her coin ve her borsa için çalışır. Bot ise canlı emir defterlerini okur.
+p_h: Bu hesap kendi kendine çalışsın ister misiniz?
+p_p: Binance, OKX ve Bybit için testnet modu, acil durdurma ve tam kaynak koduyla arbitraj botları yapıyorum. Üçgen botlar $100'dan, iki borsalı botlar $300'dan başlar.
+p_g: Fiverr ilanını gör
+b_t: Özel kripto trading botu yazılımı | Binance, OKX, Bybit
+b_d: Binance, OKX ve Bybit için $100'dan başlayan özel kripto trading veya arbitraj botu. Önce testnet, acil durdurma ve tam kaynak kodu.
+b_h1: Kendi kurallarınızla yazılan kripto trading botu
+b_lead: Binance, OKX ve Bybit için. Botu burada anlatın, mesajı kopyalayın ve Fiverr'dan gönderin. Ödemeden önce kapsamı ve fiyatı öğrenir, sonunda kaynak kodunun tamamını alırsınız.
+b_what: Bot ne yapsın?
+b_o1: Tek borsada üçgen arbitraj
+b_o2: İki borsa arasında arbitraj
+b_o3: Tam arbitraj sistemi, en fazla üç borsa
+b_o4: Kendi stratejimle işlem yapsın
+b_ex: Borsalar
+b_oth: Diğer
+b_pairs: Pariteler
+b_run: Nerede çalışacak?
+b_r1: Kendi sunucumda
+b_r2: Bilgisayarımda
+b_r3: Henüz emin değilim
+b_rules: Kurallarınız, sade sözcüklerle
+b_ph: Ne zaman alınacak, ne zaman satılacak, ne kadar risk alınacak
+b_safe: Yazdıklarınız bu sayfadan çıkmaz. Mesaja asla API anahtarı veya şifre yazmayın.
+b_from: Başlangıç
+b_msg: Mesajınız
+b_en: Geliştirici hemen anlasın diye mesaj İngilizcedir. Kurallarınızı Türkçe yazabilirsiniz.
+b_copy: Mesajı kopyala
+b_open: Fiverr'ı aç
+b_ok: Kopyalandı. Fiverr'ı açın, Contact'a basın ve yapıştırın.
+b_sel: Seçildi. Kopyalayın ve Fiverr'a yapıştırın.
+b_q: Teklif
+b_i1: Tek borsada üçgen arbitraj, testnet modu, acil durdurma ve tam kaynak kodu.
+b_i2: Otomatik emirli iki borsa, günlük zarar sınırı, Telegram bildirimleri ve tam kaynak kodu.
+b_i3: En fazla üç borsa, borsalar arası ve üçgen arbitraj, panel, risk kontrolleri ve kurulum desteği.
+b_i4: Fiyat, kurallarınızı okuduktan sonra belirlenir. Sipariş vermeden önce görürsünüz.
+b_get: Hangi fiyata ne alırsınız
+b_k1: Üçgen botu
+b_k2: İki borsa botu
+b_k3: Tam arbitraj sistemi
+b_pn: Fiverr ilanının başlangıç fiyatları, Aralık 2026. Kendi stratejiniz için bot, kurallar okunduktan sonra fiyatlandırılır. Sunucu ve borsa ücretleri size aittir.
+b_how: Sipariş nasıl ilerler
+b_s1: <b>Kuralları gönderirsiniz.</b> Okurum ve net olmayan her şeyi sorarım.
+b_s2: <b>Kapsamı ve fiyatı alırsınız.</b> Siz onaylamadan hiçbir şey başlamaz, ödemeyi Fiverr tutar.
+b_s3: <b>Önce testnet'te çalışır.</b> Gerçek paradan önce test parasıyla emir verdiğini görürsünüz.
+b_s4: <b>Kodu alırsınız.</b> Tam kaynak kodu, kurulum rehberi ve anlaşılan özellikler için teslimat sonrası hata düzeltme.
+b_ch: Vaat değil, test edilmiş
+b_c1: <b>Fiverr'da 5.0</b>, 3 yorum. Hepsi Türkiye'den, yeni işler için geri dönen tek bir müşteriden.
+b_c2: Bir piyasa güncellemesini okumak <b>0.4 mikrosaniye</b>, kendi testimde canlı Binance verisiyle ölçüldü.
+b_c3: Testnet'te <b>30 emrin 30'u</b> kabul edildi, açık emirler otomatik iptal edildi.
+b_cn: Sizdeki hız, kullandığınız sunucuya ve borsa hesabına bağlıdır. Kâr sözü verilmez.
+bq_h: Siparişten önce sorular
+bq1: Bot kâr eder mi?
+ba1: Kimse bunun sözünü veremez. Bot sizin kurallarınızı ve sınırlarınızı uygular. Kazandırıp kazandırmayacağı piyasaya, komisyonunuza ve hızınıza bağlıdır.
+bq2: API anahtarlarıma ihtiyacınız var mı?
+ba2: Hayır. Anahtarları bota kendi bilgisayarınızda siz girersiniz. İşlem izni açık, para çekme kapalı olacak şekilde oluşturun ve asla sohbette göndermeyin.
+bq3: Hangi ülkelerle çalışıyorsunuz?
+ba3: Fiverr veya Upwork'ten sipariş verebildiğiniz her ülkeyle. Borsanızın ülkenizde hizmet verdiğini kontrol edin, çünkü bu yerel kurallara bağlıdır.
+bq4: Çalıştırmak için neye ihtiyacım var?
+ba4: Her borsada API erişimi olan bir hesaba ve sürekli açık kalan bir bilgisayara veya küçük bir sunucuya. Düşük gecikmeli botlarda sunucunun borsaya yakın olması önemlidir.
+bq5: Kod bana mı ait?
+ba5: Evet. Tam kaynak kodunu ve kurulum rehberini alırsınız, sonra kendiniz değiştirebilir veya başkasına değiştirtebilirsiniz.

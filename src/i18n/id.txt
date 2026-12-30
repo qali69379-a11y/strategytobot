@@ -1,0 +1,164 @@
+name: Bahasa Indonesia
+bar: Halaman ini tersedia dalam bahasa Indonesia.
+go: Baca dalam bahasa Indonesia
+n_bot: Bot kripto
+n_calc: Kalkulator arbitrase
+n_gold: Bot emas MT5
+n_price: Harga
+f1: Bot trading khusus untuk MT5 dan bursa kripto, dipesan lewat Fiverr atau Upwork.
+f2: Trading mengandung risiko. Situs ini untuk perencanaan dan belajar, bukan nasihat keuangan. Tidak ada bot yang bisa menjanjikan untung, jadi coba dulu di akun demo.
+f3: Alat lainnya (bahasa Inggris)
+f_about: Tentang pengembang
+f_priv: Kebijakan privasi
+o_f: Pesan di Fiverr
+o_u: Rekrut di Upwork
+x_h: Belum yakin ide Anda bisa diotomatiskan?
+x_p: Kirim saja aturannya. Anda mendapat jawaban jelas, lengkap dengan lingkup dan harga, sebelum memesan.
+h_t: Bot trading khusus untuk MT5 dan kripto | StrategyToBot
+h_d: Bot trading khusus untuk MT5, Binance, OKX, dan Bybit, dibuat dari aturan Anda dengan kode sumber lengkap. Kalkulator arbitrase gratis.
+h_h1: Strategi trading Anda, berjalan sendiri
+h_lead: Saya mengubah aturan Anda menjadi bot untuk MT5 atau bursa kripto. Anda memesan di Fiverr atau Upwork, dan kode sumber lengkapnya milik Anda.
+h_b1: Jelaskan bot Anda
+h_note: Ilustrasi: aturan trading membuka posisi beli dengan stop loss dan take profit di MT5.
+h_s: Mulai dari mana
+c1_p: Lihat berapa nilai selisih harga setelah biaya dan slippage, antara dua bursa atau dalam segitiga.
+c1_go: Hitung selisih
+c2_h: Bot kripto khusus
+c2_p: Pilih jenis bot dan bursanya, tulis aturan Anda, lalu dapatkan pesan siap kirim beserta harga awalnya.
+g_h: Bot emas siap pakai untuk MT5
+g_lead: Dijual di MQL5 Market resmi. Setiap bot punya demo gratis untuk diuji di strategy tester Anda sendiri.
+g1: Bot tren lambat untuk grafik emas 4 jam, tanpa martingale dan tanpa grid. Di backtest sekitar 1 dari 3 transaksi untung, dengan rugi kecil pada 2022 dan 2024.
+g2: Breakout emas 15 menit dengan trailing stop, tanpa martingale dan tanpa grid. Di backtest sekitar 4 dari 10 transaksi untung, dan 2022 adalah tahun rugi.
+g3: Strategi pullback di grafik 1, 3, dan 5 menit, tanpa martingale dan grid, sekitar 8 sampai 9 transaksi per hari di pengujian 2026. Butuh $3,000 atau lebih: satu backtest dengan $1,000 sempat turun 60%.
+g_or: <b>{p}</b> atau {r} per bulan
+g_go: Coba demo gratis
+g_n: Harga per Desember 2026; harga terbaru ada di MQL5. Backtest bukan janji hasil di masa depan.
+s_h: Layanan dan harga awal
+s_p: Dibuat oleh Qadir Ali, pengembang bot Python dan MT5 sejak 2024. Fiverr atau Upwork menahan uang Anda sampai Anda menerima hasilnya.
+s_n: Harga yang tercantum pada Desember 2026. Harga akhir dipastikan setelah saya membaca aturan Anda.
+s_c1: Layanan
+s_c2: Mulai
+s1: Perbaikan atau perubahan kecil pada bot MT5
+s2: Bot MT5 dari aturan Anda atau Pine Script
+s3: Bot MT5 lanjutan: beberapa simbol, panel di grafik, notifikasi Telegram
+s4: Bot arbitrase kripto dengan tombol darurat dan mode testnet
+s5: Kerja per jam: penyalin sinyal, bot Python, integrasi
+s_hr: {p} per jam
+a_t: Kalkulator arbitrase kripto | Biaya, slippage, titik impas
+a_d: Kalkulator arbitrase kripto gratis. Masukkan dua harga bursa atau segitiga, lalu lihat untung setelah biaya, slippage, dan transfer.
+a_h1: Kalkulator arbitrase kripto
+a_lead: Lihat nilai sebenarnya dari selisih harga setelah dua biaya trading, slippage, dan biaya transfer. Bisa untuk dua bursa atau segitiga di satu bursa.
+a_type: Jenis arbitrase
+a_m1: Dua bursa
+a_m2: Segitiga
+a_size: Ukuran transaksi (USDT)
+a_buy: Harga beli, bursa A
+a_sell: Harga jual, bursa B
+a_feeA: Biaya di A (%)
+a_feeB: Biaya di B (%)
+a_slip: Slippage per sisi (%)
+a_xfer: Biaya transfer (USDT)
+a_p1: Harga BTC dalam USDT
+a_p2: Harga ETH dalam BTC
+a_p3: Harga ETH dalam USDT
+a_fee: Biaya per transaksi (%)
+a_slip3: Slippage per transaksi (%)
+j_left: Sisa setelah biaya, per putaran
+j_left3: Sisa setelah tiga transaksi, arah terbaik
+j_win: Untung setelah biaya
+j_loss: Rugi setelah biaya
+j_gap: selisih di layar
+j_be: selisih untuk impas
+j_gross: sebelum biaya
+j_tgap: selisih dalam segitiga
+j_other: arah sebaliknya
+j_costs: Biaya mengambil {n}% dari selisih
+j_all: Biaya melebihi seluruh selisih
+j_size: Ukuran
+j_after: Sisa setelah biaya
+j_fill: Isi semua kotak dengan angka untuk melihat hasilnya.
+j_h1: Harga ini hanya contoh; ketik harga Anda sendiri. Biarkan biaya transfer 0 jika Anda punya saldo di kedua bursa dan menyeimbangkannya nanti.
+j_h2: Harga ini hanya contoh; ketik harga Anda sendiri. Tiga pasangan apa pun bisa dipakai, asalkan kedua koin diperdagangkan satu sama lain.
+w_h: Mengapa kebanyakan selisih bukan uang gratis
+w1: Selisih 0.30% antara dua bursa terlihat bagus. Dengan biaya 0.1% dan slippage 0.02% di tiap sisi, sekitar 0.24% sudah hilang sebelum mulai. Pada transaksi $1,000 tersisa sekitar $0.60, bukan $3.
+w2: Tiga hal menentukan sisanya. Harga yang Anda lihat harus masih ada saat order tiba. Volume di harga itu harus cukup untuk ukuran Anda. Dan kedua order harus terisi, kalau tidak Anda memegang koin yang tidak Anda inginkan.
+w3: Karena itu selisih impas lebih penting daripada selisih di layar. Tidak ada yang menurunkannya sebesar biaya yang lebih rendah.
+v_h: Yang harus dilakukan bot
+v0: Dengan tangan, dua order di dua bursa terlalu lama. Bot melakukan hitungan yang sama setiap kali harga berubah:
+v1: menyimpan order book langsung dari tiap bursa, bukan hanya harga terakhir
+v2: menghitung biaya dan kedalaman pasar sebelum mengirim apa pun
+v3: mengirim kedua order bersamaan dan menangani kasus saat hanya satu yang terisi
+v4: berhenti di batas rugi harian dan punya tombol darurat
+v5: berjalan di testnet dulu, sebelum dana asli
+v6: Meski begitu, banyak bot memperebutkan selisih yang sama, jadi tidak ada yang bisa menjanjikan hasil harian. Hati-hati dengan yang menjanjikannya.
+aq_h: Pertanyaan tentang arbitrase kripto
+aq1: Apakah arbitrase kripto masih menguntungkan?
+aa1: Kadang-kadang, tetapi kebanyakan selisih yang terlihat lebih kecil dari biayanya, atau hilang sebelum order kedua terisi. Pakai tingkat biaya Anda sendiri di kalkulator dan jangan mengandalkan hasil harian tetap.
+aq2: Berapa selisih yang dibutuhkan untuk impas?
+aa2: Kira-kira kedua biaya trading ditambah slippage di dua sisi. Dengan biaya 0.1% dan slippage 0.02% per sisi, kedua harga harus berbeda sekitar 0.24% sebelum ada sisa.
+aq3: Apakah saya harus memindahkan koin antar bursa di setiap transaksi?
+aa3: Tidak. Banyak bot menyimpan USDT di satu bursa dan koin di bursa lain, bertransaksi di keduanya sekaligus, lalu menyeimbangkan nanti. Untuk itu isi biaya transfer 0, dan tambahkan saat Anda memindahkan dana.
+aq4: Apa itu arbitrase segitiga?
+aa4: Tiga transaksi di satu bursa, misalnya USDT ke BTC, BTC ke ETH, dan ETH kembali ke USDT. Jika ketiga harga tidak cocok, tersisa selisih kecil, dan Anda membayar biaya tiga kali.
+aq5: Apakah kalkulator ini memakai harga langsung?
+aa5: Tidak. Anda mengetik harganya, jadi bisa untuk koin dan bursa apa pun. Bot membaca order book langsung.
+p_h: Ingin hitungan ini berjalan sendiri?
+p_p: Saya membuat bot arbitrase untuk Binance, OKX, dan Bybit, dengan mode testnet, tombol darurat, dan kode sumber lengkap. Bot segitiga mulai $100, dua bursa mulai $300.
+p_g: Lihat layanan di Fiverr
+b_t: Jasa pembuatan bot trading kripto | Binance, OKX, Bybit
+b_d: Pesan bot trading atau arbitrase kripto khusus untuk Binance, OKX, dan Bybit mulai $100. Uji di testnet dulu, kode sumber lengkap.
+b_h1: Bot trading kripto dari aturan Anda sendiri
+b_lead: Untuk Binance, OKX, dan Bybit. Jelaskan bot di sini, salin pesannya, dan kirim lewat Fiverr. Anda tahu lingkup dan harga sebelum membayar, dan menerima kode sumber lengkap di akhir.
+b_what: Bot harus melakukan apa?
+b_o1: Arbitrase segitiga di satu bursa
+b_o2: Arbitrase antara dua bursa
+b_o3: Sistem arbitrase lengkap, sampai tiga bursa
+b_o4: Menjalankan strategi saya sendiri
+b_ex: Bursa
+b_oth: Lainnya
+b_pairs: Pasangan
+b_run: Akan dijalankan di mana?
+b_r1: Server saya sendiri
+b_r2: PC saya
+b_r3: Belum tahu
+b_rules: Aturan Anda, dengan kata sederhana
+b_ph: Kapan beli, kapan jual, dan berapa besar risikonya
+b_safe: Yang Anda ketik tidak keluar dari halaman ini. Jangan pernah menulis API key atau kata sandi dalam pesan.
+b_from: Mulai dari
+b_msg: Pesan Anda
+b_en: Pesan ini berbahasa Inggris agar langsung dipahami pengembang. Aturan Anda boleh ditulis dalam bahasa Indonesia.
+b_copy: Salin pesan
+b_open: Buka Fiverr
+b_ok: Tersalin. Buka Fiverr, tekan Contact, lalu tempel.
+b_sel: Terpilih. Salin lalu tempel di Fiverr.
+b_q: Tanya harga
+b_i1: Arbitrase segitiga di satu bursa, mode testnet, tombol darurat, dan kode sumber lengkap.
+b_i2: Dua bursa dengan order otomatis, batas rugi harian, notifikasi Telegram, dan kode sumber lengkap.
+b_i3: Sampai tiga bursa, arbitrase antar bursa dan segitiga, dengan dashboard, kontrol risiko, dan bantuan pemasangan.
+b_i4: Harga ditentukan setelah saya membaca aturan Anda. Anda melihatnya sebelum memesan.
+b_get: Yang Anda dapat di setiap harga
+b_k1: Bot segitiga
+b_k2: Bot dua bursa
+b_k3: Sistem arbitrase lengkap
+b_pn: Harga awal layanan Fiverr, Desember 2026. Bot untuk strategi Anda sendiri dihargai setelah saya membaca aturannya. Biaya server dan bursa ditanggung Anda.
+b_how: Alur pemesanan
+b_s1: <b>Anda mengirim aturan.</b> Saya membacanya dan bertanya jika ada yang belum jelas.
+b_s2: <b>Anda mendapat lingkup dan harga.</b> Tidak ada yang dimulai sebelum Anda setuju, dan Fiverr menahan pembayarannya.
+b_s3: <b>Berjalan di testnet dulu.</b> Anda melihat bot memasang order dengan uang uji sebelum memakai dana asli.
+b_s4: <b>Anda menerima kodenya.</b> Kode sumber lengkap, panduan pemasangan, dan perbaikan bug setelah serah terima untuk fitur yang disepakati.
+b_ch: Diuji, bukan sekadar klaim
+b_c1: <b>5.0 di Fiverr</b> dari 3 ulasan, semuanya dari satu klien di Turki yang kembali memesan.
+b_c2: <b>0.4 mikrodetik</b> untuk membaca satu pembaruan pasar, diukur dengan data langsung Binance dalam uji saya sendiri.
+b_c3: <b>30 dari 30</b> order testnet diterima, dan order terbuka dibatalkan otomatis.
+b_cn: Kecepatan di pihak Anda tergantung server dan akun bursa yang dipakai. Tidak ada janji untung.
+bq_h: Pertanyaan sebelum memesan
+bq1: Apakah bot akan untung?
+ba1: Tidak ada yang bisa menjanjikannya. Bot mengikuti aturan dan batas Anda. Untung atau tidak tergantung pasar, biaya, dan kecepatan Anda.
+bq2: Apakah Anda butuh API key saya?
+ba2: Tidak. Anda sendiri yang memasukkannya ke bot, di komputer Anda. Buat dengan izin trading aktif dan penarikan dimatikan, dan jangan pernah mengirimnya lewat chat.
+bq3: Negara mana saja yang dilayani?
+ba3: Negara mana pun yang bisa memesan di Fiverr atau Upwork. Pastikan bursa Anda melayani negara Anda, karena itu tergantung aturan setempat.
+bq4: Apa yang saya butuhkan untuk menjalankannya?
+ba4: Akun dengan akses API di tiap bursa, dan komputer atau server kecil yang selalu menyala. Untuk bot latensi rendah, server yang dekat dengan bursa itu penting.
+bq5: Apakah kodenya milik saya?
+ba5: Ya. Anda menerima kode sumber lengkap dan panduan pemasangan, dan nanti bisa mengubahnya sendiri atau lewat orang lain.

@@ -25,7 +25,7 @@
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html">Strategy<span>To</span>Bot</a>
-<nav class="nav" aria-label="Main"><a href="pine-script-to-mt5.html">Pine to MT5</a><a href="xauusd-lot-size-calculator.html">Gold lot size</a><a href="forex-lot-size-calculator.html">Forex lot size</a><a href="pip-value-calculator.html">Pip value</a><a href="telegram-signal-copier-mt5.html" aria-current="page">Signal copier</a><a href="tradingview-alerts-to-mt5.html">Alerts to MT5</a><a href="mt5-ea-guide.html">EA guide</a><a href="mt5-ea-kaise-banwayein.html">Urdu</a><a href="index.html#hire">Hire</a></nav>
+<details class="lang"><summary>English</summary><ul id="langs" data-off><li><a href="index.html" data-lang="en" hreflang="en" lang="en" dir="ltr" data-bar="This page is available in English." data-go="Read in English" aria-current="true">English</a></li><li><a href="es/index.html" data-lang="es" hreflang="es" lang="es" dir="ltr" data-bar="Esta página está disponible en español." data-go="Leer en español">Español</a></li><li><a href="pt/index.html" data-lang="pt" hreflang="pt" lang="pt" dir="ltr" data-bar="Esta página está disponível em português." data-go="Ler em português">Português</a></li><li><a href="ar/index.html" data-lang="ar" hreflang="ar" lang="ar" dir="rtl" data-bar="هذه الصفحة متاحة باللغة العربية." data-go="اقرأ بالعربية">العربية</a></li><li><a href="tr/index.html" data-lang="tr" hreflang="tr" lang="tr" dir="ltr" data-bar="Bu sayfa Türkçe olarak da var." data-go="Türkçe oku">Türkçe</a></li><li><a href="id/index.html" data-lang="id" hreflang="id" lang="id" dir="ltr" data-bar="Halaman ini tersedia dalam bahasa Indonesia." data-go="Baca dalam bahasa Indonesia">Bahasa Indonesia</a></li><li><a href="fr/index.html" data-lang="fr" hreflang="fr" lang="fr" dir="ltr" data-bar="Cette page existe en français." data-go="Lire en français">Français</a></li><li><a href="de/index.html" data-lang="de" hreflang="de" lang="de" dir="ltr" data-bar="Diese Seite gibt es auch auf Deutsch." data-go="Auf Deutsch lesen">Deutsch</a></li></ul></details><nav class="nav" aria-label="Main"><a href="index.html#bots">Gold bots</a><a href="custom-crypto-trading-bot.html">Crypto bots</a><a href="crypto-arbitrage-calculator.html">Arbitrage calculator</a><a href="pine-script-to-mt5.html">Pine to MT5</a><a href="xauusd-lot-size-calculator.html">Gold lot size</a><a href="forex-lot-size-calculator.html">Forex lot size</a><a href="pip-value-calculator.html">Pip value</a><a href="telegram-signal-copier-mt5.html" aria-current="page">Signal copier</a><a href="tradingview-alerts-to-mt5.html">Alerts to MT5</a><a href="mt5-ea-guide.html">EA guide</a><a href="mt5-ea-kaise-banwayein.html">Urdu</a><a href="index.html#hire">Hire</a></nav>
 </div></header>
 <main>
 <section class="band"><div class="wrap">
@@ -96,9 +96,11 @@
 </main>
 <footer class="band foot"><div class="wrap">
 <div><p><b class="brand">Strategy<span>To</span>Bot</b></p>
-<p>Free tools for traders who want their rules to run as a bot on MT5, and custom bot builds ordered through Fiverr or Upwork.</p>
+<p>Free tools for traders who want their rules to run as a bot on MT5 or a crypto exchange, and custom bot builds ordered through Fiverr or Upwork.</p>
 <p>Trading carries risk. These tools are for planning and education, not financial advice. No bot or strategy can promise a profit; test on a demo account first.</p></div>
 <div><p><b>Tools</b></p><ul>
+<li><a href="crypto-arbitrage-calculator.html">Crypto arbitrage calculator</a></li>
+<li><a href="custom-crypto-trading-bot.html">Custom crypto bot</a></li>
 <li><a href="pine-script-to-mt5.html">Pine Script to MT5 check</a></li>
 <li><a href="telegram-signal-copier-mt5.html">Telegram signal tester</a></li>
 <li><a href="xauusd-lot-size-calculator.html">XAUUSD lot size calculator</a></li>
@@ -109,6 +111,9 @@
 <li><a href="mt5-ea-guide.html">MT5 EA guide</a></li>
 <li><a href="mt5-ea-kaise-banwayein.html">MT5 EA guide (Roman Urdu)</a></li></ul></div>
 <div><p><b>Site</b></p><ul>
+<li><a href="trendbreak-gold.html">TrendBreak Gold</a></li>
+<li><a href="goldstride-intraday.html">GoldStride Intraday</a></li>
+<li><a href="gold-triad-fast.html">Gold Triad Fast</a></li>
 <li><a href="about.html">About the developer</a></li>
 <li><a href="privacy.html">Privacy policy</a></li>
 <li><a href="https://www.fiverr.com/qadirali77" rel="noopener">Fiverr profile</a></li>
@@ -128,7 +133,7 @@
     ['One-line forex', 'EURUSD long 1.0842 sl 1.0815 tp 1.0880 tp 1.0910'],
     ['Follow-up', 'Move SL to breakeven on XAUUSD, TP1 hit']
   ];
-  const FIVERR = 'https://www.fiverr.com/qadirali77/develop-a-custom-mt5-expert-advisor-trading-bot-from-your-rules-1f8a', UPWORK = 'https://www.upwork.com/freelancers/~0171de03e2a18777f2';
+  const GIG = 'https://www.fiverr.com/qadirali77/develop-a-custom-mt5-expert-advisor-trading-bot-from-your-rules-1f8a', UPW = 'https://www.upwork.com/freelancers/~0171de03e2a18777f2';
   const ta = document.getElementById('sig'), sfx = document.getElementById('suffix'), lots = document.getElementById('lots'), out = document.getElementById('out');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   document.getElementById('presets').innerHTML = PRESETS.map((p, i) => `<button class="chip" type="button" data-i="${i}">${esc(p[0])}</button>`).join('');
@@ -157,7 +162,7 @@
       <p style="margin:0" class="k">${s.tp.length > 1 ? `With ${lot} lots per signal, a copier opens ${s.tp.length + (s.tpOpen ? 1 : 0)} positions of ${lot} or splits ${lot} between targets, as you choose.` : `Opens ${lot} lots per signal.`}</p>`}
       ${s.issues.length || s.notes.length ? `<ul class="finds">${s.issues.map(x => `<li><span class="note" style="color:#ffb4bd">${esc(x)}</span></li>`).join('')}${s.notes.map(x => `<li><span class="note">${esc(x)}</span></li>`).join('')}</ul>` : ''}
       ${s.manage ? '' : `<div><div class="k" style="margin-bottom:6px">What the EA receives</div><pre>${esc(json)}</pre></div>`}
-      <div class="btns" style="margin-top:0">${s.manage ? '' : '<button class="btn" type="button" id="copy">Copy JSON</button>'}<a class="btn alt" href="$https://www.fiverr.com/qadirali77" rel="noopener">Build my copier on Fiverr</a><a class="btn alt" href="$https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Upwork</a></div>
+      <div class="btns" style="margin-top:0">${s.manage ? '' : '<button class="btn" type="button" id="copy">Copy JSON</button>'}<a class="btn alt" href="${GIG}" rel="noopener">Build my copier on Fiverr</a><a class="btn alt" href="${UPW}" rel="noopener">Upwork</a></div>
       <p class="k" id="copied" style="margin:0"></p>`;
   };
   out.addEventListener('click', e => {
@@ -172,6 +177,7 @@
 }
 </script>
 
+<script src="assets/lang.js"></script>
 <script data-goatcounter="https://strategytobot.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

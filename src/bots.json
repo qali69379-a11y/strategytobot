@@ -1,0 +1,307 @@
+[
+ {
+  "key": "trend",
+  "slug": "trendbreak-gold.html",
+  "title": "TrendBreak Gold | Gold Trading Bot for MT5 (XAUUSD H4 EA)",
+  "desc": "TrendBreak Gold is a trend-following gold trading bot for MT5 on the H4 chart. No martingale, no grid. See the full 2022 to 2026 backtest.",
+  "h1": "TrendBreak Gold: a slow gold trading bot for MT5",
+  "lead": "It waits for gold to break out on the 4-hour chart, follows the trend and leaves when the trend ends.",
+  "intro": [
+   "No martingale, no grid and no averaging. Every order has a stop loss from the first second, and there is only one position at a time.",
+   "Expect about 30 trades a year. Most lose a little, and a few long trends pay for them."
+  ],
+  "tests": [
+   {
+    "name": "XAUUSD H4, Jan 2022 to Dec 2026",
+    "setup": "Deposit $10,000, risk 1% per trade, default inputs, 1-minute OHLC model",
+    "rows": [
+     [
+      "Net profit",
+      "+$1,984 (+19.8%)"
+     ],
+     [
+      "Profit factor",
+      "1.27"
+     ],
+     [
+      "Largest equity drawdown",
+      "11.49%"
+     ],
+     [
+      "Trades",
+      "149"
+     ],
+     [
+      "Winning trades",
+      "34.9%"
+     ],
+     [
+      "Average win / average loss",
+      "$179.71 / $75.89"
+     ],
+     [
+      "Longest losing streak",
+      "11 trades"
+     ]
+    ]
+   },
+   {
+    "name": "Result by year",
+    "setup": "Same test",
+    "rows": [
+     [
+      "2022",
+      "&minus;$28"
+     ],
+     [
+      "2023",
+      "+$742"
+     ],
+     [
+      "2024",
+      "&minus;$62"
+     ],
+     [
+      "2025",
+      "+$913"
+     ],
+     [
+      "2026, to 12 December",
+      "+$419"
+     ]
+    ]
+   }
+  ],
+  "note": "On EURUSD, GBPUSD and lower timeframes the same rules lost money, so use it on gold H4 only.",
+  "how": [
+   "Buys only above the 200 EMA and sells only below it.",
+   "Enters when a candle closes beyond the high or low of the last 55 candles.",
+   "Sends a stop loss of 2 x ATR with the order, then trails it at 3 x ATR.",
+   "Closes on a 20-candle breakout the other way, or at the trailing stop.",
+   "Skips a trade if the spread is too wide or the smallest lot would risk more than your limit.",
+   "Stops for the day at your daily loss limit."
+  ],
+  "before": [
+   "Use XAUUSD on the H4 chart. Any broker with MT5 works, on hedging or netting accounts.",
+   "Start with 0.5% to 1% risk per trade.",
+   "With a small balance the smallest gold lot can be over your risk limit, and the bot then skips the trade.",
+   "Keep it running all week, on a VPS if your PC is not always on."
+  ],
+  "faqs": [
+   [
+    "How often does TrendBreak Gold trade?",
+    "About 30 times a year in the backtest: 149 trades from January 2022 to 12 December 2026. Weeks without a trade are normal."
+   ],
+   [
+    "Does it use martingale or grid?",
+    "No. It opens one position at a time with a stop loss, and never adds to a losing trade."
+   ],
+   [
+    "Will it make a profit for me?",
+    "No one can promise that. In the backtest 2022 and 2024 ended with small losses. Test the free demo with your own broker's data first."
+   ]
+  ]
+ },
+ {
+  "key": "stride",
+  "slug": "goldstride-intraday.html",
+  "title": "GoldStride Intraday | XAUUSD M15 Trading Bot for MT5",
+  "desc": "GoldStride Intraday is a gold trading bot for MT5 on the M15 chart, closed before every weekend. No martingale, no grid. See all 982 backtest trades by year.",
+  "h1": "GoldStride Intraday: a gold trading bot for the M15 chart",
+  "lead": "It trades 20-hour breakouts in the direction of the daily trend and closes everything on Friday evening.",
+  "intro": [
+   "No martingale, no grid and no averaging. Each trade has a stop loss that only moves in your favour.",
+   "Expect 3 to 4 trades a week, open for about 7 hours on average."
+  ],
+  "tests": [
+   {
+    "name": "XAUUSD M15, Jun 2021 to Dec 2026",
+    "setup": "Deposit $10,000, risk 0.5% per trade, default inputs, 1-minute OHLC model",
+    "rows": [
+     [
+      "Net profit",
+      "+$5,108 (+51.1%)"
+     ],
+     [
+      "Profit factor",
+      "1.26"
+     ],
+     [
+      "Largest equity drawdown",
+      "9.75%"
+     ],
+     [
+      "Trades",
+      "982"
+     ],
+     [
+      "Winning trades",
+      "39.4%"
+     ],
+     [
+      "Average win / average loss",
+      "$64.78 / $33.55"
+     ],
+     [
+      "Longest losing streak",
+      "14 trades"
+     ]
+    ]
+   },
+   {
+    "name": "Result by year",
+    "setup": "Same test",
+    "rows": [
+     [
+      "2021, from June",
+      "+$39"
+     ],
+     [
+      "2022",
+      "&minus;$287"
+     ],
+     [
+      "2023",
+      "+$1,250"
+     ],
+     [
+      "2024",
+      "+$237"
+     ],
+     [
+      "2025",
+      "+$3,005"
+     ],
+     [
+      "2026, to 12 December",
+      "+$864"
+     ]
+    ]
+   }
+  ],
+  "note": "More than half of the profit came from 2025, a strong year for gold. On EURUSD and USDJPY the results were weak or negative.",
+  "how": [
+   "Buys only when yesterday closed above the daily 10 EMA, and sells only below it.",
+   "Enters when an M15 candle closes beyond the high or low of the last 80 candles.",
+   "Sends a stop loss of 3 x ATR with the order and trails it after every candle.",
+   "Closes any open trade on Friday evening.",
+   "Opens nothing in the quiet rollover hours, when spreads are wide.",
+   "Stops for the day at your daily loss limit."
+  ],
+  "before": [
+   "Use XAUUSD. The signals always come from the M15 chart.",
+   "Start with 0.5% to 1% risk per trade.",
+   "The hour settings are for a GMT+0 server. On a GMT+2 server add 2 to them.",
+   "With a small balance the smallest gold lot can be over your risk limit, and the bot then skips the trade."
+  ],
+  "faqs": [
+   [
+    "How often does GoldStride Intraday trade?",
+    "3 to 4 times a week on average: 982 trades in 5 and a half years of backtest."
+   ],
+   [
+    "Does it hold trades over the weekend?",
+    "No. The default setting closes any open trade on Friday evening."
+   ],
+   [
+    "Will it make a profit for me?",
+    "No one can promise that. 2022 was a losing year in the backtest. Test the free demo with your own broker's data first."
+   ]
+  ]
+ },
+ {
+  "key": "triad",
+  "slug": "gold-triad-fast.html",
+  "title": "Gold Triad Fast | M1, M3 and M5 Gold Scalping Bot for MT5",
+  "desc": "Gold Triad Fast trades gold pullbacks on the M1, M3 and M5 charts of MT5. No martingale, no grid. See both backtests, including a 60% drawdown on $1,000.",
+  "h1": "Gold Triad Fast: a gold bot for the M1, M3 and M5 charts",
+  "lead": "It buys short dips in a rising gold trend and sells short rallies in a falling one. The fastest and the riskiest of the three gold bots.",
+  "intro": [
+   "No martingale and no grid. Three modules, one each for M1, M3 and M5, each with its own on/off switch and one position at a time.",
+   "It needs $3,000 or more to run all three. With $1,000 the smallest gold lot pushes the risk up, and the test was down 60% at its worst point."
+  ],
+  "tests": [
+   {
+    "name": "Long test, Jun 2021 to Dec 2026",
+    "setup": "Deposit $3,000, default settings, 1-minute OHLC data",
+    "rows": [
+     [
+      "Net profit",
+      "+$12,383"
+     ],
+     [
+      "Profit factor",
+      "1.19"
+     ],
+     [
+      "Largest equity drawdown",
+      "31.0%"
+     ],
+     [
+      "Trades",
+      "6,827"
+     ],
+     [
+      "Positive months",
+      "37 of 67"
+     ],
+     [
+      "2021, 2022 and 2023",
+      "each a small loss"
+     ]
+    ]
+   },
+   {
+    "name": "Real-tick test, 17 Mar to 16 Dec 2026",
+    "setup": "Deposit $1,000, default settings, real ticks",
+    "rows": [
+     [
+      "Net profit",
+      "+$1,897"
+     ],
+     [
+      "Profit factor",
+      "1.15"
+     ],
+     [
+      "Largest equity drawdown",
+      "60.4%"
+     ],
+     [
+      "Trades",
+      "1,457"
+     ]
+    ]
+   }
+  ],
+  "note": "About 36 to 40% of the trades won, and losing streaks of 20 or more trades occurred.",
+  "how": [
+   "Buys only above a rising 250 EMA on H4 and sells only below a falling one.",
+   "Enters on a short pullback against that trend, measured with a 2-bar RSI.",
+   "Sends a stop loss of 3 x ATR with the order, then trails it at 4 x ATR.",
+   "Opens new trades from 12:00 to 20:00 GMT, Monday to Friday. A trade lasts about 4 hours on average and can stay open overnight.",
+   "Risks 0.5% of the balance per trade and skips a trade if the spread is too wide.",
+   "Stops for the day after a 6% closed loss."
+  ],
+  "before": [
+   "Use a balance of $3,000 or more. With $1,000 run one module only, which makes about 2 to 3 trades a day.",
+   "Use a low-spread account and set your broker's server time in the inputs.",
+   "On a netting account only one module can hold a trade at a time.",
+   "Run it on a demo account with your own broker before real money."
+  ],
+  "faqs": [
+   [
+    "What balance does Gold Triad Fast need?",
+    "$3,000 or more to run all three modules. With $1,000 the smallest lot pushed the risk up and the drawdown reached 60.4% in the test."
+   ],
+   [
+    "How many trades does it make?",
+    "About 8 to 9 a day between June and December 2026. Calm years have fewer, and some days have none."
+   ],
+   [
+    "Will it make a profit for me?",
+    "No one can promise that. In the long test 2021, 2022 and 2023 each ended with a small loss. Test the free demo with your own broker's data first."
+   ]
+  ]
+ }
+]

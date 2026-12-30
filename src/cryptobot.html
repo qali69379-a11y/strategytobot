@@ -1,0 +1,58 @@
+<section class="band"><div class="wrap">
+<h1>A crypto trading bot built from your own rules</h1>
+<p class="lead">For Binance, OKX and Bybit. Describe the bot here, copy the message, and send it on Fiverr. You get the scope and price before you pay, and the full source code at the end.</p>
+<div class="tool" style="margin-top:20px">
+<form class="panel" id="f" novalidate>
+<div class="field"><label for="type">What should the bot do?</label><select id="type">
+<option value="tri">Triangular arbitrage on one exchange</option>
+<option value="cross">Arbitrage between two exchanges</option>
+<option value="full">Full arbitrage system, up to three exchanges</option>
+<option value="own">Trade my own strategy</option>
+</select></div>
+<div class="field"><label id="ex-l">Exchanges</label><div class="chips" role="group" aria-labelledby="ex-l" id="ex" style="margin:0"></div></div>
+<div class="row2">
+<div class="field"><label for="pairs">Pairs</label><input id="pairs" type="text" value="BTC/USDT, ETH/USDT"></div>
+<div class="field"><label for="run">Where will it run?</label><select id="run"><option>My own server</option><option>My PC</option><option>Not sure yet</option></select></div>
+</div>
+<div class="field"><label for="rules">Your rules, in plain words</label><textarea id="rules" style="min-height:130px;white-space:pre-wrap;font:16px/1.5 Inter,system-ui,sans-serif" placeholder="When to buy, when to sell, and how much to risk"></textarea></div>
+<p class="small" style="margin:0">Nothing you type leaves this page. Never put API keys or passwords in a message.</p>
+</form>
+<div class="result" id="out"><div class="k">Starts at</div><div class="fig-num" id="price"></div><p id="inc" style="margin:0"></p>
+<div><div class="k" style="margin-bottom:6px">Your message</div><pre id="msg" style="white-space:pre-wrap"></pre></div>
+<div class="btns" style="margin-top:auto"><button class="btn" type="button" id="copy">Copy message</button><a class="btn alt" id="go" href="{FIVERR_ARB}" rel="noopener">Open Fiverr</a></div>
+<p class="small" id="said" role="status" style="margin:0;color:#a9b3d6;min-height:1.5em"></p></div>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap">
+<h2>What you get for each price</h2>
+<div class="grid3" style="margin-top:18px">
+<div class="panel"><h3>Triangular bot</h3><p><b class="fig-num" style="font-size:40px">$100</b></p><p>Triangular arbitrage on one exchange, testnet mode, kill switch and full source code.</p></div>
+<div class="panel"><h3>Two-exchange bot</h3><p><b class="fig-num" style="font-size:40px">$300</b></p><p>Two exchanges with automatic orders, a daily loss limit, Telegram alerts and full source code.</p></div>
+<div class="panel"><h3>Full arbitrage system</h3><p><b class="fig-num" style="font-size:40px">$700</b></p><p>Up to three exchanges, cross-exchange and triangular, with a dashboard, risk controls and setup support.</p></div>
+</div>
+<p class="small" style="margin-top:14px">Starting prices of the Fiverr gig, December 2026. A bot for your own strategy is quoted after I read the rules. Server and exchange fees are yours.</p>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div class="prose">
+<h2>How an order goes</h2>
+<p><b>You send the rules.</b> I read them and ask about anything that is not clear.</p>
+<p><b>You get scope and price.</b> Nothing starts until you agree, and Fiverr holds the payment.</p>
+<p><b>It runs on testnet first.</b> You see it place orders with test money before any real funds.</p>
+<p><b>You get the code.</b> Full source, setup guide, and bug fixing after delivery for the agreed features.</p>
+</div>
+<div class="prose">
+<h2>Checked, not claimed</h2>
+<p><b>5.0 on Fiverr</b> from 3 reviews, all from one repeat client in Turkey who came back for more work.</p>
+<p><b>0.4 microseconds</b> to read one market update, measured on live Binance data in my own test.</p>
+<p><b>30 of 30</b> testnet orders accepted, with open orders cancelled automatically.</p>
+<p class="small">Speed on your side depends on the server and exchange account you use. No profit is promised.</p>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap prose">
+<h2>Questions before you order</h2>
+{FAQ}
+<p class="small" style="margin-top:18px">Try first: <a href="crypto-arbitrage-calculator.html">Crypto arbitrage calculator</a> &middot; <a href="index.html#bots">Ready-made MT5 bots</a> &middot; <a href="pine-script-to-mt5.html">Pine Script to MT5 check</a></p>
+</div></section>
