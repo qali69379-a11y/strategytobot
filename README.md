@@ -1,16 +1,16 @@
-# StrategyToBot
+# Botrada (earlier StrategyToBot)
 
-**Live site: https://qali69379-a11y.github.io/strategytobot/**
+**Live site: https://www.botrada.com/**
 
 Free trading tools for MT5 and TradingView traders:
 
-- [Pine Script to MT5 converter check](https://qali69379-a11y.github.io/strategytobot/pine-script-to-mt5.html)
-- [XAUUSD gold lot size calculator](https://qali69379-a11y.github.io/strategytobot/xauusd-lot-size-calculator.html)
-- [Forex lot size calculator](https://qali69379-a11y.github.io/strategytobot/forex-lot-size-calculator.html)
-- [Pip value calculator](https://qali69379-a11y.github.io/strategytobot/pip-value-calculator.html)
-- [XAUUSDm contract size](https://qali69379-a11y.github.io/strategytobot/xauusdm-contract-size.html)
-- [Telegram signal copier tester for MT5](https://qali69379-a11y.github.io/strategytobot/telegram-signal-copier-mt5.html)
-- [TradingView alerts to MT5 webhook builder](https://qali69379-a11y.github.io/strategytobot/tradingview-alerts-to-mt5.html)
-- [MT5 EA kaise banwayein (Roman Urdu guide)](https://qali69379-a11y.github.io/strategytobot/mt5-ea-kaise-banwayein.html)
+- [Pine Script to MT5 converter check](https://www.botrada.com/pine-script-to-mt5)
+- [XAUUSD gold lot size calculator](https://www.botrada.com/xauusd-lot-size-calculator)
+- [Forex lot size calculator](https://www.botrada.com/forex-lot-size-calculator)
+- [Pip value calculator](https://www.botrada.com/pip-value-calculator)
+- [XAUUSDm contract size](https://www.botrada.com/xauusdm-contract-size)
+- [Telegram signal copier tester for MT5](https://www.botrada.com/telegram-signal-copier-mt5)
+- [TradingView alerts to MT5 webhook builder](https://www.botrada.com/tradingview-alerts-to-mt5)
+- [MT5 EA kaise banwayein (Roman Urdu guide)](https://www.botrada.com/mt5-ea-kaise-banwayein)
 
-Site files are in `docs/` (GitHub Pages: branch `main`, folder `/docs`). Page sources are in `src/`; rebuild with `cd src && SITE_URL=https://qali69379-a11y.github.io/strategytobot python3 build.py`.
+Site files are in `docs/`, served by Cloudflare Pages from the `botrada` branch. The old GitHub Pages address (branch `main`) forwards to www.botrada.com. Page sources are in `src/`; rebuild with `cd src && python3 build.py` (SITE_URL defaults to https://www.botrada.com).

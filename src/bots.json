@@ -3,7 +3,7 @@
   "key": "trend",
   "slug": "trendbreak-gold.html",
   "title": "TrendBreak Gold | Gold Trading Bot for MT5 (XAUUSD H4 EA)",
-  "desc": "TrendBreak Gold is a trend-following gold trading bot for MT5 on the H4 chart. No martingale, no grid. See the full 2022 to 2026 backtest.",
+  "desc": "TrendBreak Gold is a trend-following gold trading bot for MT5 on the H4 chart. No martingale, no grid. See the full 2022 to 2026 backtest and both prices.",
   "h1": "TrendBreak Gold: a slow gold trading bot for MT5",
   "lead": "It waits for gold to break out on the 4-hour chart, follows the trend and leaves when the trend ends.",
   "intro": [
@@ -106,7 +106,7 @@
   "key": "stride",
   "slug": "goldstride-intraday.html",
   "title": "GoldStride Intraday | XAUUSD M15 Trading Bot for MT5",
-  "desc": "GoldStride Intraday is a gold trading bot for MT5 on the M15 chart, closed before every weekend. No martingale, no grid. See all 982 backtest trades by year.",
+  "desc": "GoldStride Intraday is a gold trading bot for MT5 on the M15 chart, closed before every weekend. No martingale, no grid. See 982 backtest trades and both prices.",
   "h1": "GoldStride Intraday: a gold trading bot for the M15 chart",
   "lead": "It trades 20-hour breakouts in the direction of the daily trend and closes everything on Friday evening.",
   "intro": [

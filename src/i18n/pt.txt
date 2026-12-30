@@ -1,11 +1,12 @@
 name: Português
+tag: Robôs de trading sob medida
 bar: Esta página está disponível em português.
 go: Ler em português
 n_bot: Robôs de cripto
 n_calc: Calculadora de arbitragem
 n_gold: Robôs de ouro para MT5
 n_price: Preços
-f1: Robôs de trading sob medida para MT5 e corretoras de criptomoedas, com pedido pelo Fiverr ou Upwork.
+f1: Robôs de trading sob medida para MT5 e corretoras de criptomoedas. Pedido direto, ou pelo Fiverr e Upwork.
 f2: Operar envolve risco. Este site serve para planejar e aprender, não é aconselhamento financeiro. Nenhum robô pode prometer lucro, então teste primeiro em uma conta demo.
 f3: Mais ferramentas (em inglês)
 f_about: Sobre o desenvolvedor
@@ -14,10 +15,10 @@ o_f: Pedir no Fiverr
 o_u: Contratar no Upwork
 x_h: Não sabe se a sua ideia pode ser automatizada?
 x_p: Envie as regras mesmo assim. Você recebe uma resposta direta, com escopo e preço, antes de fazer o pedido.
-h_t: Robôs de trading sob medida para MT5 e cripto | StrategyToBot
+h_t: Robôs de trading sob medida para MT5 e cripto | Botrada
 h_d: Robôs de trading sob medida para MT5, Binance, OKX e Bybit, feitos com as suas regras e com o código-fonte completo. Calculadora de arbitragem grátis.
 h_h1: Sua estratégia de trading, rodando sozinha
-h_lead: Eu transformo suas regras em um robô para MT5 ou para uma corretora de cripto. Você faz o pedido no Fiverr ou Upwork, e o código-fonte completo é seu.
+h_lead: Eu transformo suas regras em um robô para MT5 ou para uma corretora de cripto. Faça o pedido direto ou em um marketplace, e o código-fonte completo é seu.
 h_b1: Descreva seu robô
 h_note: Ilustração: uma regra de trading abre uma compra com stop loss e take profit no MT5.
 h_s: Por onde começar
@@ -26,7 +27,7 @@ c1_go: Calcular uma diferença
 c2_h: Robô de cripto sob medida
 c2_p: Escolha o tipo de robô e as corretoras, escreva suas regras e receba uma mensagem pronta com o preço inicial.
 g_h: Robôs de ouro prontos para MT5
-g_lead: Vendidos no MQL5 Market oficial, onde cada robô tem uma demo grátis para o seu próprio testador de estratégias.
+g_lead: Cada um tem uma demo grátis no MQL5 Market oficial. Compre lá, ou peça direto por 10% a menos.
 g1: Robô de tendência lento para o gráfico de ouro de 4 horas, sem martingale e sem grid. No backtest ganhou cerca de 1 em cada 3 operações, com pequenas perdas nos anos de 2022 e 2024.
 g2: Rompimentos do ouro em 15 minutos com stop móvel, sem martingale e sem grid. No backtest ganhou cerca de 4 em cada 10 operações, e 2022 foi um ano de perda.
 g3: Uma estratégia de recuos nos gráficos de 1, 3 e 5 minutos, sem martingale e sem grid, com cerca de 8 a 9 operações por dia no teste de 2026. Precisa de $3,000 ou mais: um backtest com $1,000 chegou a cair 60%.
@@ -34,10 +35,9 @@ g_or: <b>{p}</b> ou {r} por mês
 g_go: Testar a demo grátis
 g_n: Preços de dezembro de 2026; o MQL5 mostra o atual. Um backtest não é promessa de resultado futuro.
 s_h: Serviços e preços iniciais
-s_p: Feitos por Qadir Ali, desenvolvedor de robôs em Python e MT5 desde 2024. O Fiverr ou o Upwork segura seu dinheiro até você aceitar a entrega.
+s_p: Feitos por Qadir Ali, desenvolvedor de robôs em Python e MT5 desde 2024. Peça direto por 10% a menos, ou no Fiverr, que segura seu dinheiro até você aceitar a entrega.
 s_n: Preços publicados em dezembro de 2026. O preço final é confirmado depois que eu leio suas regras.
 s_c1: Serviço
-s_c2: A partir de
 s1: Correção ou pequena mudança em um robô de MT5
 s2: Robô de MT5 com suas regras ou seu Pine Script
 s3: Robô de MT5 avançado: vários ativos, painel no gráfico, alertas no Telegram
@@ -103,12 +103,12 @@ aa4: Três operações na mesma corretora, como USDT para BTC, BTC para ETH e ET
 aq5: A calculadora usa preços ao vivo?
 aa5: Não. Você digita os preços, por isso ela serve para qualquer moeda e corretora. Já um robô lê os livros de ofertas ao vivo.
 p_h: Quer que essa conta rode sozinha?
-p_p: Eu faço robôs de arbitragem para Binance, OKX e Bybit, com modo testnet, parada de emergência e o código-fonte completo. Os triangulares começam em $100 e os de duas corretoras em $300.
+p_p: Eu faço robôs de arbitragem para Binance, OKX e Bybit, com modo testnet, parada de emergência e o código-fonte completo. Os triangulares começam em $90 e os de duas corretoras em $270.
 p_g: Ver o serviço no Fiverr
 b_t: Robô de trading de criptomoedas sob medida | Binance, OKX, Bybit
-b_d: Peça um robô de trading ou arbitragem cripto sob medida para Binance, OKX e Bybit a partir de $100. Testnet primeiro e código-fonte completo.
+b_d: Peça um robô de trading ou arbitragem cripto sob medida para Binance, OKX e Bybit a partir de $90. Testnet primeiro e código-fonte completo.
 b_h1: Um robô de cripto feito com as suas próprias regras
-b_lead: Para Binance, OKX e Bybit. Descreva o robô aqui, copie a mensagem e envie pelo Fiverr. Você sabe o escopo e o preço antes de pagar e recebe todo o código-fonte no final.
+b_lead: Para Binance, OKX e Bybit. Descreva o robô aqui e envie a mensagem por e-mail ou pelo Fiverr. Você sabe o escopo e o preço antes de pagar e recebe todo o código-fonte no final.
 b_what: O que o robô deve fazer?
 b_o1: Arbitragem triangular em uma corretora
 b_o2: Arbitragem entre duas corretoras
@@ -129,8 +129,8 @@ b_msg: Sua mensagem
 b_en: A mensagem está em inglês para o desenvolvedor entender na hora. Você pode escrever suas regras em português.
 b_copy: Copiar mensagem
 b_open: Abrir o Fiverr
-b_ok: Copiado. Abra o Fiverr, clique em Contact e cole.
-b_sel: Selecionado. Copie e cole no Fiverr.
+b_ok: Copiado. Cole em um e-mail ou em uma mensagem no Fiverr.
+b_sel: Selecionado. Copie e cole em um e-mail ou em uma mensagem no Fiverr.
 b_q: Sob consulta
 b_i1: Arbitragem triangular em uma corretora, modo testnet, parada de emergência e código-fonte completo.
 b_i2: Duas corretoras com ordens automáticas, limite de perda diária, alertas no Telegram e código-fonte completo.
@@ -140,10 +140,10 @@ b_get: O que você recebe em cada preço
 b_k1: Robô triangular
 b_k2: Robô para duas corretoras
 b_k3: Sistema de arbitragem completo
-b_pn: Preços iniciais do serviço no Fiverr, dezembro de 2026. Um robô para a sua própria estratégia é orçado depois que eu leio as regras. Servidor e taxas da corretora são por sua conta.
+b_pn: O preço direto fica em cima e o do Fiverr embaixo, dezembro de 2026. Um robô para a sua própria estratégia é orçado depois que eu leio as regras. Servidor e taxas da corretora são por sua conta.
 b_how: Como funciona um pedido
 b_s1: <b>Você envia as regras.</b> Eu leio e pergunto o que não estiver claro.
-b_s2: <b>Você recebe escopo e preço.</b> Nada começa antes de você concordar, e o Fiverr segura o pagamento.
+b_s2: <b>Você recebe escopo e preço.</b> Nada começa antes de você concordar. No Fiverr, a plataforma segura o pagamento. No pedido direto, você paga metade antes do início e metade na entrega.
 b_s3: <b>Primeiro ele roda na testnet.</b> Você vê o robô enviar ordens com dinheiro de teste antes de usar dinheiro real.
 b_s4: <b>Você recebe o código.</b> Código-fonte completo, guia de instalação e correção de erros após a entrega para o que foi combinado.
 b_ch: Testado, não prometido
@@ -157,8 +157,38 @@ ba1: Ninguém pode prometer isso. O robô segue suas regras e limites. Se elas g
 bq2: Você precisa das minhas chaves de API?
 ba2: Não. Você mesmo coloca as chaves no robô, na sua própria máquina. Crie as chaves com permissão para operar e saques desativados, e nunca as envie em um chat.
 bq3: Com quais países você trabalha?
-ba3: Com qualquer país de onde você possa pedir no Fiverr ou Upwork. Verifique se a sua corretora atende o seu país, pois isso depende das regras locais.
+ba3: Com qualquer país de onde você possa pagar com cartão ou transferência, ou pedir no Fiverr ou Upwork. Verifique se a sua corretora atende o seu país, pois isso depende das regras locais.
 bq4: Do que eu preciso para usar?
 ba4: Uma conta com acesso à API em cada corretora e um computador ou servidor pequeno sempre ligado. Para robôs de baixa latência, importa ter um servidor perto da corretora.
 bq5: O código é meu?
 ba5: Sim. Você recebe o código-fonte completo e um guia de instalação, e depois pode alterá-lo ou pedir para outra pessoa alterar.
+o_d: Pedido direto
+p_dir: Direto
+p_on: No {p}
+d_t: Pedir um robô de trading | Preço direto e de marketplace | Botrada
+d_d: Peça um robô sob medida para MT5 ou cripto, ou um robô de ouro pronto. Compare o preço direto com o do Fiverr ou MQL5 e escolha onde comprar.
+d_h1: Peça seu robô
+d_lead: Escolha o que você precisa e veja os dois preços. O pedido direto custa 10% a menos. O marketplace está aí se você prefere comprar em um site que já usa.
+d_what: Do que você precisa?
+d_g1: Feito para você
+d_det: Detalhes ou perguntas
+d_ph: Suas regras, sua corretora e o que mais quiser perguntar
+d_save: Você economiza {p}
+d_send: Enviar por e-mail
+d_buy: Abrir {p}
+d_how: Como funciona um pedido direto
+d1: <b>Você me escreve.</b> Eu respondo com perguntas, o escopo e o preço final por escrito.
+d2: <b>Você paga por um link.</b> Cartão ou transferência. No trabalho sob medida, metade antes do início e metade na entrega. Um robô pronto é pago uma única vez.
+d3: <b>Você recebe o robô.</b> O trabalho sob medida vem com todo o código-fonte. Um robô pronto vem como arquivo licenciado para o número da sua conta MT5.
+d_two: Qual combina com você?
+d_dp: 10% a menos. Você fala comigo por e-mail e paga com cartão ou transferência por um link de pagamento.
+d_mh: Pedir em um marketplace
+d_mp: Preço de tabela. O Fiverr segura seu dinheiro até você aceitar a entrega, e o MQL5 instala o robô no MT5 para você.
+d_note: Já está em contato comigo no Fiverr ou Upwork? Faça o pedido por lá, pois as regras deles exigem isso.
+dq1: É seguro pagar direto?
+da1: Primeiro você vê o escopo e o preço por escrito. No trabalho sob medida, paga metade antes do início e o restante quando o robô é entregue. Se quiser que uma plataforma segure seu dinheiro, faça o pedido no Fiverr.
+dq2: E se o robô não funcionar?
+da2: Eu corrijo erros nas funções combinadas depois da entrega. Se eu não conseguir entregar o que combinamos por escrito, você recebe seu dinheiro de volta. Um prejuízo no trading não é defeito do robô.
+dq3: Posso testar um robô pronto antes?
+da3: Sim. Cada robô de ouro tem uma demo grátis no MQL5 para o seu próprio testador de estratégias. O pedido direto dá uma licença para um número de conta MT5, e eu posso transferi-la se você mudar de conta.
+s_mo: ou {r} por mês

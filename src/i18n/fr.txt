@@ -1,11 +1,12 @@
 name: Français
+tag: Bots de trading sur mesure
 bar: Cette page existe en français.
 go: Lire en français
 n_bot: Bots crypto
 n_calc: Calculateur d'arbitrage
 n_gold: Bots or pour MT5
 n_price: Tarifs
-f1: Bots de trading sur mesure pour MT5 et les plateformes crypto, à commander sur Fiverr ou Upwork.
+f1: Bots de trading sur mesure pour MT5 et les plateformes crypto. Commande directe, ou via Fiverr et Upwork.
 f2: Le trading comporte des risques. Ce site sert à préparer et à apprendre, ce n'est pas un conseil financier. Aucun bot ne peut promettre un gain : testez d'abord sur un compte démo.
 f3: Autres outils (en anglais)
 f_about: À propos du développeur
@@ -14,10 +15,10 @@ o_f: Commander sur Fiverr
 o_u: Engager sur Upwork
 x_h: Vous ne savez pas si votre idée peut être automatisée ?
 x_p: Envoyez quand même vos règles. Vous recevez une réponse claire, avec le périmètre et le prix, avant de commander.
-h_t: Bots de trading sur mesure pour MT5 et crypto | StrategyToBot
+h_t: Bots de trading sur mesure pour MT5 et crypto | Botrada
 h_d: Bots de trading sur mesure pour MT5, Binance, OKX et Bybit, créés avec vos propres règles et livrés avec le code source. Calculateur d'arbitrage gratuit.
 h_h1: Votre stratégie de trading, en marche toute seule
-h_lead: Je transforme vos règles en bot pour MT5 ou une plateforme crypto. Vous commandez sur Fiverr ou Upwork, et le code source complet est à vous.
+h_lead: Je transforme vos règles en bot pour MT5 ou une plateforme crypto. Commandez en direct ou sur une place de marché, et le code source complet est à vous.
 h_b1: Décrire votre bot
 h_note: Illustration : une règle de trading ouvre un achat avec stop loss et take profit sur MT5.
 h_s: Par où commencer
@@ -26,7 +27,7 @@ c1_go: Calculer un écart
 c2_h: Bot crypto sur mesure
 c2_p: Choisissez le type de bot et les plateformes, écrivez vos règles et obtenez un message prêt avec le prix de départ.
 g_h: Bots or prêts à l'emploi pour MT5
-g_lead: Vendus sur le MQL5 Market officiel, où chaque bot a une démo gratuite pour votre propre testeur de stratégie.
+g_lead: Chacun a une démo gratuite sur le MQL5 Market officiel. Achetez-le là-bas, ou commandez en direct pour 10 % de moins.
 g1: Bot de tendance lent pour l'or en 4 heures, sans martingale ni grille. En backtest, environ 1 trade sur 3 est gagnant, avec de petites pertes sur les années 2022 et 2024.
 g2: Cassures de l'or en 15 minutes avec stop suiveur, sans martingale ni grille. En backtest, environ 4 trades sur 10 sont gagnants, et 2022 a été une année de perte.
 g3: Une stratégie de repli en 1, 3 et 5 minutes, sans martingale ni grille, environ 8 à 9 trades par jour dans le test de 2026. Il faut $3,000 ou plus : un backtest avec $1,000 a baissé de 60 % au pire moment.
@@ -34,10 +35,9 @@ g_or: <b>{p}</b> ou {r} par mois
 g_go: Essayer la démo gratuite
 g_n: Prix de décembre 2026 ; MQL5 affiche le prix actuel. Un backtest ne promet pas de résultats futurs.
 s_h: Services et prix de départ
-s_p: Réalisés par Qadir Ali, développeur de bots Python et MT5 depuis 2024. Fiverr ou Upwork garde votre argent jusqu'à ce que vous acceptiez la livraison.
+s_p: Réalisés par Qadir Ali, développeur de bots Python et MT5 depuis 2024. Commandez en direct pour 10 % de moins, ou sur Fiverr, qui garde votre argent jusqu'à ce que vous acceptiez la livraison.
 s_n: Prix affichés en décembre 2026. Le prix final est confirmé après lecture de vos règles.
 s_c1: Service
-s_c2: À partir de
 s1: Correction ou petite modification d'un bot MT5
 s2: Bot MT5 à partir de vos règles ou d'un Pine Script
 s3: Bot MT5 avancé : plusieurs symboles, panneau sur le graphique, alertes Telegram
@@ -103,12 +103,12 @@ aa4: Trois trades sur une même plateforme, par exemple USDT vers BTC, BTC vers 
 aq5: Ce calculateur utilise-t-il des prix en direct ?
 aa5: Non. Vous saisissez les prix, il convient donc à toute crypto et toute plateforme. Un bot, lui, lit les carnets d'ordres en direct.
 p_h: Vous voulez que ce calcul tourne tout seul ?
-p_p: Je crée des bots d'arbitrage pour Binance, OKX et Bybit, avec mode testnet, arrêt d'urgence et code source complet. Les bots triangulaires commencent à $100, ceux pour deux plateformes à $300.
+p_p: Je crée des bots d'arbitrage pour Binance, OKX et Bybit, avec mode testnet, arrêt d'urgence et code source complet. Les bots triangulaires commencent à $90, ceux pour deux plateformes à $270.
 p_g: Voir l'offre sur Fiverr
 b_t: Développeur de bot de trading crypto | Binance, OKX, Bybit
-b_d: Commandez un bot de trading ou d'arbitrage crypto sur mesure pour Binance, OKX et Bybit dès $100. Testnet d'abord, code source complet.
+b_d: Commandez un bot de trading ou d'arbitrage crypto sur mesure pour Binance, OKX et Bybit dès $90. Testnet d'abord, code source complet.
 b_h1: Un bot de trading crypto créé avec vos propres règles
-b_lead: Pour Binance, OKX et Bybit. Décrivez le bot ici, copiez le message et envoyez-le sur Fiverr. Vous connaissez le périmètre et le prix avant de payer, et vous recevez tout le code source à la fin.
+b_lead: Pour Binance, OKX et Bybit. Décrivez le bot ici et envoyez le message par e-mail ou sur Fiverr. Vous connaissez le périmètre et le prix avant de payer, et vous recevez tout le code source à la fin.
 b_what: Que doit faire le bot ?
 b_o1: Arbitrage triangulaire sur une plateforme
 b_o2: Arbitrage entre deux plateformes
@@ -129,8 +129,8 @@ b_msg: Votre message
 b_en: Le message est en anglais pour que le développeur le comprenne tout de suite. Vous pouvez écrire vos règles en français.
 b_copy: Copier le message
 b_open: Ouvrir Fiverr
-b_ok: Copié. Ouvrez Fiverr, cliquez sur Contact et collez-le.
-b_sel: Sélectionné. Copiez-le, puis collez-le sur Fiverr.
+b_ok: Copié. Collez-le dans un e-mail ou un message Fiverr.
+b_sel: Sélectionné. Copiez-le, puis collez-le dans un e-mail ou un message Fiverr.
 b_q: Sur devis
 b_i1: Arbitrage triangulaire sur une plateforme, mode testnet, arrêt d'urgence et code source complet.
 b_i2: Deux plateformes avec ordres automatiques, limite de perte quotidienne, alertes Telegram et code source complet.
@@ -140,10 +140,10 @@ b_get: Ce que vous obtenez pour chaque prix
 b_k1: Bot triangulaire
 b_k2: Bot pour deux plateformes
 b_k3: Système d'arbitrage complet
-b_pn: Prix de départ de l'offre Fiverr, décembre 2026. Un bot pour votre propre stratégie est chiffré après lecture des règles. Le serveur et les frais de plateforme sont à votre charge.
+b_pn: Le prix direct est en haut et le prix Fiverr en dessous, décembre 2026. Un bot pour votre propre stratégie est chiffré après lecture des règles. Le serveur et les frais de plateforme sont à votre charge.
 b_how: Comment se passe une commande
 b_s1: <b>Vous envoyez les règles.</b> Je les lis et je pose des questions sur ce qui n'est pas clair.
-b_s2: <b>Vous recevez le périmètre et le prix.</b> Rien ne commence sans votre accord, et Fiverr garde le paiement.
+b_s2: <b>Vous recevez le périmètre et le prix.</b> Rien ne commence sans votre accord. Sur Fiverr, la plateforme garde le paiement. En commande directe, vous payez la moitié avant le début et l'autre moitié à la livraison.
 b_s3: <b>Il tourne d'abord sur testnet.</b> Vous le voyez passer des ordres avec de l'argent de test avant tout fonds réel.
 b_s4: <b>Vous recevez le code.</b> Code source complet, guide d'installation et correction des bugs après la livraison pour les fonctions convenues.
 b_ch: Vérifié, pas seulement annoncé
@@ -157,8 +157,38 @@ ba1: Personne ne peut le promettre. Le bot suit vos règles et vos limites. Leur
 bq2: Avez-vous besoin de mes clés API ?
 ba2: Non. Vous mettez vous-même les clés dans le bot, sur votre machine. Créez-les avec le trading autorisé et les retraits désactivés, et ne les envoyez jamais dans une conversation.
 bq3: Avec quels pays travaillez-vous ?
-ba3: Tout pays depuis lequel vous pouvez commander sur Fiverr ou Upwork. Vérifiez que votre plateforme est disponible dans votre pays, car cela dépend des règles locales.
+ba3: Tout pays d'où vous pouvez payer par carte ou virement, ou commander sur Fiverr ou Upwork. Vérifiez que votre plateforme est disponible dans votre pays, car cela dépend des règles locales.
 bq4: De quoi ai-je besoin pour l'utiliser ?
 ba4: D'un compte avec accès API sur chaque plateforme, et d'un ordinateur ou petit serveur toujours allumé. Pour les bots à faible latence, un serveur proche de la plateforme compte.
 bq5: Le code m'appartient-il ?
 ba5: Oui. Vous recevez le code source complet et un guide d'installation, et vous pouvez le modifier plus tard ou le confier à quelqu'un d'autre.
+o_d: Commander en direct
+p_dir: En direct
+p_on: Sur {p}
+d_t: Commander un bot de trading | Prix direct et marketplace | Botrada
+d_d: Commandez un bot sur mesure pour MT5 ou la crypto, ou un bot or prêt à l'emploi. Comparez le prix direct à celui de Fiverr ou MQL5 et choisissez où acheter.
+d_h1: Commandez votre bot
+d_lead: Choisissez ce qu'il vous faut et voyez les deux prix. La commande directe coûte 10 % de moins. La place de marché reste là si vous préférez acheter sur un site que vous utilisez déjà.
+d_what: De quoi avez-vous besoin ?
+d_g1: Fait pour vous
+d_det: Détails ou questions
+d_ph: Vos règles, votre courtier ou plateforme, et vos questions
+d_save: Vous économisez {p}
+d_send: Envoyer par e-mail
+d_buy: Ouvrir {p}
+d_how: Comment se passe une commande directe
+d1: <b>Vous m'écrivez.</b> Je réponds avec mes questions, le périmètre et le prix final par écrit.
+d2: <b>Vous payez par lien.</b> Carte ou virement. Pour le sur-mesure, la moitié avant le début et l'autre moitié à la livraison. Un bot prêt à l'emploi se paie une seule fois.
+d3: <b>Vous recevez le bot.</b> Le sur-mesure comprend tout le code source. Un bot prêt à l'emploi est un fichier sous licence pour votre numéro de compte MT5.
+d_two: Laquelle vous convient ?
+d_dp: 10 % de moins. Vous traitez avec moi par e-mail et payez par carte ou virement grâce à un lien de paiement.
+d_mh: Commander sur une place de marché
+d_mp: Prix affiché. Fiverr garde votre argent jusqu'à ce que vous acceptiez la livraison, et MQL5 installe le bot dans MT5 pour vous.
+d_note: Déjà en contact avec moi sur Fiverr ou Upwork ? Commandez là-bas, car leurs règles l'exigent.
+dq1: Est-il sûr de payer en direct ?
+da1: Vous voyez d'abord le périmètre et le prix par écrit. Pour le sur-mesure, vous payez la moitié avant le début et le reste à la livraison du bot. Si vous voulez qu'une plateforme garde votre argent, commandez plutôt sur Fiverr.
+dq2: Et si le bot ne fonctionne pas ?
+da2: Je corrige les erreurs des fonctions convenues après la livraison. Si je ne peux pas livrer ce que nous avons convenu par écrit, vous êtes remboursé. Une perte en trading n'est pas un défaut du bot.
+dq3: Puis-je d'abord tester un bot prêt à l'emploi ?
+da3: Oui. Chaque bot or a une démo gratuite sur MQL5 pour votre propre testeur de stratégie. La commande directe donne une licence pour un numéro de compte MT5, et je peux la transférer si vous changez de compte.
+s_mo: ou {r} par mois

@@ -4,7 +4,7 @@
   "body": "home.html",
   "scripts": "home.js",
   "prio": "1.0",
-  "title": "Custom MT5 EA Developer & Pine Script to MT5 | StrategyToBot",
+  "title": "Custom MT5 EA Developer & Pine Script to MT5 | Botrada",
   "desc": "Hire a custom MT5 EA developer for your rules or Pine Script. Free XAUUSD lot size calculator, Telegram signal tester and Pine Script to MT5 check.",
   "faqs": [
    [
@@ -24,8 +24,8 @@
     "Any broker that offers MT5. Symbol names with suffixes, such as XAUUSDm on Exness, are set in the EA inputs."
    ],
    [
-    "Why order through Fiverr or Upwork?",
-    "The platform holds your payment until you accept the delivery, and every message and file stays on record."
+    "Direct or on a marketplace: what is the difference?",
+    "Direct costs 10% less, and you pay half before the start and half on delivery. On Fiverr or Upwork the platform holds your payment until you accept the delivery. The bot and the source code are the same."
    ]
   ],
   "cta": [
@@ -75,7 +75,7 @@
   "prio": "0.9",
   "gig": "arb",
   "title": "Custom Crypto Trading Bot Developer | Binance, OKX, Bybit",
-  "desc": "Order a custom crypto trading or arbitrage bot for Binance, OKX and Bybit from $100. Testnet first, kill switch, full source code. Describe your bot free.",
+  "desc": "Order a custom crypto trading or arbitrage bot for Binance, OKX and Bybit from $90. Testnet first, kill switch, full source code. Describe your bot free.",
   "faqs": [
    [
     "Will the bot make a profit?",
@@ -87,7 +87,7 @@
    ],
    [
     "Which countries do you work with?",
-    "Any country where you can order on Fiverr or Upwork. Check that your exchange serves your country, because that depends on local rules."
+    "Any country where you can pay by card or bank transfer, or order on Fiverr or Upwork. Check that your exchange serves your country, because that depends on local rules."
    ],
    [
     "What do I need to run it?",
@@ -299,7 +299,7 @@
   "scripts": "eaguide-en.js",
   "title": "How to Get an MT5 EA Built: Custom Forex Robot Guide",
   "desc": "How to get a custom MT5 Expert Advisor (forex robot) built: what to send a developer, typical cost and how to avoid scams. Free rules message builder.",
-  "extra_head": "<link rel=\"alternate\" hreflang=\"en\" href=\"https://qali69379-a11y.github.io/strategytobot/mt5-ea-guide.html\">\n<link rel=\"alternate\" hreflang=\"ur-Latn\" href=\"https://qali69379-a11y.github.io/strategytobot/mt5-ea-kaise-banwayein.html\">\n",
+  "extra_head": "<link rel=\"alternate\" hreflang=\"en\" href=\"https://www.botrada.com/mt5-ea-guide.html\">\n<link rel=\"alternate\" hreflang=\"ur-Latn\" href=\"https://www.botrada.com/mt5-ea-kaise-banwayein.html\">\n",
   "cta": [
    "Want an EA built from your rules?",
    "Send your rules. Scope and price are agreed first, then you get a tested EA with the full .mq5 source code."
@@ -351,7 +351,7 @@
     "Source code (.mq5) ke baghair EA mein koi tabdeeli nahi ho sakti, aur aap nahi jaan sakte ke andar kya likha hai."
    ]
   ],
-  "extra_head": "<link rel=\"alternate\" hreflang=\"en\" href=\"https://qali69379-a11y.github.io/strategytobot/mt5-ea-guide.html\">\n<link rel=\"alternate\" hreflang=\"ur-Latn\" href=\"https://qali69379-a11y.github.io/strategytobot/mt5-ea-kaise-banwayein.html\">\n"
+  "extra_head": "<link rel=\"alternate\" hreflang=\"en\" href=\"https://www.botrada.com/mt5-ea-guide.html\">\n<link rel=\"alternate\" hreflang=\"ur-Latn\" href=\"https://www.botrada.com/mt5-ea-kaise-banwayein.html\">\n"
  },
  {
   "slug": "xauusdm-contract-size.html",
@@ -386,14 +386,14 @@
   "slug": "about.html",
   "body": "about.html",
   "prio": "0.5",
-  "title": "About StrategyToBot | MT5 and Python Bot Developer",
-  "desc": "StrategyToBot is run by Qadir Ali, a Python and MT5 trading bot developer since 2024. Orders through Fiverr and Upwork."
+  "title": "About Botrada | MT5 and Python Bot Developer",
+  "desc": "Botrada is run by Qadir Ali, a Python and MT5 trading bot developer since 2024. Order direct, or through Fiverr and Upwork."
  },
  {
   "slug": "privacy.html",
   "body": "privacy.html",
   "prio": "0.3",
-  "title": "Privacy Policy | StrategyToBot",
-  "desc": "How StrategyToBot handles data, cookies and advertising."
+  "title": "Privacy Policy | Botrada",
+  "desc": "How Botrada handles data, cookies and advertising."
  }
 ]

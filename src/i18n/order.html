@@ -1,0 +1,47 @@
+<section class="band"><div class="wrap">
+<h1>[[d_h1]]</h1>
+<p class="lead">[[d_lead]]</p>
+<div class="tool" style="margin-top:20px">
+<form class="panel" id="f" novalidate>
+<div class="field"><label for="item">[[d_what]]</label><select id="item">
+<optgroup label="[[d_g1]]">
+{BUILD_OPTIONS}
+</optgroup>
+<optgroup label="[[g_h]]">
+{BOT_OPTIONS}
+</optgroup>
+</select></div>
+<div class="field"><label for="det">[[d_det]]</label><textarea id="det" class="say" placeholder="[[d_ph]]"></textarea></div>
+<p class="small" style="margin:0">[[b_safe]]</p>
+</form>
+<div class="result" id="out">
+<div class="prices"><div><div class="k">[[p_dir]]</div><div class="fig-num" id="dp"></div><p class="k" id="save"></p></div>
+<div class="alt-price"><div class="k" id="mk"></div><div class="fig-num" id="mp"></div><p class="k" id="rent"></p></div></div>
+<div><div class="k" style="margin-bottom:6px">[[b_msg]]</div><pre id="msg" style="white-space:pre-wrap"></pre></div>
+<div class="btns" style="margin-top:auto"><a class="btn" id="mail" href="mailto:{EMAIL}">[[d_send]]</a><a class="btn alt" id="go" href="{FIVERR}" rel="noopener"></a><button class="btn alt" type="button" id="copy">[[b_copy]]</button></div>
+<p class="small k" style="margin:0">[[b_en]]</p>
+<p class="small k" id="said" role="status" style="margin:0;min-height:1.5em"></p></div>
+</div>
+</div></section>
+
+<section class="band zone"><div class="wrap">
+<h2>[[d_two]]</h2>
+<div class="grid2" style="margin-top:18px;align-items:stretch">
+<div class="panel"><h3>[[o_d]]</h3><p>[[d_dp]]</p></div>
+<div class="panel"><h3>[[d_mh]]</h3><p>[[d_mp]]</p></div>
+</div>
+<p class="small" style="margin-top:14px">[[d_note]]</p>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div class="prose">
+<h2>[[d_how]]</h2>
+<p>[[d1]]</p>
+<p>[[d2]]</p>
+<p>[[d3]]</p>
+</div>
+<div class="prose">
+<h2>[[bq_h]]</h2>
+{FAQ}
+</div>
+</div></section>

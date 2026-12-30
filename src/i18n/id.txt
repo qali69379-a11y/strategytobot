@@ -1,11 +1,12 @@
 name: Bahasa Indonesia
+tag: Bot trading khusus
 bar: Halaman ini tersedia dalam bahasa Indonesia.
 go: Baca dalam bahasa Indonesia
 n_bot: Bot kripto
 n_calc: Kalkulator arbitrase
 n_gold: Bot emas MT5
 n_price: Harga
-f1: Bot trading khusus untuk MT5 dan bursa kripto, dipesan lewat Fiverr atau Upwork.
+f1: Bot trading khusus untuk MT5 dan bursa kripto. Pesan langsung, atau lewat Fiverr dan Upwork.
 f2: Trading mengandung risiko. Situs ini untuk perencanaan dan belajar, bukan nasihat keuangan. Tidak ada bot yang bisa menjanjikan untung, jadi coba dulu di akun demo.
 f3: Alat lainnya (bahasa Inggris)
 f_about: Tentang pengembang
@@ -14,10 +15,10 @@ o_f: Pesan di Fiverr
 o_u: Rekrut di Upwork
 x_h: Belum yakin ide Anda bisa diotomatiskan?
 x_p: Kirim saja aturannya. Anda mendapat jawaban jelas, lengkap dengan lingkup dan harga, sebelum memesan.
-h_t: Bot trading khusus untuk MT5 dan kripto | StrategyToBot
+h_t: Bot trading khusus untuk MT5 dan kripto | Botrada
 h_d: Bot trading khusus untuk MT5, Binance, OKX, dan Bybit, dibuat dari aturan Anda dengan kode sumber lengkap. Kalkulator arbitrase gratis.
 h_h1: Strategi trading Anda, berjalan sendiri
-h_lead: Saya mengubah aturan Anda menjadi bot untuk MT5 atau bursa kripto. Anda memesan di Fiverr atau Upwork, dan kode sumber lengkapnya milik Anda.
+h_lead: Saya mengubah aturan Anda menjadi bot untuk MT5 atau bursa kripto. Pesan langsung atau lewat marketplace, dan kode sumber lengkapnya milik Anda.
 h_b1: Jelaskan bot Anda
 h_note: Ilustrasi: aturan trading membuka posisi beli dengan stop loss dan take profit di MT5.
 h_s: Mulai dari mana
@@ -26,7 +27,7 @@ c1_go: Hitung selisih
 c2_h: Bot kripto khusus
 c2_p: Pilih jenis bot dan bursanya, tulis aturan Anda, lalu dapatkan pesan siap kirim beserta harga awalnya.
 g_h: Bot emas siap pakai untuk MT5
-g_lead: Dijual di MQL5 Market resmi. Setiap bot punya demo gratis untuk diuji di strategy tester Anda sendiri.
+g_lead: Masing-masing punya demo gratis di MQL5 Market resmi. Beli di sana, atau pesan langsung dengan harga 10% lebih murah.
 g1: Bot tren lambat untuk grafik emas 4 jam, tanpa martingale dan tanpa grid. Di backtest sekitar 1 dari 3 transaksi untung, dengan rugi kecil pada 2022 dan 2024.
 g2: Breakout emas 15 menit dengan trailing stop, tanpa martingale dan tanpa grid. Di backtest sekitar 4 dari 10 transaksi untung, dan 2022 adalah tahun rugi.
 g3: Strategi pullback di grafik 1, 3, dan 5 menit, tanpa martingale dan grid, sekitar 8 sampai 9 transaksi per hari di pengujian 2026. Butuh $3,000 atau lebih: satu backtest dengan $1,000 sempat turun 60%.
@@ -34,10 +35,9 @@ g_or: <b>{p}</b> atau {r} per bulan
 g_go: Coba demo gratis
 g_n: Harga per Desember 2026; harga terbaru ada di MQL5. Backtest bukan janji hasil di masa depan.
 s_h: Layanan dan harga awal
-s_p: Dibuat oleh Qadir Ali, pengembang bot Python dan MT5 sejak 2024. Fiverr atau Upwork menahan uang Anda sampai Anda menerima hasilnya.
+s_p: Dibuat oleh Qadir Ali, pengembang bot Python dan MT5 sejak 2024. Pesan langsung 10% lebih murah, atau lewat Fiverr yang menahan uang Anda sampai Anda menerima hasilnya.
 s_n: Harga yang tercantum pada Desember 2026. Harga akhir dipastikan setelah saya membaca aturan Anda.
 s_c1: Layanan
-s_c2: Mulai
 s1: Perbaikan atau perubahan kecil pada bot MT5
 s2: Bot MT5 dari aturan Anda atau Pine Script
 s3: Bot MT5 lanjutan: beberapa simbol, panel di grafik, notifikasi Telegram
@@ -103,12 +103,12 @@ aa4: Tiga transaksi di satu bursa, misalnya USDT ke BTC, BTC ke ETH, dan ETH kem
 aq5: Apakah kalkulator ini memakai harga langsung?
 aa5: Tidak. Anda mengetik harganya, jadi bisa untuk koin dan bursa apa pun. Bot membaca order book langsung.
 p_h: Ingin hitungan ini berjalan sendiri?
-p_p: Saya membuat bot arbitrase untuk Binance, OKX, dan Bybit, dengan mode testnet, tombol darurat, dan kode sumber lengkap. Bot segitiga mulai $100, dua bursa mulai $300.
+p_p: Saya membuat bot arbitrase untuk Binance, OKX, dan Bybit, dengan mode testnet, tombol darurat, dan kode sumber lengkap. Bot segitiga mulai $90, dua bursa mulai $270.
 p_g: Lihat layanan di Fiverr
 b_t: Jasa pembuatan bot trading kripto | Binance, OKX, Bybit
-b_d: Pesan bot trading atau arbitrase kripto khusus untuk Binance, OKX, dan Bybit mulai $100. Uji di testnet dulu, kode sumber lengkap.
+b_d: Pesan bot trading atau arbitrase kripto khusus untuk Binance, OKX, dan Bybit mulai $90. Uji di testnet dulu, kode sumber lengkap.
 b_h1: Bot trading kripto dari aturan Anda sendiri
-b_lead: Untuk Binance, OKX, dan Bybit. Jelaskan bot di sini, salin pesannya, dan kirim lewat Fiverr. Anda tahu lingkup dan harga sebelum membayar, dan menerima kode sumber lengkap di akhir.
+b_lead: Untuk Binance, OKX, dan Bybit. Jelaskan bot di sini dan kirim pesannya lewat email atau Fiverr. Anda tahu lingkup dan harga sebelum membayar, dan menerima kode sumber lengkap di akhir.
 b_what: Bot harus melakukan apa?
 b_o1: Arbitrase segitiga di satu bursa
 b_o2: Arbitrase antara dua bursa
@@ -129,8 +129,8 @@ b_msg: Pesan Anda
 b_en: Pesan ini berbahasa Inggris agar langsung dipahami pengembang. Aturan Anda boleh ditulis dalam bahasa Indonesia.
 b_copy: Salin pesan
 b_open: Buka Fiverr
-b_ok: Tersalin. Buka Fiverr, tekan Contact, lalu tempel.
-b_sel: Terpilih. Salin lalu tempel di Fiverr.
+b_ok: Tersalin. Tempel di email atau pesan Fiverr.
+b_sel: Terpilih. Salin, lalu tempel di email atau pesan Fiverr.
 b_q: Tanya harga
 b_i1: Arbitrase segitiga di satu bursa, mode testnet, tombol darurat, dan kode sumber lengkap.
 b_i2: Dua bursa dengan order otomatis, batas rugi harian, notifikasi Telegram, dan kode sumber lengkap.
@@ -140,10 +140,10 @@ b_get: Yang Anda dapat di setiap harga
 b_k1: Bot segitiga
 b_k2: Bot dua bursa
 b_k3: Sistem arbitrase lengkap
-b_pn: Harga awal layanan Fiverr, Desember 2026. Bot untuk strategi Anda sendiri dihargai setelah saya membaca aturannya. Biaya server dan bursa ditanggung Anda.
+b_pn: Harga langsung di atas dan harga Fiverr di bawahnya, Desember 2026. Bot untuk strategi Anda sendiri dihargai setelah saya membaca aturannya. Biaya server dan bursa ditanggung Anda.
 b_how: Alur pemesanan
 b_s1: <b>Anda mengirim aturan.</b> Saya membacanya dan bertanya jika ada yang belum jelas.
-b_s2: <b>Anda mendapat lingkup dan harga.</b> Tidak ada yang dimulai sebelum Anda setuju, dan Fiverr menahan pembayarannya.
+b_s2: <b>Anda mendapat lingkup dan harga.</b> Tidak ada yang dimulai sebelum Anda setuju. Di Fiverr, platform menahan pembayarannya. Untuk pesanan langsung, Anda membayar setengah sebelum mulai dan setengah saat serah terima.
 b_s3: <b>Berjalan di testnet dulu.</b> Anda melihat bot memasang order dengan uang uji sebelum memakai dana asli.
 b_s4: <b>Anda menerima kodenya.</b> Kode sumber lengkap, panduan pemasangan, dan perbaikan bug setelah serah terima untuk fitur yang disepakati.
 b_ch: Diuji, bukan sekadar klaim
@@ -157,8 +157,38 @@ ba1: Tidak ada yang bisa menjanjikannya. Bot mengikuti aturan dan batas Anda. Un
 bq2: Apakah Anda butuh API key saya?
 ba2: Tidak. Anda sendiri yang memasukkannya ke bot, di komputer Anda. Buat dengan izin trading aktif dan penarikan dimatikan, dan jangan pernah mengirimnya lewat chat.
 bq3: Negara mana saja yang dilayani?
-ba3: Negara mana pun yang bisa memesan di Fiverr atau Upwork. Pastikan bursa Anda melayani negara Anda, karena itu tergantung aturan setempat.
+ba3: Negara mana pun yang bisa membayar dengan kartu atau transfer bank, atau memesan di Fiverr atau Upwork. Pastikan bursa Anda melayani negara Anda, karena itu tergantung aturan setempat.
 bq4: Apa yang saya butuhkan untuk menjalankannya?
 ba4: Akun dengan akses API di tiap bursa, dan komputer atau server kecil yang selalu menyala. Untuk bot latensi rendah, server yang dekat dengan bursa itu penting.
 bq5: Apakah kodenya milik saya?
 ba5: Ya. Anda menerima kode sumber lengkap dan panduan pemasangan, dan nanti bisa mengubahnya sendiri atau lewat orang lain.
+o_d: Pesan langsung
+p_dir: Langsung
+p_on: Di {p}
+d_t: Pesan Bot Trading | Harga Langsung dan Marketplace | Botrada
+d_d: Pesan bot khusus untuk MT5 atau kripto, atau bot emas siap pakai. Bandingkan harga langsung dengan harga Fiverr atau MQL5, lalu pilih tempat membeli.
+d_h1: Pesan bot Anda
+d_lead: Pilih yang Anda butuhkan dan lihat kedua harganya. Pesan langsung 10% lebih murah. Marketplace tetap tersedia jika Anda lebih suka membeli di situs yang sudah Anda pakai.
+d_what: Apa yang Anda butuhkan?
+d_g1: Dibuat khusus untuk Anda
+d_det: Detail atau pertanyaan
+d_ph: Aturan Anda, broker atau bursa Anda, dan apa pun yang ingin ditanyakan
+d_save: Anda hemat {p}
+d_send: Kirim lewat email
+d_buy: Buka {p}
+d_how: Cara pesan langsung
+d1: <b>Anda menulis kepada saya.</b> Saya membalas dengan pertanyaan, lingkup, dan harga akhir secara tertulis.
+d2: <b>Anda membayar lewat tautan.</b> Kartu atau transfer bank. Pekerjaan khusus dibayar setengah sebelum mulai dan setengah saat serah terima. Bot siap pakai dibayar sekali.
+d3: <b>Anda menerima bot.</b> Pekerjaan khusus disertai kode sumber lengkap. Bot siap pakai berupa file berlisensi untuk nomor akun MT5 Anda.
+d_two: Mana yang cocok untuk Anda?
+d_dp: 10% lebih murah. Anda berhubungan dengan saya lewat email dan membayar dengan kartu atau transfer bank lewat tautan pembayaran.
+d_mh: Pesan lewat marketplace
+d_mp: Harga resmi. Fiverr menahan uang Anda sampai Anda menerima hasilnya, dan MQL5 memasang bot di MT5 untuk Anda.
+d_note: Sudah berhubungan dengan saya di Fiverr atau Upwork? Silakan pesan di sana, karena aturan mereka mewajibkannya.
+dq1: Apakah aman membayar langsung?
+da1: Anda melihat lingkup dan harga secara tertulis lebih dulu. Untuk pekerjaan khusus, Anda membayar setengah sebelum mulai dan sisanya saat bot diserahkan. Jika Anda ingin uang ditahan oleh platform, pesanlah di Fiverr.
+dq2: Bagaimana jika bot tidak berfungsi?
+da2: Saya memperbaiki kesalahan pada fitur yang disepakati setelah serah terima. Jika saya tidak bisa menyerahkan yang kita sepakati secara tertulis, uang Anda kembali. Kerugian trading bukan kerusakan bot.
+dq3: Bisakah saya mencoba bot siap pakai dulu?
+da3: Bisa. Setiap bot emas punya demo gratis di MQL5 untuk strategy tester Anda sendiri. Pesanan langsung memberi lisensi untuk satu nomor akun MT5, dan saya bisa memindahkannya jika Anda ganti akun.
+s_mo: atau {r} per bulan

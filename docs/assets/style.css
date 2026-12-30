@@ -157,3 +157,22 @@ input:disabled{opacity:.5}
 [dir=rtl] .fig-num,[dir=rtl] .stat b{text-align:right}
 [dir=rtl] input[type=number]{direction:ltr;text-align:right}
 [dir=rtl] #msg{direction:ltr;text-align:left}
+
+.tagline{color:#dfe6ff;font-size:14px;line-height:1.25}
+@media(max-width:600px){.top .wrap{column-gap:12px}.tagline{order:1;flex:1 1 0;font-size:13px}.lang{order:2}}
+
+/* direct price next to the marketplace price */
+.prices{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px 20px;align-items:end}
+.prices p{margin:4px 0 0}
+.prices .fig-num{white-space:nowrap}
+.alt-price .fig-num{font-size:clamp(24px,3vw,32px);color:#c3cbe8}
+.result .small.k{font-size:14px}
+textarea.say{min-height:170px;white-space:pre-wrap;font:16px/1.5 Inter,system-ui,sans-serif}
+.card.bot{display:flex;flex-direction:column}
+.card.bot h3 a{color:inherit}
+.two-p{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;margin:auto 0 0;padding-top:6px}
+.two-p span:first-child b{font:700 26px/1.2 "Space Grotesk",Inter,sans-serif}
+.two-p span+span{color:var(--mute)}
+.card.bot .btns{margin-top:12px}
+.card.bot .btn{padding:10px 14px;font-size:15px}
+select optgroup{font-style:normal;font-weight:600}
