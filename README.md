@@ -13,4 +13,4 @@ Free trading tools for MT5 and TradingView traders:
 - [TradingView alerts to MT5 webhook builder](https://www.botrada.com/tradingview-alerts-to-mt5)
 - [MT5 EA kaise banwayein (Roman Urdu guide)](https://www.botrada.com/mt5-ea-kaise-banwayein)
 
-Site files are in `docs/`, served by Cloudflare Pages from the `botrada` branch. The old GitHub Pages address (branch `main`) forwards to www.botrada.com. Page sources are in `src/`; rebuild with `cd src && python3 build.py` (SITE_URL defaults to https://www.botrada.com).
+Site files are in `docs/`. Every push to the `botrada` branch updates the live site by itself: Cloudflare runs `npx wrangler deploy` with `wrangler.jsonc`. The old GitHub Pages address (branch `main`) forwards to www.botrada.com. Page sources are in `src/`; rebuild with `cd src && python3 build.py` (SITE_URL defaults to https://www.botrada.com).
