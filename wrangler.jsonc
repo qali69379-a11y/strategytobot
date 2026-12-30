@@ -4,6 +4,7 @@
   "name": "botrada",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  "workers_dev": false,
   "assets": { "directory": "./docs", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   "ai": { "binding": "AI" },
   // at most 8 questions a minute from one visitor
