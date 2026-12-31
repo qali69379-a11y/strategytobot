@@ -1,5 +1,7 @@
 // Translation between Qadir, who writes Roman Urdu, and customers, who write their own language.
 export const MODELS = ['@cf/google/gemma-4-26b-a4b-it', '@cf/zai-org/glm-4.7-flash'];   // both are on the Workers Free plan
+// for translation: the second one is slower but reads Qadir's spelling just as well
+const WORDS = ['@cf/google/gemma-4-26b-a4b-it', '@cf/openai/gpt-oss-120b'];
 const NAMES = { en: 'English', es: 'Spanish', pt: 'Portuguese', ar: 'Arabic', tr: 'Turkish', id: 'Indonesian', fr: 'French', de: 'German' };
 export const tongueOf = code => NAMES[String(code || '').slice(0, 2)] || 'English';
 
@@ -24,7 +26,7 @@ const FORM = `Answer in exactly this form and nothing else:
 const FORM_OUT = `Before you translate, check every word. A short or misspelled word whose meaning is clear from the sentence is fine. But never guess: when a word has no clear meaning, when it could mean two different things that would change what the customer reads, or when the sentence does not make sense as a whole, list that word as a doubt. Qadir is then asked before anything is sent.
 Answer in exactly this form and nothing else:
 <from>the language of the message, in English</from>
-<sense>the whole message as you understood it, in clear Roman Urdu with full words; write ??? for a word you cannot read</sense>
+<meaning>the whole message as you understood it, in clear Roman Urdu with full words; write ??? for a word you cannot read</meaning>
 <doubt>the doubtful words exactly as Qadir typed them, separated by commas; or: none</doubt>
 <to>the translation</to>`;
 const OUT = [   // Qadir to a customer: language, his words, sense, doubt, translation
@@ -41,7 +43,7 @@ const IN = [   // a customer to Qadir
 ];
 const URD = to => /urdu/i.test(to);
 const ask = (to, text, before) => (before ? 'Earlier messages, only for understanding:\n' + before + '\n\n' : '') + 'Translate into ' + to + ':\n<message>\n' + text.replace(/<\/?(?:message|from|to)>/gi, ' ') + '\n</message>';
-const given = (from, to, sense, doubt) => '<from>' + from + '</from>\n' + (sense ? '<sense>' + sense + '</sense>\n<doubt>' + doubt + '</doubt>\n' : '') + '<to>' + to + '</to>';
+const given = (from, to, sense, doubt) => '<from>' + from + '</from>\n' + (sense ? '<meaning>' + sense + '</meaning>\n<doubt>' + doubt + '</doubt>\n' : '') + '<to>' + to + '</to>';
 
 function build(text, to, before) {
   const list = [{ role: 'system', content: RULES + (URD(to) ? URDU + FORM : HIS + FORM_OUT) }];
@@ -60,8 +62,9 @@ export function numbers(text) {
 export async function once(env, model, text, to, before) {
   const r = await env.AI.run(model, { messages: build(text, to, before), max_tokens: 2500, temperature: 0.1, chat_template_kwargs: { enable_thinking: false } });
   const out = String(r?.response ?? r?.choices?.[0]?.message?.content ?? '').replace(/<think>[\s\S]*?<\/think>/gi, '');
-  const part = tag => new RegExp('<' + tag + '>\\s*([\\s\\S]*?)\\s*(?:</' + tag + '>|$)', 'i').exec(out)?.[1] || '';
-  const from = part('from').slice(0, 40), said = part('to').slice(0, 6000), sense = part('sense').slice(0, 4500), doubt = part('doubt').slice(0, 200);
+  // a model sometimes closes a tag with the wrong name, so a short field ends at whatever tag comes next
+  const part = tag => new RegExp('<' + tag + '>\\s*([\\s\\S]*?)\\s*(?:' + (tag === 'to' ? '</to>' : '</|<(?:from|meaning|doubt|to)>') + '|$)', 'i').exec(out)?.[1] || '';
+  const from = part('from').slice(0, 40), said = part('to').slice(0, 6000), sense = part('meaning').slice(0, 4500), doubt = part('doubt').slice(0, 200);
   if (!from || !said || said.length > 6 * text.length + 200) throw new Error('no form: ' + out.slice(0, 80));
   const unsure = /^\W*(?:none|no|nahi)?\W*$/i.test(doubt) ? '' : doubt;
   return { from, text: said, sense, doubt: unsure, number: numbers(said) !== numbers(text), sure: numbers(said) === numbers(text) && !unsure && !/\?\?\?/.test(said + sense) };
@@ -71,12 +74,12 @@ export async function once(env, model, text, to, before) {
 // The second model starts when the first is slow or fails; the first usable answer counts.
 export function translate(env, text, to, before) {
   return new Promise(done => {
-    let left = MODELS.length, started = 0;
+    let left = WORDS.length, started = 0;
     const next = () => {
-      if (started >= MODELS.length) return;
-      const model = MODELS[started++], late = setTimeout(next, 7000);
+      if (started >= WORDS.length) return;
+      const model = WORDS[started++], late = setTimeout(next, 7000);
       once(env, model, text, to, before).then(done).catch(e => { console.error('words', model, e && e.message); clearTimeout(late); next(); if (!--left) done(null); });
     };
-    next(); setTimeout(() => done(null), 25000);
+    next(); setTimeout(() => done(null), 30000);
   });
 }
