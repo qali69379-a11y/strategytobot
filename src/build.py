@@ -13,7 +13,6 @@ CONTRA = 'https://contra.com/qadir_ali_wvzbukrk/work'
 YOUTUBE = 'https://www.youtube.com/@StrategyToBot'
 TIKTOK = 'https://www.tiktok.com/@strategytobot.dev'
 EMAIL = os.environ.get('ORDER_EMAIL', 'orders@botrada.com')   # must exist before the site goes live (Cloudflare Email Routing)
-WA = '057117462329'   # WhatsApp number with country code, written backwards
 DIRECT_OFF = 10   # percent off the marketplace price for a direct order
 MQL = 'https://www.mql5.com/en/market/product/'
 # order key, marketplace price, text key or name, English name for the message, where, link, monthly rent on MQL5
@@ -97,7 +96,7 @@ def tpl(text, code):
 
 def fill(out):
     """Last step for every page: direct prices such as {D300}, and the order email."""
-    return clean(re.sub(r'\{D(\d+)\}', lambda m: '${:,}'.format(direct(int(m.group(1)))), out).replace('{EMAIL}', EMAIL).replace('{WA}', WA))
+    return clean(re.sub(r'\{D(\d+)\}', lambda m: '${:,}'.format(direct(int(m.group(1)))), out).replace('{EMAIL}', EMAIL))
 
 
 CLEAN = os.environ.get('CLEAN_URLS', '1') == '1'   # Cloudflare Pages serves order.html as /order, so links and canonicals say /order
@@ -209,9 +208,8 @@ FOOT = '''</main>
 
 
 def ask(code, slug):
-    """The corner button of every page. It opens the assistant; without scripts it leads to the contact page."""
+    """The corner button of every page. It opens the chat with Qadir; without scripts it leads to the contact page."""
     words = {k[2:]: v for k, v in W[code].items() if k.startswith('c_')}
-    words['n'] = WA
     return '<a class="btn ask" id="ask" href="contact.html">%s</a>\n<script>window.BC = %s;</script>\n<script src="assets/chat.js" defer></script>\n' % (
         W[code]['q_btn'], json.dumps(words, ensure_ascii=False).replace('</', '<\\/'))
 
@@ -383,6 +381,8 @@ def build():
     elif os.path.exists(ads_txt):
         os.remove(ads_txt)
     open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\n\nSitemap: {}/sitemap.xml\n'.format(SITE))
+    with open(os.path.join(OUT, 'inbox.html'), 'w', encoding='utf-8') as f:   # Qadir's side of the chat; not in the sitemap
+        f.write(read('inbox.html'))
     facts()
     print('built', len(urls), 'pages for', SITE)
 

@@ -41,11 +41,11 @@
 <h1>Talk to me before you order</h1>
 <p class="lead">Ask about an idea, a price, or a bot you already have from me. Questions are free, and you do not have to order.</p>
 <div class="grid3 ways" style="margin-top:22px;align-items:stretch">
-<div class="panel"><h2>Chat on WhatsApp</h2><p>The quickest way. Write in English. I am in Pakistan (UTC+5) and answer when I am online.</p>
-<div class="btns"><a class="btn wa" id="wa" href="#" data-n="057117462329" rel="noopener nofollow">Open WhatsApp</a></div></div>
+<div class="panel"><h2>Chat with me here</h2><p>The quickest way. Write in your own language. I am in Pakistan (UTC+5). While I am away an AI assistant answers first, and I read every message myself.</p>
+<div class="btns"><button class="btn" type="button" data-chat>Open the chat</button></div></div>
 <div class="panel"><h2>Write an email</h2><p>The simplest way. I read every message myself and answer in English.</p>
 <p class="mailto"><a href="mailto:orders@botrada.com" dir="ltr">orders@botrada.com</a></p>
-<div class="btns"><a class="btn" href="mailto:orders@botrada.com?subject=Question%20about%20a%20bot">Open email</a><button class="btn alt" type="button" id="cp" data-a="orders@botrada.com" data-ok="Address copied.">Copy address</button></div>
+<div class="btns"><a class="btn alt" href="mailto:orders@botrada.com?subject=Question%20about%20a%20bot">Open email</a><button class="btn alt" type="button" id="cp" data-a="orders@botrada.com" data-ok="Address copied.">Copy address</button></div>
 <p class="small" id="said" role="status" style="margin:10px 0 0;min-height:1.5em"></p></div>
 <div class="panel"><h2>Or write on a platform</h2><p>If you prefer a site that keeps the messages and holds the payment, write to me there.</p>
 <div class="btns"><a class="btn alt" href="https://www.fiverr.com/qadirali77" rel="noopener">Fiverr</a><a class="btn alt" href="https://www.upwork.com/freelancers/~0171de03e2a18777f2" rel="noopener">Upwork</a><a class="btn alt" href="https://contra.com/qadir_ali_wvzbukrk/work" rel="noopener">Contra</a></div>
@@ -90,16 +90,11 @@
 <li><a href="https://www.tiktok.com/@strategytobot.dev" rel="noopener">TikTok videos</a></li></ul>
 <p>&copy; <span id="yr">2026</span> Botrada</p></div>
 </div></footer>
-<a class="btn ask" id="ask" href="contact">Ask a question</a>
-<script>window.BC = {"h": "Botrada assistant", "ai": "This is an AI and it can be wrong. Qadir confirms every price himself.", "hi": "Hello! Ask me about a bot, a price or how an order works. You can write in your own language.", "ph": "Type your question", "send": "Send", "wa": "Talk to Qadir on WhatsApp", "more": "Email and other ways", "wait": "Writing an answer", "err": "I cannot answer that right now. Please ask Qadir on WhatsApp or by email.", "slow": "That was a lot of questions at once. Please wait a minute.", "close": "Close", "priv": "Messages go to an AI service at Cloudflare. Do not write passwords or API keys.", "q1": "What does an MT5 bot cost?", "q2": "Can you automate my strategy?", "q3": "How do I pay?", "n": "057117462329"};</script>
+<a class="btn ask" id="ask" href="contact">Chat with Qadir</a>
+<script>window.BC = {"h": "Qadir Ali", "hi": "Hello! Tell me what your bot should do, in your own language. You can attach a file or a screenshot. I read every message myself.", "ph": "Write a message", "send": "Send", "more": "Email and other ways", "err": "Not sent. Tap here to try again.", "slow": "That was a lot of messages at once. Please wait a few minutes.", "close": "Close", "priv": "An AI may answer while Qadir is away. Do not write passwords or API keys.", "q1": "What does an MT5 bot cost?", "q2": "Can you automate my strategy?", "q3": "How do I pay?", "on": "Online now", "off": "Away. In Pakistan it is {t}", "att": "Attach a file", "seen": "Seen", "sent": "Sent", "typ": "Qadir", "bot": "AI assistant", "fresh": "New message from Qadir", "card": "Qadir has your message and answers here. Leave your email so that the answer reaches you if you close this page.", "name": "Your name", "mail": "Your email", "save": "Save", "ok": "Saved. Thank you.", "bad": "Please check the email address.", "bell": "Notify me in this browser", "belled": "You will get a notification when Qadir answers.", "big": "A file can be up to 10 MB.", "type": "This type of file cannot be sent.", "o": "Offer from Qadir", "o_d": "Delivery in {n} days", "o_h": "{a} now, {b} on delivery", "o_a": "Accept the offer", "o_n": "No, thank you", "o_p": "Pay {p}", "o_i": "I have paid", "o_w": "Qadir sends you the payment link here.", "o_s": "You pay on {s}. Never write card details in this chat.", "o_c": "Qadir is checking the payment.", "o_g": "Payment received. Delivery by {d}.", "o_v": "Your order has been delivered.", "o_y": "Everything is right", "o_e": "Order completed. Thank you!", "o_x": "This offer is closed."};</script>
 <script src="assets/chat.js" defer></script>
 <script>{var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}</script>
 <script>
-{
-  // the number is stored backwards, so that programs collecting numbers from pages do not pick it up
-  const wa = document.getElementById('wa');
-  wa.href = 'https://wa.me/' + [...wa.dataset.n].reverse().join('') + '?text=' + encodeURIComponent('Hello, I have a question about a trading bot.');
-}
 document.getElementById('cp').addEventListener('click', async e => {
   const b = e.currentTarget, said = document.getElementById('said');
   try { await navigator.clipboard.writeText(b.dataset.a); said.textContent = b.dataset.ok; }

@@ -58,7 +58,7 @@
 </form>
 <div class="result" id="out"><div class="k">Starts at</div><div class="fig-num" id="price"></div><p class="k" id="fp" style="margin:0"></p><p id="inc" style="margin:0"></p>
 <div><div class="k" style="margin-bottom:6px">Your message</div><pre id="msg" style="white-space:pre-wrap"></pre></div>
-<div class="btns" style="margin-top:auto"><a class="btn" id="mail" href="mailto:orders@botrada.com">Send by email</a><a class="btn alt" id="go" href="https://www.fiverr.com/qadirali77/develop-a-professional-hft-crypto-arbitrage-bot-and-dark-pool-system" rel="noopener">Open Fiverr</a><button class="btn alt" type="button" id="copy">Copy message</button></div>
+<div class="btns" style="margin-top:auto"><button class="btn" type="button" id="chat">Send in the chat</button><a class="btn alt" id="mail" href="mailto:orders@botrada.com">Send by email</a><a class="btn alt" id="go" href="https://www.fiverr.com/qadirali77/develop-a-professional-hft-crypto-arbitrage-bot-and-dark-pool-system" rel="noopener">Open Fiverr</a><button class="btn alt" type="button" id="copy">Copy message</button></div>
 <p class="small" id="said" role="status" style="margin:0;color:#a9b3d6;min-height:1.5em"></p></div>
 </div>
 </div></section>
@@ -136,8 +136,8 @@
 <li><a href="https://www.tiktok.com/@strategytobot.dev" rel="noopener">TikTok videos</a></li></ul>
 <p>&copy; <span id="yr">2026</span> Botrada</p></div>
 </div></footer>
-<a class="btn ask" id="ask" href="contact">Ask a question</a>
-<script>window.BC = {"h": "Botrada assistant", "ai": "This is an AI and it can be wrong. Qadir confirms every price himself.", "hi": "Hello! Ask me about a bot, a price or how an order works. You can write in your own language.", "ph": "Type your question", "send": "Send", "wa": "Talk to Qadir on WhatsApp", "more": "Email and other ways", "wait": "Writing an answer", "err": "I cannot answer that right now. Please ask Qadir on WhatsApp or by email.", "slow": "That was a lot of questions at once. Please wait a minute.", "close": "Close", "priv": "Messages go to an AI service at Cloudflare. Do not write passwords or API keys.", "q1": "What does an MT5 bot cost?", "q2": "Can you automate my strategy?", "q3": "How do I pay?", "n": "057117462329"};</script>
+<a class="btn ask" id="ask" href="contact">Chat with Qadir</a>
+<script>window.BC = {"h": "Qadir Ali", "hi": "Hello! Tell me what your bot should do, in your own language. You can attach a file or a screenshot. I read every message myself.", "ph": "Write a message", "send": "Send", "more": "Email and other ways", "err": "Not sent. Tap here to try again.", "slow": "That was a lot of messages at once. Please wait a few minutes.", "close": "Close", "priv": "An AI may answer while Qadir is away. Do not write passwords or API keys.", "q1": "What does an MT5 bot cost?", "q2": "Can you automate my strategy?", "q3": "How do I pay?", "on": "Online now", "off": "Away. In Pakistan it is {t}", "att": "Attach a file", "seen": "Seen", "sent": "Sent", "typ": "Qadir", "bot": "AI assistant", "fresh": "New message from Qadir", "card": "Qadir has your message and answers here. Leave your email so that the answer reaches you if you close this page.", "name": "Your name", "mail": "Your email", "save": "Save", "ok": "Saved. Thank you.", "bad": "Please check the email address.", "bell": "Notify me in this browser", "belled": "You will get a notification when Qadir answers.", "big": "A file can be up to 10 MB.", "type": "This type of file cannot be sent.", "o": "Offer from Qadir", "o_d": "Delivery in {n} days", "o_h": "{a} now, {b} on delivery", "o_a": "Accept the offer", "o_n": "No, thank you", "o_p": "Pay {p}", "o_i": "I have paid", "o_w": "Qadir sends you the payment link here.", "o_s": "You pay on {s}. Never write card details in this chat.", "o_c": "Qadir is checking the payment.", "o_g": "Payment received. Delivery by {d}.", "o_v": "Your order has been delivered.", "o_y": "Everything is right", "o_e": "Order completed. Thank you!", "o_x": "This offer is closed."};</script>
 <script src="assets/chat.js" defer></script>
 <script>{var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}</script>
 <script>
@@ -170,6 +170,10 @@
   $('ex').addEventListener('click', e => { const k = e.target.dataset.e; if (!k) return; on.has(k) ? on.delete(k) : on.add(k); render(); });
   $('f').addEventListener('submit', e => e.preventDefault());
   $('f').addEventListener('input', render);
+  $('chat').addEventListener('click', () => {
+    const p = $('fp').textContent ? '\n\nDirect price on the site: ' + $('price').textContent : '';
+    if (window.BotradaChat) BotradaChat.open(text() + p); else location.href = $('mail').href;
+  });
   $('copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(text()); $('said').textContent = t('b_ok', 'Copied. Paste it into an email or a Fiverr message.'); }
     catch { const r = document.createRange(); r.selectNodeContents($('msg')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('said').textContent = t('b_sel', 'Selected. Copy it, then paste it into an email or a Fiverr message.'); }

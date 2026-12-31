@@ -28,6 +28,10 @@
   $('ex').addEventListener('click', e => { const k = e.target.dataset.e; if (!k) return; on.has(k) ? on.delete(k) : on.add(k); render(); });
   $('f').addEventListener('submit', e => e.preventDefault());
   $('f').addEventListener('input', render);
+  $('chat').addEventListener('click', () => {
+    const p = $('fp').textContent ? '\n\nDirect price on the site: ' + $('price').textContent : '';
+    if (window.BotradaChat) BotradaChat.open(text() + p); else location.href = $('mail').href;
+  });
   $('copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(text()); $('said').textContent = t('b_ok', 'Copied. Paste it into an email or a Fiverr message.'); }
     catch { const r = document.createRange(); r.selectNodeContents($('msg')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('said').textContent = t('b_sel', 'Selected. Copy it, then paste it into an email or a Fiverr message.'); }

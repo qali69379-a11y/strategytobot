@@ -85,20 +85,28 @@ def assistant():
     say(code == '200' and '$108' in text, 'assistant answers with the right price' if code == '200' and '$108' in text else 'assistant: %s %s' % (code, text[:200]))
 
 
+def inbox():
+    code, body = curl(SITE + '/api/inbox')
+    say(code == '401', "Qadir's inbox asks for the password" if code == '401' else 'inbox is OPEN or broken: %s %s' % (code, body[:120]))
+    code, body = curl(SITE + '/api/talk')
+    d = json.loads(body)
+    say(code == '200' and d['list'] == [] and d['conv'] is None and 'online' in d, 'the chat answers, and a stranger sees no conversation')
+
+
 def contacts():
     """What a thief would change first. The values are printed so that they can be compared with the owner's own."""
     build = open(os.path.join(ROOT, 'src', 'build.py'), encoding='utf-8').read()
-    wa = re.search(r"WA = '(\d+)'", build).group(1)[::-1]
+    email = re.search(r"'ORDER_EMAIL', '([^']+)'", build).group(1)
     page = curl(SITE + '/contact')[1].decode('utf8', 'ignore')
-    say(wa[::-1] in page, 'contact page uses the WhatsApp number of the repository')
-    print('INFO     WhatsApp ends in %s, email %s, Fiverr %s' % (wa[-4:], ', '.join(sorted(set(re.findall(r'[\w.]+@[\w-]+\.[a-z]+', page)))),
+    say(email in page, 'contact page uses the email address of the repository')
+    print('INFO     email %s, Fiverr %s' % (', '.join(sorted(set(re.findall(r'[\w.]+@[\w-]+\.[a-z]+', page)))),
                                                                ', '.join(sorted(set(re.findall(r'https://www\.fiverr\.com/[\w-]+', page))))))
     log = subprocess.run(['git', '-C', ROOT, 'log', '--since=26 hours ago', '--format=%h %an: %s'], capture_output=True, text=True).stdout.strip()
     print('INFO     changes in the last day: ' + (log.replace('\n', ' | ') or 'none'))
 
 
 if __name__ == '__main__':
-    for check in (files, protections, domain, certificate, assistant, contacts):
+    for check in (files, protections, domain, certificate, assistant, inbox, contacts):
         try: check()
         except Exception as e: say(False, '%s could not be checked: %s: %s' % (check.__name__, type(e).__name__, e))
     print('RESULT   ' + ('all good' if not problems else '%d problem(s)' % len(problems)))

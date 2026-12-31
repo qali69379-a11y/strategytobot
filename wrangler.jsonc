@@ -1,5 +1,5 @@
 {
-  // Cloudflare serves the ready-made pages in docs/, and worker/index.js answers /api/chat.
+  // Cloudflare serves the ready-made pages in docs/, and worker/index.js answers /api/... (the chat, the inbox and the assistant).
   // Nothing is built there: run "cd src && python3 build.py" first, then commit docs/ and worker/facts.js.
   "name": "botrada",
   "main": "worker/index.js",
@@ -7,6 +7,16 @@
   "workers_dev": false,
   "assets": { "directory": "./docs", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
   "ai": { "binding": "AI" },
-  // at most 8 questions a minute from one visitor
-  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } }]
+  // LIMIT: at most 8 questions a minute from one visitor to /api/chat; TALK: at most 40 messages, files or logins a minute
+  "ratelimits": [
+    { "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } },
+    { "name": "TALK", "namespace_id": "1002", "simple": { "limit": 40, "period": 60 } }
+  ],
+  // the conversations live in one Durable Object (worker/desk.js) with its own SQLite database
+  "durable_objects": { "bindings": [{ "name": "DESK", "class_name": "Desk" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Desk"] }],
+  // tells Qadir about a new message; on the free plan it reaches only the verified address of the account
+  "send_email": [{ "name": "EMAIL" }],
+  // SHA-256 of the one-time code in the link with which Qadir chooses the inbox password. A new value allows a new password once.
+  "vars": { "SETUP_HASH": "0bb5e5e3f70c89ea778733794f1644814bcba49cf4c32afc6bd12b7d86c634a5" }
 }

@@ -175,13 +175,14 @@ d_det: Details or questions
 d_ph: Your rules, your broker or exchange, and anything you want to ask
 d_save: You save {p}
 d_send: Send by email
+d_chat: Send in the chat
 d_buy: Open {p}
 d_how: How a direct order goes
 d1: <b>You write to me.</b> I reply with questions, the scope and the final price in writing.
 d2: <b>You pay by link.</b> Card or bank transfer. Custom work is half before I start and half on delivery. A ready-made bot is paid once.
 d3: <b>You get the bot.</b> Custom work comes with the full source code. A ready-made bot comes as a file licensed to your MT5 account number.
 d_two: Which one suits you?
-d_dp: 10% less. You deal with me by email and pay by card or bank transfer through a payment link.
+d_dp: 10% less. You deal with me in the chat or by email and pay by card or bank transfer through a payment link.
 d_mh: Order on a marketplace
 d_mp: List price. Fiverr holds your money until you accept the delivery, and MQL5 installs the bot in MT5 for you.
 d_note: Already in contact with me on Fiverr or Upwork? Please order there, because their rules require it.
@@ -211,22 +212,52 @@ q_w3: Your budget, and when you need it.
 q_s: Stay safe
 q_s1: I never ask for a password, or for an API key that can withdraw money.
 q_s2: Pay only after you have the scope and the price in writing.
-q_wa: Chat on WhatsApp
-q_wap: The quickest way. Write in English. I am in Pakistan (UTC+5) and answer when I am online.
-q_wab: Open WhatsApp
-q_btn: Ask a question
-c_h: Botrada assistant
-c_ai: This is an AI and it can be wrong. Qadir confirms every price himself.
-c_hi: Hello! Ask me about a bot, a price or how an order works. You can write in your own language.
-c_ph: Type your question
+q_wa: Chat with me here
+q_wap: The quickest way. Write in your own language. I am in Pakistan (UTC+5). While I am away an AI assistant answers first, and I read every message myself.
+q_wab: Open the chat
+q_btn: Chat with Qadir
+c_h: Qadir Ali
+c_hi: Hello! Tell me what your bot should do, in your own language. You can attach a file or a screenshot. I read every message myself.
+c_ph: Write a message
 c_send: Send
-c_wa: Talk to Qadir on WhatsApp
 c_more: Email and other ways
-c_wait: Writing an answer
-c_err: I cannot answer that right now. Please ask Qadir on WhatsApp or by email.
-c_slow: That was a lot of questions at once. Please wait a minute.
+c_err: Not sent. Tap here to try again.
+c_slow: That was a lot of messages at once. Please wait a few minutes.
 c_close: Close
-c_priv: Messages go to an AI service at Cloudflare. Do not write passwords or API keys.
+c_priv: An AI may answer while Qadir is away. Do not write passwords or API keys.
 c_q1: What does an MT5 bot cost?
 c_q2: Can you automate my strategy?
 c_q3: How do I pay?
+c_on: Online now
+c_off: Away. In Pakistan it is {t}
+c_att: Attach a file
+c_seen: Seen
+c_sent: Sent
+c_typ: Qadir
+c_bot: AI assistant
+c_fresh: New message from Qadir
+c_card: Qadir has your message and answers here. Leave your email so that the answer reaches you if you close this page.
+c_name: Your name
+c_mail: Your email
+c_save: Save
+c_ok: Saved. Thank you.
+c_bad: Please check the email address.
+c_bell: Notify me in this browser
+c_belled: You will get a notification when Qadir answers.
+c_big: A file can be up to 10 MB.
+c_type: This type of file cannot be sent.
+c_o: Offer from Qadir
+c_o_d: Delivery in {n} days
+c_o_h: {a} now, {b} on delivery
+c_o_a: Accept the offer
+c_o_n: No, thank you
+c_o_p: Pay {p}
+c_o_i: I have paid
+c_o_w: Qadir sends you the payment link here.
+c_o_s: You pay on {s}. Never write card details in this chat.
+c_o_c: Qadir is checking the payment.
+c_o_g: Payment received. Delivery by {d}.
+c_o_v: Your order has been delivered.
+c_o_y: Everything is right
+c_o_e: Order completed. Thank you!
+c_o_x: This offer is closed.

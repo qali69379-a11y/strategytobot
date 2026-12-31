@@ -175,13 +175,14 @@ d_det: Ayrıntılar veya sorular
 d_ph: Kurallarınız, aracı kurumunuz veya borsanız ve sormak istedikleriniz
 d_save: {p} tasarruf edersiniz
 d_send: E-posta ile gönder
+d_chat: Sohbette gönder
 d_buy: {p} sayfasını aç
 d_how: Doğrudan sipariş nasıl işler
 d1: <b>Bana yazarsınız.</b> Sorularımı, kapsamı ve kesin fiyatı yazılı olarak gönderirim.
 d2: <b>Bağlantıyla ödersiniz.</b> Kart veya banka havalesi. Özel işte yarısı başlamadan önce, yarısı teslimatta ödenir. Hazır bot bir kez ödenir.
 d3: <b>Botu alırsınız.</b> Özel iş kaynak kodunun tamamıyla gelir. Hazır bot, MT5 hesap numaranıza lisanslı bir dosya olarak gelir.
 d_two: Hangisi size uygun?
-d_dp: %10 daha ucuz. Benimle e-posta üzerinden görüşür, ödeme bağlantısıyla kart veya banka havalesiyle ödersiniz.
+d_dp: %10 daha ucuz. Benimle sohbette veya e-postayla görüşür, ödeme bağlantısıyla kart veya banka havalesiyle ödersiniz.
 d_mh: Pazar yerinden sipariş
 d_mp: Liste fiyatı. Fiverr siz teslimatı onaylayana kadar paranızı tutar, MQL5 ise botu MT5'e sizin için kurar.
 d_note: Benimle zaten Fiverr veya Upwork'te mi görüşüyorsunuz? Lütfen siparişi oradan verin, kuralları bunu gerektirir.
@@ -211,22 +212,52 @@ q_w3: Bütçenizi ve ne zaman gerektiğini.
 q_s: Güvende kalın
 q_s1: Asla şifre veya para çekme izni olan bir API anahtarı istemem.
 q_s2: Kapsamı ve fiyatı yazılı olarak almadan ödeme yapmayın.
-q_wa: WhatsApp'tan yazın
-q_wap: En hızlı yol. Türkçe yazabilirsiniz. Pakistan'dayım (UTC+5) ve çevrimiçi olduğumda yanıt veririm.
-q_wab: WhatsApp'ı aç
-q_btn: Soru sorun
-c_h: Botrada asistanı
-c_ai: Bu bir yapay zekâ, yanılabilir. Her fiyatı Qadir kendisi onaylar.
-c_hi: Merhaba! Bir bot, bir fiyat veya siparişin nasıl işlediği hakkında sorun. Kendi dilinizde yazabilirsiniz.
-c_ph: Sorunuzu yazın
+q_wa: Benimle burada yazışın
+q_wap: En hızlı yol. Türkçe yazabilirsiniz. Pakistan'dayım (UTC+5). Ben yokken önce bir yapay zeka asistanı yanıt verir, her mesajı ben de okurum.
+q_wab: Sohbeti aç
+q_btn: Qadir'e yazın
+c_h: Qadir Ali
+c_hi: Merhaba! Botunuzun ne yapması gerektiğini kendi dilinizde anlatın. Dosya veya ekran görüntüsü ekleyebilirsiniz. Her mesajı kendim okurum.
+c_ph: Mesaj yazın
 c_send: Gönder
-c_wa: WhatsApp'tan Qadir ile konuşun
 c_more: E-posta ve diğer yollar
-c_wait: Yanıt yazılıyor
-c_err: Buna şu anda yanıt veremiyorum. Lütfen Qadir'e WhatsApp'tan veya e-postayla sorun.
-c_slow: Arka arkaya çok soru geldi. Lütfen bir dakika bekleyin.
+c_err: Gönderilemedi. Yeniden denemek için buraya dokunun.
+c_slow: Bir anda çok fazla mesaj geldi. Lütfen birkaç dakika bekleyin.
 c_close: Kapat
-c_priv: Mesajlar Cloudflare'deki bir yapay zekâ hizmetine gider. Şifre veya API anahtarı yazmayın.
+c_priv: Qadir yokken bir yapay zeka yanıt verebilir. Şifre veya API anahtarı yazmayın.
 c_q1: MT5 botu ne kadar?
 c_q2: Stratejimi otomatikleştirebilir misiniz?
 c_q3: Nasıl ödeme yaparım?
+c_on: Şu an çevrimiçi
+c_off: Şu an yok. Pakistan'da saat {t}
+c_att: Dosya ekle
+c_seen: Görüldü
+c_sent: Gönderildi
+c_typ: Qadir
+c_bot: Yapay zeka asistanı
+c_fresh: Qadir'den yeni mesaj
+c_card: Mesajınız Qadir'e ulaştı, buradan yanıt verecek. Sayfayı kapatırsanız yanıtın size ulaşması için e-postanızı bırakın.
+c_name: Adınız
+c_mail: E-postanız
+c_save: Kaydet
+c_ok: Kaydedildi. Teşekkürler.
+c_bad: Lütfen e-posta adresini kontrol edin.
+c_bell: Bu tarayıcıda bildir
+c_belled: Qadir yanıt verince bildirim alırsınız.
+c_big: Bir dosya en fazla 10 MB olabilir.
+c_type: Bu dosya türü gönderilemez.
+c_o: Qadir'den teklif
+c_o_d: {n} günde teslim
+c_o_h: Şimdi {a}, teslimde {b}
+c_o_a: Teklifi kabul et
+c_o_n: Hayır, teşekkürler
+c_o_p: {p} öde
+c_o_i: Ödemeyi yaptım
+c_o_w: Qadir ödeme bağlantısını buradan gönderir.
+c_o_s: Ödemeyi {s} üzerinden yaparsınız. Kart bilgilerinizi bu sohbete asla yazmayın.
+c_o_c: Qadir ödemeyi kontrol ediyor.
+c_o_g: Ödeme alındı. Son teslim tarihi: {d}.
+c_o_v: Siparişiniz teslim edildi.
+c_o_y: Her şey tamam
+c_o_e: Sipariş tamamlandı. Teşekkürler!
+c_o_x: Bu teklif kapandı.

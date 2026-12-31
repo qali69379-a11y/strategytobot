@@ -21,6 +21,10 @@
   };
   $('f').addEventListener('submit', e => e.preventDefault());
   $('f').addEventListener('input', render);
+  $('chat').addEventListener('click', () => {
+    const o = $('item').selectedOptions[0], full = text(o) + (+o.dataset.list ? '\n\nDirect price on the site: ' + usd(+o.dataset.direct) : '');
+    if (window.BotradaChat) BotradaChat.open(full); else location.href = $('mail').href;
+  });
   $('copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText($('msg').textContent); $('said').textContent = t('b_ok', 'Copied. Paste it into an email or a Fiverr message.'); }
     catch { const r = document.createRange(); r.selectNodeContents($('msg')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('said').textContent = t('b_sel', 'Selected. Copy it, then paste it into an email or a Fiverr message.'); }

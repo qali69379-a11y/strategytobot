@@ -175,13 +175,14 @@ d_det: Detalhes ou perguntas
 d_ph: Suas regras, sua corretora e o que mais quiser perguntar
 d_save: Você economiza {p}
 d_send: Enviar por e-mail
+d_chat: Enviar pelo chat
 d_buy: Abrir {p}
 d_how: Como funciona um pedido direto
 d1: <b>Você me escreve.</b> Eu respondo com perguntas, o escopo e o preço final por escrito.
 d2: <b>Você paga por um link.</b> Cartão ou transferência. No trabalho sob medida, metade antes do início e metade na entrega. Um robô pronto é pago uma única vez.
 d3: <b>Você recebe o robô.</b> O trabalho sob medida vem com todo o código-fonte. Um robô pronto vem como arquivo licenciado para o número da sua conta MT5.
 d_two: Qual combina com você?
-d_dp: 10% a menos. Você fala comigo por e-mail e paga com cartão ou transferência por um link de pagamento.
+d_dp: 10% a menos. Você fala comigo pelo chat ou por e-mail e paga com cartão ou transferência por um link de pagamento.
 d_mh: Pedir em um marketplace
 d_mp: Preço de tabela. O Fiverr segura seu dinheiro até você aceitar a entrega, e o MQL5 instala o robô no MT5 para você.
 d_note: Já está em contato comigo no Fiverr ou Upwork? Faça o pedido por lá, pois as regras deles exigem isso.
@@ -211,22 +212,52 @@ q_w3: Seu orçamento e para quando você precisa.
 q_s: Sua segurança
 q_s1: Nunca peço senha nem chave de API que permita sacar dinheiro.
 q_s2: Pague só depois de ter o escopo e o preço por escrito.
-q_wa: Converse pelo WhatsApp
-q_wap: O jeito mais rápido. Você pode escrever em português. Estou no Paquistão (UTC+5) e respondo quando estou online.
-q_wab: Abrir o WhatsApp
-q_btn: Faça uma pergunta
-c_h: Assistente da Botrada
-c_ai: É uma IA e pode errar. O Qadir confirma cada preço pessoalmente.
-c_hi: Olá! Pergunte sobre um robô, um preço ou como funciona um pedido. Você pode escrever no seu idioma.
-c_ph: Digite sua pergunta
+q_wa: Converse comigo aqui
+q_wap: O jeito mais rápido. Escreva em português. Estou no Paquistão (UTC+5). Quando não estou, um assistente de IA responde primeiro, e eu leio todas as mensagens.
+q_wab: Abrir o chat
+q_btn: Fale com o Qadir
+c_h: Qadir Ali
+c_hi: Olá! Diga o que o seu robô deve fazer, no seu idioma. Você pode anexar um arquivo ou uma captura de tela. Eu mesmo leio todas as mensagens.
+c_ph: Escreva uma mensagem
 c_send: Enviar
-c_wa: Falar com o Qadir no WhatsApp
-c_more: E-mail e outras formas
-c_wait: Escrevendo uma resposta
-c_err: Não consigo responder a isso agora. Pergunte ao Qadir no WhatsApp ou por e-mail.
-c_slow: Foram muitas perguntas seguidas. Espere um minuto, por favor.
+c_more: E-mail e outros meios
+c_err: Não enviado. Toque aqui para tentar de novo.
+c_slow: Muitas mensagens de uma vez. Espere alguns minutos.
 c_close: Fechar
-c_priv: As mensagens vão para um serviço de IA na Cloudflare. Não escreva senhas nem chaves de API.
+c_priv: Uma IA pode responder quando o Qadir não está. Não escreva senhas nem chaves de API.
 c_q1: Quanto custa um robô para MT5?
 c_q2: Você pode automatizar minha estratégia?
 c_q3: Como eu pago?
+c_on: Online agora
+c_off: Ausente. No Paquistão são {t}
+c_att: Anexar um arquivo
+c_seen: Visto
+c_sent: Enviado
+c_typ: Qadir
+c_bot: Assistente de IA
+c_fresh: Nova mensagem do Qadir
+c_card: O Qadir recebeu sua mensagem e responde aqui. Deixe seu e-mail para a resposta chegar se você fechar esta página.
+c_name: Seu nome
+c_mail: Seu e-mail
+c_save: Salvar
+c_ok: Salvo. Obrigado.
+c_bad: Confira o endereço de e-mail.
+c_bell: Avisar neste navegador
+c_belled: Você receberá um aviso quando o Qadir responder.
+c_big: Um arquivo pode ter até 10 MB.
+c_type: Este tipo de arquivo não pode ser enviado.
+c_o: Oferta do Qadir
+c_o_d: Entrega em {n} dias
+c_o_h: {a} agora, {b} na entrega
+c_o_a: Aceitar a oferta
+c_o_n: Não, obrigado
+c_o_p: Pagar {p}
+c_o_i: Já paguei
+c_o_w: O Qadir envia o link de pagamento aqui.
+c_o_s: Você paga em {s}. Nunca escreva dados do cartão neste chat.
+c_o_c: O Qadir está conferindo o pagamento.
+c_o_g: Pagamento recebido. Entrega até {d}.
+c_o_v: Seu pedido foi entregue.
+c_o_y: Está tudo certo
+c_o_e: Pedido concluído. Obrigado!
+c_o_x: Esta oferta está encerrada.

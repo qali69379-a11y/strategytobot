@@ -175,13 +175,14 @@ d_det: Detalles o preguntas
 d_ph: Tus reglas, tu bróker o exchange, y lo que quieras preguntar
 d_save: Ahorras {p}
 d_send: Enviar por correo
+d_chat: Enviar por el chat
 d_buy: Abrir {p}
 d_how: Cómo funciona un pedido directo
 d1: <b>Me escribes.</b> Te respondo con preguntas, el alcance y el precio final por escrito.
 d2: <b>Pagas con un enlace.</b> Tarjeta o transferencia. En un trabajo a medida, la mitad antes de empezar y la mitad en la entrega. Un bot ya listo se paga una sola vez.
 d3: <b>Recibes el bot.</b> El trabajo a medida incluye todo el código fuente. Un bot ya listo llega como archivo con licencia para tu número de cuenta MT5.
 d_two: ¿Cuál te conviene?
-d_dp: 10% menos. Tratas conmigo por correo y pagas con tarjeta o transferencia mediante un enlace de pago.
+d_dp: 10% menos. Tratas conmigo por el chat o por correo y pagas con tarjeta o transferencia mediante un enlace de pago.
 d_mh: Pedir en un marketplace
 d_mp: Precio de lista. Fiverr retiene tu dinero hasta que aceptas la entrega, y MQL5 te instala el bot en MT5.
 d_note: ¿Ya estás en contacto conmigo en Fiverr o Upwork? Haz el pedido allí, porque sus normas lo exigen.
@@ -211,22 +212,52 @@ q_w3: Tu presupuesto y para cuándo lo necesitas.
 q_s: Tu seguridad
 q_s1: Nunca pido una contraseña ni una clave API que permita retirar dinero.
 q_s2: Paga solo cuando tengas por escrito el alcance y el precio.
-q_wa: Chatea por WhatsApp
-q_wap: La forma más rápida. Puedes escribir en español. Estoy en Pakistán (UTC+5) y respondo cuando estoy en línea.
-q_wab: Abrir WhatsApp
-q_btn: Haz una pregunta
-c_h: Asistente de Botrada
-c_ai: Es una IA y puede equivocarse. Qadir confirma cada precio personalmente.
-c_hi: ¡Hola! Pregúntame por un bot, un precio o cómo funciona un pedido. Puedes escribir en tu idioma.
-c_ph: Escribe tu pregunta
+q_wa: Chatea conmigo aquí
+q_wap: La forma más rápida. Escribe en español. Estoy en Pakistán (UTC+5). Cuando no estoy, primero responde un asistente de IA, y yo leo todos los mensajes.
+q_wab: Abrir el chat
+q_btn: Chatea con Qadir
+c_h: Qadir Ali
+c_hi: ¡Hola! Cuéntame qué debe hacer tu bot, en tu idioma. Puedes adjuntar un archivo o una captura. Leo todos los mensajes yo mismo.
+c_ph: Escribe un mensaje
 c_send: Enviar
-c_wa: Hablar con Qadir por WhatsApp
-c_more: Correo y otras formas
-c_wait: Escribiendo una respuesta
-c_err: Ahora no puedo responder a eso. Pregunta a Qadir por WhatsApp o por correo.
-c_slow: Han sido muchas preguntas seguidas. Espera un minuto, por favor.
+c_more: Correo y otras vías
+c_err: No se envió. Toca aquí para intentarlo de nuevo.
+c_slow: Demasiados mensajes seguidos. Espera unos minutos.
 c_close: Cerrar
-c_priv: Los mensajes van a un servicio de IA en Cloudflare. No escribas contraseñas ni claves API.
+c_priv: Una IA puede responder cuando Qadir no está. No escribas contraseñas ni claves API.
 c_q1: ¿Cuánto cuesta un bot para MT5?
 c_q2: ¿Puedes automatizar mi estrategia?
 c_q3: ¿Cómo pago?
+c_on: En línea ahora
+c_off: Ausente. En Pakistán son las {t}
+c_att: Adjuntar un archivo
+c_seen: Visto
+c_sent: Enviado
+c_typ: Qadir
+c_bot: Asistente de IA
+c_fresh: Nuevo mensaje de Qadir
+c_card: Qadir tiene tu mensaje y responde aquí. Deja tu correo para que la respuesta te llegue si cierras esta página.
+c_name: Tu nombre
+c_mail: Tu correo
+c_save: Guardar
+c_ok: Guardado. Gracias.
+c_bad: Revisa la dirección de correo.
+c_bell: Avisarme en este navegador
+c_belled: Recibirás un aviso cuando Qadir responda.
+c_big: Un archivo puede tener hasta 10 MB.
+c_type: Este tipo de archivo no se puede enviar.
+c_o: Oferta de Qadir
+c_o_d: Entrega en {n} días
+c_o_h: {a} ahora, {b} en la entrega
+c_o_a: Aceptar la oferta
+c_o_n: No, gracias
+c_o_p: Pagar {p}
+c_o_i: Ya he pagado
+c_o_w: Qadir te envía aquí el enlace de pago.
+c_o_s: Pagas en {s}. Nunca escribas datos de tarjeta en este chat.
+c_o_c: Qadir está comprobando el pago.
+c_o_g: Pago recibido. Entrega antes del {d}.
+c_o_v: Tu pedido ha sido entregado.
+c_o_y: Todo está bien
+c_o_e: Pedido completado. ¡Gracias!
+c_o_x: Esta oferta está cerrada.

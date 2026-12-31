@@ -175,13 +175,14 @@ d_det: Details oder Fragen
 d_ph: Ihre Regeln, Ihr Broker oder Ihre Börse und alles, was Sie fragen möchten
 d_save: Sie sparen {p}
 d_send: Per E-Mail senden
+d_chat: Im Chat senden
 d_buy: {p} öffnen
 d_how: So läuft eine direkte Bestellung
 d1: <b>Sie schreiben mir.</b> Ich antworte mit Fragen, dem Umfang und dem endgültigen Preis in Textform.
 d2: <b>Sie zahlen per Link.</b> Karte oder Überweisung. Bei individueller Arbeit die Hälfte vor Beginn und die Hälfte bei Lieferung. Ein fertiger Bot wird einmal bezahlt.
 d3: <b>Sie bekommen den Bot.</b> Individuelle Arbeit kommt mit vollem Quellcode. Ein fertiger Bot kommt als Datei mit Lizenz für Ihre MT5-Kontonummer.
 d_two: Was passt zu Ihnen?
-d_dp: 10 % weniger. Sie schreiben mir per E-Mail und zahlen per Karte oder Überweisung über einen Zahlungslink.
+d_dp: 10 % weniger. Sie schreiben mir im Chat oder per E-Mail und zahlen per Karte oder Überweisung über einen Zahlungslink.
 d_mh: Auf einem Marktplatz bestellen
 d_mp: Listenpreis. Fiverr hält Ihr Geld zurück, bis Sie die Lieferung annehmen, und MQL5 installiert den Bot für Sie in MT5.
 d_note: Stehen Sie schon auf Fiverr oder Upwork mit mir in Kontakt? Bitte bestellen Sie dort, denn deren Regeln verlangen das.
@@ -211,22 +212,52 @@ q_w3: Ihr Budget und bis wann Sie den Bot brauchen.
 q_s: Zu Ihrer Sicherheit
 q_s1: Ich frage nie nach einem Passwort oder nach einem API-Schlüssel, der Geld abheben kann.
 q_s2: Zahlen Sie erst, wenn Umfang und Preis schriftlich vorliegen.
-q_wa: Per WhatsApp schreiben
-q_wap: Der schnellste Weg. Sie können auf Deutsch schreiben. Ich bin in Pakistan (UTC+5) und antworte, wenn ich online bin.
-q_wab: WhatsApp öffnen
-q_btn: Frage stellen
-c_h: Botrada-Assistent
-c_ai: Das ist eine KI und sie kann sich irren. Jeden Preis bestätigt Qadir selbst.
-c_hi: Hallo! Fragen Sie nach einem Bot, einem Preis oder dem Ablauf einer Bestellung. Sie können in Ihrer Sprache schreiben.
-c_ph: Ihre Frage
+q_wa: Schreiben Sie mir hier
+q_wap: Der schnellste Weg. Sie können auf Deutsch schreiben. Ich bin in Pakistan (UTC+5). Wenn ich nicht da bin, antwortet zuerst ein KI-Assistent, und ich lese jede Nachricht selbst.
+q_wab: Chat öffnen
+q_btn: Mit Qadir chatten
+c_h: Qadir Ali
+c_hi: Hallo! Schreiben Sie in Ihrer Sprache, was Ihr Bot tun soll. Sie können eine Datei oder einen Screenshot anhängen. Ich lese jede Nachricht selbst.
+c_ph: Nachricht schreiben
 c_send: Senden
-c_wa: Mit Qadir auf WhatsApp sprechen
 c_more: E-Mail und andere Wege
-c_wait: Antwort wird geschrieben
-c_err: Das kann ich gerade nicht beantworten. Bitte fragen Sie Qadir per WhatsApp oder E-Mail.
-c_slow: Das waren viele Fragen auf einmal. Bitte warten Sie eine Minute.
+c_err: Nicht gesendet. Hier tippen, um es noch einmal zu versuchen.
+c_slow: Das waren viele Nachrichten auf einmal. Bitte warten Sie ein paar Minuten.
 c_close: Schließen
-c_priv: Die Nachrichten gehen an einen KI-Dienst bei Cloudflare. Schreiben Sie keine Passwörter oder API-Schlüssel.
+c_priv: Wenn Qadir nicht da ist, kann eine KI antworten. Schreiben Sie keine Passwörter oder API-Schlüssel.
 c_q1: Was kostet ein MT5-Bot?
 c_q2: Können Sie meine Strategie automatisieren?
 c_q3: Wie bezahle ich?
+c_on: Jetzt online
+c_off: Nicht da. In Pakistan ist es {t}
+c_att: Datei anhängen
+c_seen: Gelesen
+c_sent: Gesendet
+c_typ: Qadir
+c_bot: KI-Assistent
+c_fresh: Neue Nachricht von Qadir
+c_card: Qadir hat Ihre Nachricht und antwortet hier. Hinterlassen Sie Ihre E-Mail, damit die Antwort Sie erreicht, wenn Sie diese Seite schließen.
+c_name: Ihr Name
+c_mail: Ihre E-Mail
+c_save: Speichern
+c_ok: Gespeichert. Danke.
+c_bad: Bitte prüfen Sie die E-Mail-Adresse.
+c_bell: In diesem Browser benachrichtigen
+c_belled: Sie bekommen eine Benachrichtigung, wenn Qadir antwortet.
+c_big: Eine Datei darf höchstens 10 MB groß sein.
+c_type: Dieser Dateityp kann nicht gesendet werden.
+c_o: Angebot von Qadir
+c_o_d: Lieferung in {n} Tagen
+c_o_h: {a} jetzt, {b} bei Lieferung
+c_o_a: Angebot annehmen
+c_o_n: Nein, danke
+c_o_p: {p} zahlen
+c_o_i: Ich habe bezahlt
+c_o_w: Qadir schickt Ihnen den Zahlungslink hier.
+c_o_s: Sie zahlen auf {s}. Schreiben Sie niemals Kartendaten in diesen Chat.
+c_o_c: Qadir prüft die Zahlung.
+c_o_g: Zahlung erhalten. Lieferung bis {d}.
+c_o_v: Ihre Bestellung wurde geliefert.
+c_o_y: Alles in Ordnung
+c_o_e: Bestellung abgeschlossen. Danke!
+c_o_x: Dieses Angebot ist geschlossen.

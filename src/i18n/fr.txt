@@ -175,13 +175,14 @@ d_det: Détails ou questions
 d_ph: Vos règles, votre courtier ou plateforme, et vos questions
 d_save: Vous économisez {p}
 d_send: Envoyer par e-mail
+d_chat: Envoyer dans le chat
 d_buy: Ouvrir {p}
 d_how: Comment se passe une commande directe
 d1: <b>Vous m'écrivez.</b> Je réponds avec mes questions, le périmètre et le prix final par écrit.
 d2: <b>Vous payez par lien.</b> Carte ou virement. Pour le sur-mesure, la moitié avant le début et l'autre moitié à la livraison. Un bot prêt à l'emploi se paie une seule fois.
 d3: <b>Vous recevez le bot.</b> Le sur-mesure comprend tout le code source. Un bot prêt à l'emploi est un fichier sous licence pour votre numéro de compte MT5.
 d_two: Laquelle vous convient ?
-d_dp: 10 % de moins. Vous traitez avec moi par e-mail et payez par carte ou virement grâce à un lien de paiement.
+d_dp: 10 % de moins. Vous traitez avec moi dans le chat ou par e-mail et payez par carte ou virement grâce à un lien de paiement.
 d_mh: Commander sur une place de marché
 d_mp: Prix affiché. Fiverr garde votre argent jusqu'à ce que vous acceptiez la livraison, et MQL5 installe le bot dans MT5 pour vous.
 d_note: Déjà en contact avec moi sur Fiverr ou Upwork ? Commandez là-bas, car leurs règles l'exigent.
@@ -211,22 +212,52 @@ q_w3: Votre budget et la date souhaitée.
 q_s: Restez prudent
 q_s1: Je ne demande jamais de mot de passe, ni de clé API permettant de retirer de l'argent.
 q_s2: Ne payez qu'après avoir reçu par écrit le contenu et le prix.
-q_wa: Discuter sur WhatsApp
-q_wap: Le plus rapide. Vous pouvez écrire en français. Je suis au Pakistan (UTC+5) et je réponds quand je suis en ligne.
-q_wab: Ouvrir WhatsApp
-q_btn: Poser une question
-c_h: Assistant Botrada
-c_ai: C'est une IA et elle peut se tromper. Qadir confirme chaque prix lui-même.
-c_hi: Bonjour ! Posez une question sur un bot, un prix ou une commande. Vous pouvez écrire dans votre langue.
-c_ph: Écrivez votre question
+q_wa: Discutez avec moi ici
+q_wap: Le plus rapide. Écrivez en français. Je suis au Pakistan (UTC+5). Quand je ne suis pas là, un assistant IA répond d'abord, et je lis moi-même tous les messages.
+q_wab: Ouvrir le chat
+q_btn: Discuter avec Qadir
+c_h: Qadir Ali
+c_hi: Bonjour ! Dites-moi ce que votre bot doit faire, dans votre langue. Vous pouvez joindre un fichier ou une capture d'écran. Je lis moi-même tous les messages.
+c_ph: Écrivez un message
 c_send: Envoyer
-c_wa: Parler à Qadir sur WhatsApp
 c_more: E-mail et autres moyens
-c_wait: Réponse en cours
-c_err: Je ne peux pas répondre à cela pour le moment. Demandez à Qadir sur WhatsApp ou par e-mail.
-c_slow: Beaucoup de questions à la suite. Attendez une minute, merci.
+c_err: Non envoyé. Touchez ici pour réessayer.
+c_slow: Trop de messages d'un coup. Attendez quelques minutes.
 c_close: Fermer
-c_priv: Les messages passent par un service d'IA chez Cloudflare. N'écrivez ni mot de passe ni clé API.
+c_priv: Une IA peut répondre quand Qadir est absent. N'écrivez ni mots de passe ni clés API.
 c_q1: Combien coûte un bot MT5 ?
 c_q2: Pouvez-vous automatiser ma stratégie ?
 c_q3: Comment payer ?
+c_on: En ligne
+c_off: Absent. Au Pakistan, il est {t}
+c_att: Joindre un fichier
+c_seen: Vu
+c_sent: Envoyé
+c_typ: Qadir
+c_bot: Assistant IA
+c_fresh: Nouveau message de Qadir
+c_card: Qadir a votre message et répond ici. Laissez votre e-mail pour recevoir la réponse si vous fermez cette page.
+c_name: Votre nom
+c_mail: Votre e-mail
+c_save: Enregistrer
+c_ok: Enregistré. Merci.
+c_bad: Vérifiez l'adresse e-mail.
+c_bell: Me prévenir dans ce navigateur
+c_belled: Vous recevrez une notification quand Qadir répondra.
+c_big: Un fichier peut faire jusqu'à 10 Mo.
+c_type: Ce type de fichier ne peut pas être envoyé.
+c_o: Offre de Qadir
+c_o_d: Livraison en {n} jours
+c_o_h: {a} maintenant, {b} à la livraison
+c_o_a: Accepter l'offre
+c_o_n: Non, merci
+c_o_p: Payer {p}
+c_o_i: J'ai payé
+c_o_w: Qadir vous envoie ici le lien de paiement.
+c_o_s: Vous payez sur {s}. N'écrivez jamais vos données de carte dans ce chat.
+c_o_c: Qadir vérifie le paiement.
+c_o_g: Paiement reçu. Livraison avant le {d}.
+c_o_v: Votre commande a été livrée.
+c_o_y: Tout est correct
+c_o_e: Commande terminée. Merci !
+c_o_x: Cette offre est fermée.
