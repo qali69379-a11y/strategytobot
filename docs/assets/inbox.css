@@ -61,3 +61,7 @@
 .offer h2,.offer p,.offer label{margin:0}
 .offer textarea{min-height:100px;white-space:pre-wrap;font:16px/1.4 Inter,system-ui,sans-serif}
 @media(min-width:860px){.side,.one .side{display:flex;flex:0 0 340px;border-inline-end:1px solid var(--line)}.main{display:flex}.back{display:none}}
+.orig{margin-top:7px;padding-top:7px;border-top:1px solid rgba(128,140,180,.45);font-size:13.5px;line-height:1.45;opacity:.85}
+.orig span{display:block;font-size:12px;font-weight:600}
+.msg.wide textarea{min-height:110px;margin:8px 0;white-space:pre-wrap;font:16px/1.4 Inter,system-ui,sans-serif}
+.msg.user.ai.wide{padding:12px;background:var(--zone)}

@@ -261,3 +261,4 @@ c_o_v: Tu pedido ha sido entregado.
 c_o_y: Todo está bien
 c_o_e: Pedido completado. ¡Gracias!
 c_o_x: Esta oferta está cerrada.
+c_tr: Traducido por IA

@@ -261,3 +261,4 @@ c_o_v: Votre commande a été livrée.
 c_o_y: Tout est correct
 c_o_e: Commande terminée. Merci !
 c_o_x: Cette offre est fermée.
+c_tr: Traduit par IA

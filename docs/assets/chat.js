@@ -71,7 +71,7 @@
     if (m.x) { const t = el('div'); t.dir = 'auto'; put(t, m.x); n.appendChild(t); }
     if (m.f) n.appendChild(m.f.id ? fileView(m.f) : el('div', '', m.f.name));
     if (m.o) { const d = offerView(m.o); offers.set(m.o.id, d); n.appendChild(d); n.classList.add('wide'); }
-    n.appendChild(el('time', '', clock(m.t)));
+    n.appendChild(el('time', '', clock(m.t))); if (m.z) n.appendChild(el('span', 'tick', T.tr));
     return n;
   }
   function draw(m) {
@@ -86,7 +86,7 @@
   }
   function ticks() {   // "Seen" or "Sent" under the visitor's last message
     let last = 0; nodes.forEach((n, i) => { if (typeof i === 'number' && n.classList.contains('user')) last = Math.max(last, i); });
-    list.querySelectorAll('.tick').forEach(t => t.remove());
+    list.querySelectorAll('.user .tick').forEach(t => t.remove());
     if (last && nodes.get(last)) nodes.get(last).querySelector('time').after(el('span', 'tick', last <= seenBy ? T.seen : T.sent));
   }
   function tell(text, retry) { const n = el('div', 'msg assistant fail', text); if (retry) { n.tabIndex = 0; n.setAttribute('role', 'button'); n.onclick = () => { n.remove(); retry(); }; } list.insertBefore(n, tail); down(); return n; }

@@ -12,7 +12,7 @@
   const when = t => new Date(t).toDateString() === new Date().toDateString() ? clock(t) : day(t);
   const land = c => { if (!c || !/^[A-Z]{2}$/.test(c) || c === 'XX') return ''; try { return String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0))) + ' ' + new Intl.DisplayNames(['en'], { type: 'region' }).of(c); } catch { return c; } };
   const title = c => c.name || 'Visitor ' + c.n;
-  const WHY = { login: 'Pehle login karo.', wrong: 'Password ghalat hai.', slow: 'Bohat baar koshish ho gayi. 15 minute baad dobara karo.', code: 'Ye link purana hai ya ek baar istemal ho chuka hai.', short: 'Password kam se kam 10 harf ka rakho.', email: 'Email theek nahi likhi.', big: 'File 10 MB se bari hai.', full: 'Jagah bhar gayi. Purani chat delete karo.', type: 'Is qism ki file nahi ja sakti.', none: 'Ye chat ab maujood nahi.', state: 'Offer ki halat badal chuki hai. Chat dobara kholo.', link: 'Payment link sirf Contra, Payoneer, Fiverr, Upwork ya MQL5 ka ho sakta hai, https ke saath.', offer: 'Kaam ka naam, qeemat ($5 se zyada) aur din likho.', push: 'Ye browser khabar nahi le sakta.' };
+  const WHY = { login: 'Pehle login karo.', wrong: 'Password ghalat hai.', slow: 'Bohat baar koshish ho gayi. 15 minute baad dobara karo.', code: 'Ye link purana hai ya ek baar istemal ho chuka hai.', short: 'Password kam se kam 10 harf ka rakho.', email: 'Email theek nahi likhi.', big: 'File 10 MB se bari hai.', full: 'Jagah bhar gayi. Purani chat delete karo.', type: 'Is qism ki file nahi ja sakti.', none: 'Ye chat ab maujood nahi.', state: 'Offer ki halat badal chuki hai. Chat dobara kholo.', link: 'Payment link sirf Contra, Payoneer, Fiverr, Upwork ya MQL5 ka ho sakta hai, https ke saath.', offer: 'Kaam ka naam, qeemat ($5 se zyada) aur din likho.', push: 'Ye browser khabar nahi le sakta.', words: 'Tarjuma abhi nahi ho saka. Thori der baad dobara bhejo, ya "Tarjuma" band kar ke English mein likho.', number: 'Tarjume mein koi number badal raha tha, is liye offer nahi bheja. Number hindson mein likho (5000, na ke 5 hazar) aur dobara bhejo.' };
   const why = e => WHY[e.message] || 'Net ka masla. Dobara karo.';
 
   function call(path, body, raw) {
@@ -60,6 +60,7 @@
       if (d.conv) { convs.set(d.conv.id, d.conv); rows(); if (d.conv.id === current) head(); }
       const c = d.c && convs.get(d.c);
       if (d.m) { if (d.m.w === 'v') beep(); if (d.conv && d.conv.id === current && log) { if (d.m.w !== 'q') typing(false); draw(d.m); seen(); } }
+      if (d.i && d.conv && d.conv.id === current && log) reword(d.i, d.u);
       if (d.o && log) { drawOffer(d.o); if (d.conv && d.conv.snipw === 'o' && d.conv.unread) beep(); seen(); }
       if (c && 'here' in d) { c.here = d.here; rows(); if (d.c === current) head(); }
       if (c && 'unread' in d) { c.unread = d.unread; rows(); }
@@ -109,7 +110,7 @@
     if (nodes.has(m.i)) return;
     const n = el('div', 'msg ' + ({ v: 'assistant', q: 'user', a: 'user ai' })[m.w]);
     if (m.w === 'a') n.appendChild(el('span', 'by', 'AI ne jawab diya'));
-    if (m.x) { const t = el('div'); t.dir = 'auto'; put(t, m.x); n.appendChild(t); }
+    if (m.x || m.u) { const t = el('div', 'txt'); n.appendChild(t); n.sent = m.x; speak(n, m.w, m.x, m.u); }
     if (m.f) {
       const a = el('a', m.f.type ? 'pic' : 'doc'); a.target = '_blank'; a.rel = 'noopener';
       if (m.f.id) a.href = API + '/file/' + m.f.id;
@@ -125,6 +126,12 @@
     nodes.set(m.i, n); ticks(); down();
     return n;
   }
+  // Roman Urdu on top, and small under it what the customer wrote or received
+  function speak(n, w, x, u) {
+    const t = n.querySelector('.txt'); n.w = w; t.replaceChildren(); const a = el('div'); a.dir = 'auto'; put(a, u || x); t.appendChild(a);
+    if (u && x) { const o = el('div', 'orig'), b = el('div'); b.dir = 'auto'; put(b, x); o.append(el('span', '', w === 'v' ? 'Asal message' : 'Customer ko ye gaya'), b); t.appendChild(o); }
+  }
+  function reword(i, u) { const n = nodes.get(i); if (n && u && n.querySelector('.txt')) { speak(n, n.w, n.sent, u); down(); } }
   function ticks() {
     let last = 0; nodes.forEach((n, i) => { if (typeof i === 'number' && n.classList.contains('user')) last = Math.max(last, i); });
     log.querySelectorAll('.tick').forEach(t => t.remove());
@@ -167,14 +174,14 @@
     h.replaceChildren(back, t, btn('\u22ee', 'ico', () => { more.hidden = !more.hidden; })); h.lastChild.setAttribute('aria-label', 'Mazeed');
     const more = main.querySelector('.more'), was = more.hidden; more.replaceChildren(); more.hidden = was;
     const set = d => call('/conv', Object.assign({ c: c.id }, d)).then(r => { convs.set(c.id, r.conv); rows(); head(); }).catch(e => note(why(e)));
-    more.append(el('p', 'small', ['Page: ' + (c.page || '/'), 'Zuban: ' + (c.lang || ''), 'Pehla message: ' + day(c.created) + ' ' + clock(c.created), c.email ? 'Email: ' + c.email : 'Email nahi di', c.bell ? 'Us ke browser mein khabar on hai' : ''].filter(Boolean).join('\n')));
+    more.append(el('p', 'small', ['Page: ' + (c.page || '/'), 'Zuban: ' + (c.tongue || c.lang || ''), 'Pehla message: ' + day(c.created) + ' ' + clock(c.created), c.email ? 'Email: ' + c.email : 'Email nahi di', c.bell ? 'Us ke browser mein khabar on hai' : ''].filter(Boolean).join('\n')));
     const acts = el('div', 'acts'); more.appendChild(acts);
     acts.append(btn(c.ai ? 'Is chat mein AI band karo' : 'Is chat mein AI chalao', 'btn alt', () => set({ ai: !c.ai })), btn(c.blocked ? 'Block hatao' : 'Block karo', 'btn alt', () => set({ blocked: !c.blocked })));
     acts.append(btn('Chat delete karo', 'btn alt red', b => { if (b.dataset.sure) call('/conv', { c: c.id, erase: true }).then(() => { convs.delete(c.id); location.hash = ''; rows(); }).catch(e => note(why(e))); else { b.dataset.sure = 1; b.textContent = 'Pakka? Wapas nahi aayegi'; } }));
     const away = main.querySelector('.away'); away.replaceChildren(); away.hidden = c.here || !c.email;
     if (!away.hidden) {
-      const mine = [...nodes.entries()].filter(([i, n]) => typeof i === 'number' && n.classList.contains('user') && !n.classList.contains('ai')).pop(), said = mine ? mine[1].querySelector('div') : null;
-      const a = el('a', '', 'Customer chat par nahi. Yehi jawab email se bhi bhejo'); a.href = 'mailto:' + encodeURIComponent(c.email).replace('%40', '@') + '?subject=' + encodeURIComponent('Your question on Botrada') + '&body=' + encodeURIComponent((said ? said.textContent + '\n\n' : '') + 'You can answer here: https://www.botrada.com/contact#chat\n\nQadir Ali\nwww.botrada.com');
+      const mine = [...nodes.entries()].filter(([i, n]) => typeof i === 'number' && n.classList.contains('user') && !n.classList.contains('ai')).pop(), said = mine ? mine[1].sent : '';
+      const a = el('a', '', 'Customer chat par nahi. Yehi jawab email se bhi bhejo'); a.href = 'mailto:' + encodeURIComponent(c.email).replace('%40', '@') + '?subject=' + encodeURIComponent('Your question on Botrada') + '&body=' + encodeURIComponent((said ? said + '\n\n' : '') + 'You can answer here: https://www.botrada.com/contact#chat\n\nQadir Ali\nwww.botrada.com');
       away.appendChild(a); if (!mine) away.hidden = true;
     }
   }
@@ -187,7 +194,8 @@
     const f = el('form', 'say'), pick = el('input'), s = el('button', 'btn', 'Bhejo'); s.type = 'submit'; pick.type = 'file'; pick.hidden = true;
     box = el('textarea'); box.rows = 1; box.maxLength = 4000; box.placeholder = 'Jawab likho'; box.setAttribute('aria-label', 'Jawab likho'); box.dir = 'auto';
     const grow = () => { box.style.height = 'auto'; box.style.height = Math.min(box.scrollHeight + 3, 150) + 'px'; };
-    const tools = el('div', 'tools'); tools.append(btn('File', 'chip', () => pick.click()), btn('Tayyar jawab', 'chip', () => { quick.hidden = !quick.hidden; }), btn('Offer bhejo', 'chip', () => offer(id)));
+    const tools = el('div', 'tools'); tools.append(btn('File', 'chip', () => pick.click()), btn('Tayyar jawab', 'chip', () => { quick.hidden = !quick.hidden; }), btn('Offer bhejo', 'chip', () => offer(id)), btn(settings.tr ? 'Tarjuma: on' : 'Tarjuma: band', 'chip', b => call('/set', { tr: !settings.tr }).then(() => { settings.tr = !settings.tr; b.textContent = settings.tr ? 'Tarjuma: on' : 'Tarjuma: band'; hint(); }).catch(e => note(why(e)))));
+    const hint = () => { box.placeholder = settings.tr ? 'Roman Urdu mein likho' : 'Jawab likho'; }; hint();
     pick.onchange = () => { file(id, pick.files[0]); pick.value = ''; };
     f.append(pick, box, s); main.append(quick, tools, f);
     const go = () => { const v = box.value.trim(); if (!v) return; box.value = ''; grow(); text(id, v); };
@@ -200,7 +208,20 @@
   }
   function pending(k, m) { draw(Object.assign({ i: k, w: 'q', t: Date.now() }, m)).classList.add('going'); }
   function failed(k, e, value) { const n = nodes.get(k); if (n) n.remove(); nodes.delete(k); note(why(e)); if (value && !box.value) box.value = value; }
-  function text(id, value) { const k = rnd(); pending(k, { x: value }); call('/send', { c: id, text: value, k }).then(d => { if (current === id) { draw(d.m); head(); } }).catch(e => failed(k, e, value)); }
+  function text(id, value, ready) {
+    const k = rnd(); pending(k, { x: value });
+    call('/send', ready ? { c: id, text: ready, mine: value, raw: true, k } : { c: id, text: value, k }).then(d => {
+      if (current !== id) return;
+      if (d.check) { const n = nodes.get(k); if (n) n.remove(); nodes.delete(k); return check(id, value, d.check); }
+      draw(d.m); head();
+    }).catch(e => failed(k, e, value));
+  }
+  // a number looks different after the translation: Qadir decides
+  function check(id, value, ready) {
+    const n = el('div', 'msg user ai wide'), a = el('textarea'), acts = el('div', 'acts'); a.value = ready; a.rows = 4; a.dir = 'auto'; a.setAttribute('aria-label', 'Tarjuma');
+    acts.append(btn('Ye theek hai, bhejo', 'btn', () => { const v = a.value.trim(); n.remove(); if (v) text(id, value, v); }), btn('Dobara likhta hun', 'btn alt', () => { n.remove(); if (!box.value) box.value = value; }));
+    n.append(el('span', 'warn', 'Abhi nahi bheja. Tarjume mein number ya qeemat badli hui lag rahi hai, dekh lo:'), a, acts); log.insertBefore(n, dots); down();
+  }
   function file(id, f) { if (!f) return; if (f.size > MAX) return note(WHY.big); const k = rnd(); pending(k, { f: { name: f.name + ' ja rahi hai' } }); call('/file?' + new URLSearchParams({ c: id, n: f.name, k }), f, true).then(d => { if (current === id) draw(d.m); }).catch(e => failed(k, e)); }
 
   function offer(id) {

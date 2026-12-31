@@ -4,9 +4,9 @@
 //   /api/chat       one question to the assistant without storing anything; tools/guard.py tests the assistant with it
 import { FACTS } from './facts.js';
 import { Desk, MAX_FILE } from './desk.js';
+import { MODELS } from './words.js';
 export { Desk };
 
-const MODELS = ['@cf/google/gemma-4-26b-a4b-it', '@cf/zai-org/glm-4.7-flash'];   // both are on the Workers Free plan
 const MAX_USER = 600, MAX_TURNS = 8;
 
 const RULES = `You are the AI assistant on botrada.com, the site of Qadir Ali, who builds trading bots for MT5 and crypto exchanges. You answer visitors' questions about his bots, prices, free tools and how an order goes.

@@ -261,3 +261,4 @@ c_o_v: Pesanan Anda sudah dikirim.
 c_o_y: Semuanya sudah benar
 c_o_e: Pesanan selesai. Terima kasih!
 c_o_x: Penawaran ini sudah ditutup.
+c_tr: Diterjemahkan oleh AI

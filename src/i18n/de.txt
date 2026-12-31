@@ -261,3 +261,4 @@ c_o_v: Ihre Bestellung wurde geliefert.
 c_o_y: Alles in Ordnung
 c_o_e: Bestellung abgeschlossen. Danke!
 c_o_x: Dieses Angebot ist geschlossen.
+c_tr: Von KI übersetzt

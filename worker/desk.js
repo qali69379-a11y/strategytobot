@@ -1,6 +1,7 @@
 // The chat between visitors and Qadir. One Durable Object holds every conversation, file and connection.
 import { DurableObject } from 'cloudflare:workers';
 import { allowed, b64, newKeys, push } from './push.js';
+import { once, tongueOf, translate } from './words.js';
 
 const MIN = 6e4, DAY = 864e5, MB = 1048576;
 export const MAX_FILE = 10 * MB;
@@ -69,6 +70,8 @@ export class Desk extends DurableObject {
       CREATE TABLE IF NOT EXISTS sess(h TEXT PRIMARY KEY, until INTEGER);
       CREATE TABLE IF NOT EXISTS push(endpoint TEXT PRIMARY KEY, conv TEXT, p256dh TEXT, auth TEXT);
       CREATE TABLE IF NOT EXISTS gate(k TEXT PRIMARY KEY, n INTEGER, until INTEGER);`);
+    // msg.tr: what Qadir reads in Roman Urdu (NULL = not translated yet, '' = not needed); conv.tongue: the language the customer writes
+    for (const add of ['msg ADD COLUMN tr TEXT', "conv ADD COLUMN tongue TEXT DEFAULT ''"]) try { this.sql.exec('ALTER TABLE ' + add); } catch {}
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     ctx.blockConcurrencyWhile(async () => { if (await ctx.storage.getAlarm() === null) await ctx.storage.setAlarm(Date.now() + DAY); });
   }
@@ -161,29 +164,56 @@ export class Desk extends DurableObject {
   // ---- messages ----
   shape(m) {
     const f = m.file ? JSON.parse(m.file) : undefined;
-    return { i: m.id, w: m.who, x: m.text, f: f && !f.o ? f : undefined, o: f && f.o ? this.deal(f.o) : undefined, t: m.t, k: m.k || undefined };
+    return { i: m.id, w: m.who, x: m.text, f: f && !f.o ? f : undefined, o: f && f.o ? this.deal(f.o) : undefined, t: m.t, k: m.k || undefined, z: m.who === 'q' && m.tr ? 1 : undefined };
   }
+  inner(m) { return { ...this.shape(m), u: m.tr || undefined }; }   // with the Roman Urdu text; only for Qadir
   deal(id) { const o = this.row('SELECT * FROM offer WHERE id=?', id); if (o) { delete o.conv; delete o.t; } return o; }
-  list(id) { return this.rows('SELECT * FROM msg WHERE conv=? ORDER BY id DESC LIMIT 400', id).reverse().map(m => this.shape(m)); }
+  list(id, own) { return this.rows('SELECT * FROM msg WHERE conv=? ORDER BY id DESC LIMIT 400', id).reverse().map(m => own ? this.inner(m) : this.shape(m)); }
   brief(c) {
-    return { id: c.id, n: c.n, name: c.name, email: c.email, lang: c.lang, country: c.country, tz: c.tz, page: c.page, created: c.created, last: c.last, snip: c.snip, snipw: c.snipw, unread: c.unread,
+    return { id: c.id, n: c.n, name: c.name, email: c.email, lang: c.lang, tongue: c.tongue, country: c.country, tz: c.tz, page: c.page, created: c.created, last: c.last, snip: c.snip, snipw: c.snipw, unread: c.unread,
       seen: c.seenv, blocked: c.blocked, ai: c.ai, here: this.here('c:' + c.id, DAY), bell: !!this.row('SELECT 1 y FROM push WHERE conv=? LIMIT 1', c.id) };
   }
   // the same message sent twice over a bad connection is stored once
   twice(id, k) { return k && this.rows('SELECT * FROM msg WHERE conv=? ORDER BY id DESC LIMIT 20', id).find(m => m.k === k); }
-  save(c, who, text, file, k) {
+  save(c, who, text, file, k, mine) {
     const old = this.twice(c.id, k);
     if (old) return { m: this.shape(old), old: true };
-    const t = Date.now(), snip = (file && file.title || text || (file ? file.name : '')).slice(0, 120);
-    const id = this.sql.exec('INSERT INTO msg(conv,who,text,file,k,t) VALUES (?,?,?,?,?,?) RETURNING id', c.id, who, text, file ? JSON.stringify(file) : null, k || null, t).one().id;
+    const t = Date.now(), tr = who === 'q' ? mine || '' : text ? null : '', snip = (mine || file && file.title || text || (file ? file.name : '')).slice(0, 120);
+    const id = this.sql.exec('INSERT INTO msg(conv,who,text,file,k,t,tr) VALUES (?,?,?,?,?,?,?) RETURNING id', c.id, who, text, file ? JSON.stringify(file) : null, k || null, t, tr).one().id;
     this.sql.exec('UPDATE conv SET last=?, snip=?, snipw=?, unread=CASE ? WHEN \'v\' THEN unread+1 WHEN \'q\' THEN 0 ELSE unread END WHERE id=?', t, snip, who, who, c.id);
     if (who === 'q') this.sql.exec('UPDATE conv SET seenq=? WHERE id=?', id, c.id);
     if (who === 'v') this.sql.exec('UPDATE conv SET seenv=? WHERE id=?', id, c.id);
-    const m = this.shape({ id, who, text, file: file && JSON.stringify(file), t, k });
+    const row = { id, who, text, file: file && JSON.stringify(file), t, k, tr }, m = this.shape(row);
     this.tell('c:' + c.id, { m });
-    this.tell('desk', { m, conv: this.brief(this.row('SELECT * FROM conv WHERE id=?', c.id)) });
+    this.tell('desk', { m: this.inner(row), conv: this.brief(this.row('SELECT * FROM conv WHERE id=?', c.id)) });
     return { m };
   }
+  // ---- translation ----
+  // a message of the customer or the assistant, in Roman Urdu for Qadir; gives back the text he should read
+  async explain(cid, id, text) {
+    if (this.kv('tr') === '0' || !text) return text;
+    const r = await translate(this.env, text, 'Roman Urdu', this.before(cid, id));
+    const c = this.row('SELECT * FROM conv WHERE id=?', cid);
+    if (!r || !c) return text;
+    const own = /urdu|hindi/i.test(r.from) && !/[\u0600-\u06ff\u0900-\u097f]/.test(text) || r.text.trim() === text.trim(), who = this.row('SELECT who FROM msg WHERE id=?', id)?.who;
+    this.sql.exec('UPDATE msg SET tr=? WHERE id=?', own ? '' : r.text, id);
+    if (who === 'v' && (!c.tongue || text.trim().split(/\s+/).length > 2)) this.sql.exec('UPDATE conv SET tongue=? WHERE id=?', /^[\p{L} ()-]{2,40}$/u.test(r.from) ? r.from : c.tongue, cid);
+    if (!own && this.row('SELECT max(id) m FROM msg WHERE conv=?', cid).m === id) this.sql.exec('UPDATE conv SET snip=? WHERE id=?', r.text.slice(0, 120), cid);
+    this.tell('desk', { i: id, u: own ? undefined : r.text, conv: this.brief(this.row('SELECT * FROM conv WHERE id=?', cid)) });
+    return own ? text : r.text;
+  }
+  before(cid, id) {
+    return this.rows("SELECT who, text FROM msg WHERE conv=? AND id<? AND text<>'' ORDER BY id DESC LIMIT 4", cid, id).reverse().map(m => ({ v: 'Customer: ', q: 'Qadir: ', a: 'Assistant: ' })[m.who] + m.text.replace(/\s+/g, ' ').slice(0, 200)).join('\n');
+  }
+  // Qadir's words in the customer's language
+  async words(c, text) {
+    const to = c.tongue || tongueOf(c.lang);
+    if (this.kv('tr') === '0' || /^roman urdu$/i.test(to)) return { text, sure: true };
+    const r = await translate(this.env, text, to, this.before(c.id, Number.MAX_SAFE_INTEGER));
+    if (!r) throw new Bad('words', 503);
+    return { text: r.text.slice(0, MAX_TEXT), sure: r.sure };
+  }
+
   // one step of an offer; both sides see the card change at once
   step(role, c, b) {
     const o = this.row('SELECT * FROM offer WHERE id=? AND conv=?', line(b.id, 40), c.id);
@@ -288,7 +318,7 @@ export class Desk extends DurableObject {
       this.gate('m:' + c.id, 40, 10 * MIN);
       if (action === 'file') this.gate('f:' + c.id, 15, 60 * MIN);
       const { m } = this.save(c, 'v', text, action === 'file' ? await this.store(c, request, url) : null, k);
-      this.ctx.waitUntil(this.notify(c, m.x || 'File: ' + m.f.name));
+      this.ctx.waitUntil(this.explain(c.id, m.i, m.x).then(own => this.notify(c, own || 'File: ' + m.f.name)));
       return json({ m, online: this.online(), ai: action === 'send' && this.wantsAi(c) }, 200, headers);
     }
     if (!c) throw new Bad('none', 404);
@@ -327,7 +357,9 @@ export class Desk extends DurableObject {
   async assistant(token, text) {
     const c = await this.visitor(token);
     if (!c || !this.wantsAi(c)) return null;      // Qadir has come online in the meantime
-    return this.save(c, 'a', text, null, '').m;
+    const { m } = this.save(c, 'a', text, null, '');
+    this.ctx.waitUntil(this.explain(c.id, m.i, m.x));
+    return m;
   }
 
   // ---- Qadir's side: /api/inbox/... ----
@@ -364,17 +396,18 @@ export class Desk extends DurableObject {
       if (action === 'c') {
         const c = this.row('SELECT * FROM conv WHERE id=?', id);
         if (!c) throw new Bad('none', 404);
-        return json({ conv: this.brief(c), list: this.list(c.id) });
+        if (this.kv('tr') !== '0') this.ctx.waitUntil((async () => { for (const m of this.rows("SELECT id, text FROM msg WHERE conv=? AND tr IS NULL AND who<>'q' ORDER BY id DESC LIMIT 8", c.id)) await this.explain(c.id, m.id, m.text); })());
+        return json({ conv: this.brief(c), list: this.list(c.id, true) });
       }
       if (action) throw new Bad('none', 404);
-      return json({ list: this.rows('SELECT * FROM conv ORDER BY last DESC LIMIT 150').map(c => this.brief(c)), key: (await this.keys()).pub, ai: this.kv('ai') !== '0', mail: this.kv('mail') || '', bells: this.rows('SELECT 1 FROM push WHERE conv IS NULL').length,
+      return json({ list: this.rows('SELECT * FROM conv ORDER BY last DESC LIMIT 150').map(c => this.brief(c)), key: (await this.keys()).pub, ai: this.kv('ai') !== '0', tr: this.kv('tr') !== '0', mail: this.kv('mail') || '', bells: this.rows('SELECT 1 FROM push WHERE conv IS NULL').length,
         used: this.row('SELECT sum(bytes) s FROM conv')?.s || 0 });
     }
     if (action === 'file') {
       const c = this.row('SELECT * FROM conv WHERE id=?', url.searchParams.get('c') || '');
       if (!c) throw new Bad('none', 404);
       const k = line(url.searchParams.get('k'), 24), old = this.twice(c.id, k);
-      return json({ m: old ? this.shape(old) : this.answered(c, '', await this.store(c, request, url), k) });
+      return json({ m: old ? this.inner(old) : this.answered(c, '', await this.store(c, request, url), k) });
     }
     const b = await request.json();
     if (action === 'logout') {
@@ -384,10 +417,12 @@ export class Desk extends DurableObject {
     }
     if (action === 'set') {
       if (typeof b.ai === 'boolean') this.put('ai', b.ai ? '1' : '0');
+      if (typeof b.tr === 'boolean') this.put('tr', b.tr ? '1' : '0');
       if (typeof b.mail === 'string') { if (b.mail.trim() && !mail(b.mail)) throw new Bad('email'); this.put('mail', mail(b.mail)); }
       return json({ ok: 1 });
     }
     if (action === 'push') { this.subscribe(b, null); return json({ ok: 1 }); }
+    if (action === 'try') { const t0 = Date.now(); try { return json({ ...await once(this.env, line(b.model, 80), block(b.text), line(b.to, 40) || 'English'), ms: Date.now() - t0 }); } catch (e) { return json({ error: String(e && e.message).slice(0, 200), ms: Date.now() - t0 }); } }
     if (action === 'test') {
       const bells = await this.ring(this.rows('SELECT * FROM push WHERE conv IS NULL'), { t: 'Botrada inbox', b: 'Khabar sahi aa rahi hai.', u: '/inbox', g: 'test' });
       return json({ bells, mail: await this.letter('Botrada chat: test', 'Email ki khabar sahi aa rahi hai.\n\nInbox: https://www.botrada.com/inbox') });
@@ -397,7 +432,12 @@ export class Desk extends DurableObject {
     if (action === 'send') {
       const text = block(b.text);
       if (!text) throw new Bad('empty');
-      return json({ m: this.answered(c, text, null, line(b.k, 24)) });
+      const k = line(b.k, 24), old = this.twice(c.id, k);
+      if (old) return json({ m: this.inner(old) });
+      if (b.raw === true) return json({ m: this.answered(c, text, null, k, block(b.mine)) });   // seen and approved by Qadir
+      const r = await this.words(c, text);
+      if (!r.sure) return json({ check: r.text });     // a number changed: Qadir looks at it first
+      return json({ m: this.answered(c, r.text, null, k, r.text === text ? '' : text) });
     }
     if (action === 'offer') {
       if (b.id) {
@@ -410,11 +450,13 @@ export class Desk extends DurableObject {
         return json({ o: this.changed(c, o.id, false) });
       }
       const title = line(b.title, 120), price = Math.round(Number(b.price) * 100), days = Math.round(Number(b.days)), k = line(b.k, 24), old = this.twice(c.id, k);
-      if (old) return json({ m: this.shape(old) });
+      if (old) return json({ m: this.inner(old) });
       if (!title || !(price >= 500 && price <= 2000000) || !(days >= 1 && days <= 365)) throw new Bad('offer');
-      const link = payLink(b.link), id = random(12);
-      this.sql.exec('INSERT INTO offer VALUES (?,?,?,?,?,?,?,?,?,?,?)', id, c.id, title, price, days, b.half === true ? 1 : 0, link, '', 'sent', 0, Date.now());
-      return json({ m: this.answered(c, block(b.text), { o: id, title: 'Offer: ' + title }, k) });
+      const link = payLink(b.link), id = random(12), text = block(b.text), t = await this.words(c, title), x = text ? await this.words(c, text) : { text, sure: true };
+      if (!t.sure || !x.sure) throw new Bad('number');
+      const mine = t.text === title && x.text === text ? '' : title + (text ? '\n' + text : ''), name = line(t.text, 160);
+      this.sql.exec('INSERT INTO offer VALUES (?,?,?,?,?,?,?,?,?,?,?)', id, c.id, name, price, days, b.half === true ? 1 : 0, link, '', 'sent', 0, Date.now());
+      return json({ m: this.answered(c, x.text, { o: id, title: 'Offer: ' + name }, k, mine) });
     }
     if (action === 'conv') {
       if (b.erase === true) { this.erase(c.id); this.tell('desk', { c: c.id, gone: 1 }); return json({ ok: 1 }); }
@@ -426,10 +468,10 @@ export class Desk extends DurableObject {
     }
     throw new Bad('none', 404);
   }
-  answered(c, text, file, k) {
-    const { m, old } = this.save(c, 'q', text, file, k);
+  answered(c, text, file, k, mine) {
+    const { m, old } = this.save(c, 'q', text, file, k, mine);
     if (!old) this.poke(c, text || file.title || file.name);
-    return m;
+    return { ...m, u: mine || undefined };
   }
   // tells the customer's browser, unless the chat is open in front of him
   poke(c, text) {

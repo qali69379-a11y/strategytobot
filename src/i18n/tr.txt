@@ -261,3 +261,4 @@ c_o_v: Siparişiniz teslim edildi.
 c_o_y: Her şey tamam
 c_o_e: Sipariş tamamlandı. Teşekkürler!
 c_o_x: Bu teklif kapandı.
+c_tr: Yapay zeka çevirisi
