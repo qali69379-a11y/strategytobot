@@ -63,5 +63,9 @@
 @media(min-width:860px){.side,.one .side{display:flex;flex:0 0 340px;border-inline-end:1px solid var(--line)}.main{display:flex}.back{display:none}}
 .orig{margin-top:7px;padding-top:7px;border-top:1px solid rgba(128,140,180,.45);font-size:13.5px;line-height:1.45;opacity:.85}
 .orig span{display:block;font-size:12px;font-weight:600}
-.msg.wide textarea{min-height:110px;margin:8px 0;white-space:pre-wrap;font:16px/1.4 Inter,system-ui,sans-serif}
+.ask-him{color:var(--ink);font-weight:400;white-space:pre-line}
+.ask-him b{color:var(--warn)}
+.ask-him p{margin:6px 0 0}
+.ask-him .sense{padding:8px 12px;border-inline-start:3px solid var(--co);background:var(--bg);font-weight:600}
+.msg .acts{margin-top:10px}
 .msg.user.ai.wide{padding:12px;background:var(--zone)}

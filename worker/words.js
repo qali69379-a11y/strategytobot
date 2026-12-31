@@ -21,11 +21,19 @@ const URDU = `Roman Urdu means Urdu in Latin letters, in the short, simple every
 const FORM = `Answer in exactly this form and nothing else:
 <from>the language of the message, in English</from>
 <to>the translation</to>`;
-const OUT = [   // Qadir to a customer
-  ['English', 'G ban jaye ga. Ap apny rules bhej do me dekh k price btata hon', 'Yes, it can be built. Please send me your rules. I will look at them and tell you the price.'],
-  ['Spanish', 'Pehly demo pe chala k dekho fr real pe lagana', 'Primero pruébalo en una cuenta demo y después ponlo en la cuenta real.'],
-  ['English', 'Js time news ati he us time bot trade nhi ly ga, es ki setting b he', 'The bot does not trade while news is coming out, and there is a setting for that too.'],
-  ['German', 'Abi thora kaam baki he, 2 din me dy don ga. Koch b samjh na aye to puch lena', 'Es ist noch etwas Arbeit übrig, ich liefere in 2 Tagen. Wenn etwas unklar ist, fragen Sie einfach.'],
+const FORM_OUT = `Before you translate, check every word. A short or misspelled word whose meaning is clear from the sentence is fine. But never guess: when a word has no clear meaning, when it could mean two different things that would change what the customer reads, or when the sentence does not make sense as a whole, list that word as a doubt. Qadir is then asked before anything is sent.
+Answer in exactly this form and nothing else:
+<from>the language of the message, in English</from>
+<sense>the whole message as you understood it, in clear Roman Urdu with full words; write ??? for a word you cannot read</sense>
+<doubt>the doubtful words exactly as Qadir typed them, separated by commas; or: none</doubt>
+<to>the translation</to>`;
+const OUT = [   // Qadir to a customer: language, his words, sense, doubt, translation
+  ['English', 'G ban jaye ga. Ap apny rules bhej do me dekh k price btata hon', 'Ji, ban jayega. Aap apne rules bhej do, main dekh kar price batata hun.', 'none', 'Yes, it can be built. Please send me your rules. I will look at them and tell you the price.'],
+  ['Spanish', 'Pehly demo pe chala k dekho fr real pe lagana', 'Pehle demo par chala kar dekho, phir real par lagana.', 'none', 'Primero pruébalo en una cuenta demo y después ponlo en la cuenta real.'],
+  ['English', 'Bot me snkor laga don ga kal tk', 'Bot mein ??? laga dunga kal tak.', 'snkor', 'I will add ??? to the bot by tomorrow.'],
+  ['English', 'Js time news ati he us time bot trade nhi ly ga, es ki setting b he', 'Jis waqt news aati hai us waqt bot trade nahi lega, is ki setting bhi hai.', 'none', 'The bot does not trade while news is coming out, and there is a setting for that too.'],
+  ['German', 'Wo wala rakh lo ya dosra jesa ap', 'Wo wala rakh lo ya doosra, jaisa aap ???', 'jesa ap', 'Nehmen Sie das eine oder das andere, wie Sie ???'],
+  ['German', 'Abi thora kaam baki he, 2 din me dy don ga. Koch b samjh na aye to puch lena', 'Abhi thora kaam baqi hai, 2 din mein de dunga. Kuch bhi samajh na aaye to pooch lena.', 'none', 'Es ist noch etwas Arbeit übrig, ich liefere in 2 Tagen. Wenn etwas unklar ist, fragen Sie einfach.'],
 ];
 const IN = [   // a customer to Qadir
   ['Hallo, ich brauche einen Bot für Gold. Was kostet das und wie lange dauert es?', 'German', 'Hello, mujhe gold ke liye aik bot chahiye. Is ki qeemat kya hogi aur kitna time lagega?'],
@@ -33,12 +41,12 @@ const IN = [   // a customer to Qadir
 ];
 const URD = to => /urdu/i.test(to);
 const ask = (to, text, before) => (before ? 'Earlier messages, only for understanding:\n' + before + '\n\n' : '') + 'Translate into ' + to + ':\n<message>\n' + text.replace(/<\/?(?:message|from|to)>/gi, ' ') + '\n</message>';
-const given = (from, to) => '<from>' + from + '</from>\n<to>' + to + '</to>';
+const given = (from, to, sense, doubt) => '<from>' + from + '</from>\n' + (sense ? '<sense>' + sense + '</sense>\n<doubt>' + doubt + '</doubt>\n' : '') + '<to>' + to + '</to>';
 
 function build(text, to, before) {
-  const list = [{ role: 'system', content: RULES + (URD(to) ? URDU : HIS) + FORM }];
+  const list = [{ role: 'system', content: RULES + (URD(to) ? URDU + FORM : HIS + FORM_OUT) }];
   if (URD(to)) for (const [a, from, b] of IN) list.push({ role: 'user', content: ask(to, a) }, { role: 'assistant', content: given(from, b) });
-  else for (const [t, a, b] of OUT) list.push({ role: 'user', content: ask(t, a) }, { role: 'assistant', content: given('Roman Urdu', b) });
+  else for (const [t, a, sense, doubt, b] of OUT) list.push({ role: 'user', content: ask(t, a) }, { role: 'assistant', content: given('Roman Urdu', b, sense, doubt) });
   list.push({ role: 'user', content: ask(to, text, before) });
   return list;
 }
@@ -50,23 +58,25 @@ export function numbers(text) {
 }
 
 export async function once(env, model, text, to, before) {
-  const run = env.AI.run(model, { messages: build(text, to, before), max_tokens: 2500, temperature: 0.1, chat_template_kwargs: { enable_thinking: false } });
-  const r = await Promise.race([run, new Promise((_, no) => setTimeout(() => no(new Error('slow')), 20000))]);
+  const r = await env.AI.run(model, { messages: build(text, to, before), max_tokens: 2500, temperature: 0.1, chat_template_kwargs: { enable_thinking: false } });
   const out = String(r?.response ?? r?.choices?.[0]?.message?.content ?? '').replace(/<think>[\s\S]*?<\/think>/gi, '');
-  const m = /<from>\s*([^<\n]{2,40}?)\s*<\/from>\s*<to>\s*([\s\S]+?)\s*(?:<\/to>|$)/i.exec(out);
-  if (!m || m[2].length > 6 * text.length + 200) throw new Error('no form: ' + out.slice(0, 80));
-  return { from: m[1], text: m[2].slice(0, 6000), sure: numbers(m[2]) === numbers(text) };
+  const part = tag => new RegExp('<' + tag + '>\\s*([\\s\\S]*?)\\s*(?:</' + tag + '>|$)', 'i').exec(out)?.[1] || '';
+  const from = part('from').slice(0, 40), said = part('to').slice(0, 6000), sense = part('sense').slice(0, 4500), doubt = part('doubt').slice(0, 200);
+  if (!from || !said || said.length > 6 * text.length + 200) throw new Error('no form: ' + out.slice(0, 80));
+  const unsure = /^\W*(?:none|no|nahi)?\W*$/i.test(doubt) ? '' : doubt;
+  return { from, text: said, sense, doubt: unsure, number: numbers(said) !== numbers(text), sure: numbers(said) === numbers(text) && !unsure && !/\?\?\?/.test(said + sense) };
 }
 
-// { from, text, sure } or null; sure is false when a number changed on the way
-export async function translate(env, text, to, before) {
-  let best = null;
-  for (const model of MODELS) {
-    try {
-      const r = await once(env, model, text, to, before);
-      if (r.sure) return r;
-      best = best || r;
-    } catch (e) { console.error('words', model, e && e.message); }
-  }
-  return best;
+// { from, text, sense, doubt, number, sure } or null. sure is false when a word was not understood or a number changed: then a person has to look.
+// The second model starts when the first is slow or fails; the first usable answer counts.
+export function translate(env, text, to, before) {
+  return new Promise(done => {
+    let left = MODELS.length, started = 0;
+    const next = () => {
+      if (started >= MODELS.length) return;
+      const model = MODELS[started++], late = setTimeout(next, 7000);
+      once(env, model, text, to, before).then(done).catch(e => { console.error('words', model, e && e.message); clearTimeout(late); next(); if (!--left) done(null); });
+    };
+    next(); setTimeout(() => done(null), 25000);
+  });
 }

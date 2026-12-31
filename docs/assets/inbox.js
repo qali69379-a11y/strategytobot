@@ -12,7 +12,7 @@
   const when = t => new Date(t).toDateString() === new Date().toDateString() ? clock(t) : day(t);
   const land = c => { if (!c || !/^[A-Z]{2}$/.test(c) || c === 'XX') return ''; try { return String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0))) + ' ' + new Intl.DisplayNames(['en'], { type: 'region' }).of(c); } catch { return c; } };
   const title = c => c.name || 'Visitor ' + c.n;
-  const WHY = { login: 'Pehle login karo.', wrong: 'Password ghalat hai.', slow: 'Bohat baar koshish ho gayi. 15 minute baad dobara karo.', code: 'Ye link purana hai ya ek baar istemal ho chuka hai.', short: 'Password kam se kam 10 harf ka rakho.', email: 'Email theek nahi likhi.', big: 'File 10 MB se bari hai.', full: 'Jagah bhar gayi. Purani chat delete karo.', type: 'Is qism ki file nahi ja sakti.', none: 'Ye chat ab maujood nahi.', state: 'Offer ki halat badal chuki hai. Chat dobara kholo.', link: 'Payment link sirf Contra, Payoneer, Fiverr, Upwork ya MQL5 ka ho sakta hai, https ke saath.', offer: 'Kaam ka naam, qeemat ($5 se zyada) aur din likho.', push: 'Ye browser khabar nahi le sakta.', words: 'Tarjuma abhi nahi ho saka. Thori der baad dobara bhejo, ya "Tarjuma" band kar ke English mein likho.', number: 'Tarjume mein koi number badal raha tha, is liye offer nahi bheja. Number hindson mein likho (5000, na ke 5 hazar) aur dobara bhejo.' };
+  const WHY = { login: 'Pehle login karo.', wrong: 'Password ghalat hai.', slow: 'Bohat baar koshish ho gayi. 15 minute baad dobara karo.', code: 'Ye link purana hai ya ek baar istemal ho chuka hai.', short: 'Password kam se kam 10 harf ka rakho.', email: 'Email theek nahi likhi.', big: 'File 10 MB se bari hai.', full: 'Jagah bhar gayi. Purani chat delete karo.', type: 'Is qism ki file nahi ja sakti.', none: 'Ye chat ab maujood nahi.', state: 'Offer ki halat badal chuki hai. Chat dobara kholo.', link: 'Payment link sirf Contra, Payoneer, Fiverr, Upwork ya MQL5 ka ho sakta hai, https ke saath.', offer: 'Kaam ka naam, qeemat ($5 se zyada) aur din likho.', push: 'Ye browser khabar nahi le sakta.', words: 'Tarjuma abhi nahi ho saka. Thori der baad dobara bhejo, ya "Tarjuma" band kar ke English mein likho.' };
   const why = e => WHY[e.message] || 'Net ka masla. Dobara karo.';
 
   function call(path, body, raw) {
@@ -216,16 +216,25 @@
       draw(d.m); head();
     }).catch(e => failed(k, e, value));
   }
-  // a number looks different after the translation: Qadir decides
-  function check(id, value, ready) {
-    const n = el('div', 'msg user ai wide'), a = el('textarea'), acts = el('div', 'acts'); a.value = ready; a.rows = 4; a.dir = 'auto'; a.setAttribute('aria-label', 'Tarjuma');
-    acts.append(btn('Ye theek hai, bhejo', 'btn', () => { const v = a.value.trim(); n.remove(); if (v) text(id, value, v); }), btn('Dobara likhta hun', 'btn alt', () => { n.remove(); if (!box.value) box.value = value; }));
-    n.append(el('span', 'warn', 'Abhi nahi bheja. Tarjume mein number ya qeemat badli hui lag rahi hai, dekh lo:'), a, acts); log.insertBefore(n, dots); down();
+  // the translator did not understand something for certain: nothing has been sent, Qadir is asked first
+  function question(k, ready) {
+    const n = el('div', 'ask-him'); n.appendChild(el('b', '', 'Ruk gaya, abhi nahi bheja'));
+    if (k.doubt) n.appendChild(el('p', '', 'Ye samajh nahi aaya: ' + k.doubt));
+    if (k.number) n.appendChild(el('p', '', 'Number ya qeemat alag lag rahi hai, dekh lo.'));
+    if (k.sense) { n.append(el('p', '', 'Main ye samjha hun:'), el('p', 'sense', k.sense), el('p', '', /\?\?\?/.test(k.sense) || !ready ? 'Is lafz ko dosri tarah likh do.' : 'Kya aap yahi keh rahe ho?')); }
+    if (ready) { const o = el('div', 'orig'), b = el('div', '', ready); b.dir = 'auto'; o.append(el('span', '', 'Customer ko ye jayega'), b); n.appendChild(o); }
+    return n;
+  }
+  function check(id, value, k) {
+    const n = el('div', 'msg user ai wide'), acts = el('div', 'acts'), lost = /\?\?\?/.test(k.text);
+    if (!lost) acts.appendChild(btn('Han, yahi bhejo', 'btn', () => { n.remove(); text(id, value, k.text); }));
+    acts.appendChild(btn(lost ? 'Dobara likhta hun' : 'Nahi, theek karta hun', 'btn' + (lost ? '' : ' alt'), () => { n.remove(); if (!box.value) box.value = value; box.focus(); }));
+    n.append(question(k, lost ? '' : k.text), acts); log.insertBefore(n, dots); down();
   }
   function file(id, f) { if (!f) return; if (f.size > MAX) return note(WHY.big); const k = rnd(); pending(k, { f: { name: f.name + ' ja rahi hai' } }); call('/file?' + new URLSearchParams({ c: id, n: f.name, k }), f, true).then(d => { if (current === id) draw(d.m); }).catch(e => failed(k, e)); }
 
   function offer(id) {
-    const d = el('dialog', 'offer'), f = el('form'), said = el('p', 'said'); d.appendChild(f); document.body.appendChild(d); d.onclose = () => d.remove();
+    const d = el('dialog', 'offer'), f = el('form'), said = el('div', 'said'); d.appendChild(f); document.body.appendChild(d); d.onclose = () => d.remove();
     const field = (label, tag, type, attrs) => { const l = el('label', '', label), i = el(tag); if (type) i.type = type; Object.assign(i, attrs || {}); l.appendChild(i); f.appendChild(l); return i; };
     f.appendChild(el('h2', '', 'Offer bhejo'));
     const t = field('Kaam ka naam (English)', 'input', 'text', { maxLength: 120, placeholder: 'MT5 bot from your rules' }), x = field('Is mein kya kya milega (English)', 'textarea', '', { rows: 4, maxLength: 2000 });
@@ -235,8 +244,13 @@
     l.oninput = () => { warn.hidden = !/payoneer/i.test(l.value); };
     const c = el('a', '', 'Contra par payment link banao'); c.href = 'https://contra.com/payment-link/new'; c.target = '_blank'; c.rel = 'noopener'; f.append(c, el('p', 'small', 'Jo customer Fiverr ya Upwork se aaya ho, us ko yahan offer mat bhejna: un ke rules is ki ijazat nahi dete.'));
     const s = el('button', 'btn', 'Offer bhejo'); s.type = 'submit'; const acts = el('div', 'acts'); acts.append(s, btn('Rehne do', 'btn alt', () => d.close())); f.append(said, acts);
-    const k = rnd();
-    f.noValidate = true; f.onsubmit = e => { e.preventDefault(); s.disabled = true; call('/offer', { c: id, title: t.value, text: x.value, price: p.value, days: n.value, half: h.value === '1', link: l.value, k }).then(r => { if (current === id) draw(r.m); d.close(); }).catch(er => { s.disabled = false; said.textContent = why(er); }); };
+    const k = rnd(); let sure = {}; t.oninput = x.oninput = () => { sure = {}; s.textContent = 'Offer bhejo'; said.textContent = ''; };
+    f.noValidate = true; f.onsubmit = e => { e.preventDefault(); s.disabled = true; call('/offer', { c: id, title: t.value, text: x.value, price: p.value, days: n.value, half: h.value === '1', link: l.value, k, ...sure }).then(r => {
+      s.disabled = false;
+      if (!r.check) { if (current === id) draw(r.m); d.close(); return; }
+      const lost = /\?\?\?/.test(r.check.title2 + r.check.text2); said.replaceChildren(question(r.check, lost ? '' : r.check.title2 + '\n' + r.check.text2));
+      if (!lost) { sure = { raw: true, title2: r.check.title2, text2: r.check.text2 }; s.textContent = 'Han, yahi bhejo'; }
+    }).catch(er => { s.disabled = false; said.textContent = why(er); }); };
     d.showModal();
   }
 

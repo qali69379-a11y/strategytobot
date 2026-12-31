@@ -211,7 +211,7 @@ export class Desk extends DurableObject {
     if (this.kv('tr') === '0' || /^roman urdu$/i.test(to)) return { text, sure: true };
     const r = await translate(this.env, text, to, this.before(c.id, Number.MAX_SAFE_INTEGER));
     if (!r) throw new Bad('words', 503);
-    return { text: r.text.slice(0, MAX_TEXT), sure: r.sure };
+    return { ...r, text: r.text.slice(0, MAX_TEXT) };
   }
 
   // one step of an offer; both sides see the card change at once
@@ -436,7 +436,7 @@ export class Desk extends DurableObject {
       if (old) return json({ m: this.inner(old) });
       if (b.raw === true) return json({ m: this.answered(c, text, null, k, block(b.mine)) });   // seen and approved by Qadir
       const r = await this.words(c, text);
-      if (!r.sure) return json({ check: r.text });     // a number changed: Qadir looks at it first
+      if (!r.sure) return json({ check: { text: r.text, sense: r.sense, doubt: r.doubt, number: r.number } });     // not understood for certain: Qadir is asked first
       return json({ m: this.answered(c, r.text, null, k, r.text === text ? '' : text) });
     }
     if (action === 'offer') {
@@ -452,8 +452,9 @@ export class Desk extends DurableObject {
       const title = line(b.title, 120), price = Math.round(Number(b.price) * 100), days = Math.round(Number(b.days)), k = line(b.k, 24), old = this.twice(c.id, k);
       if (old) return json({ m: this.inner(old) });
       if (!title || !(price >= 500 && price <= 2000000) || !(days >= 1 && days <= 365)) throw new Bad('offer');
-      const link = payLink(b.link), id = random(12), text = block(b.text), t = await this.words(c, title), x = text ? await this.words(c, text) : { text, sure: true };
-      if (!t.sure || !x.sure) throw new Bad('number');
+      const link = payLink(b.link), id = random(12), text = block(b.text), ok = b.raw === true, plain = v => ({ text: v, sure: true });
+      const [t, x] = await Promise.all([ok ? plain(block(b.title2) || title) : this.words(c, title), ok ? plain(block(b.text2) || text) : text ? this.words(c, text) : plain('')]);
+      if (!t.sure || !x.sure) return json({ check: { title2: t.text, text2: x.text, sense: [t.sense || title, x.sense || text].filter(Boolean).join('\n'), doubt: [t.doubt, x.doubt].filter(Boolean).join(', '), number: t.number || x.number } });
       const mine = t.text === title && x.text === text ? '' : title + (text ? '\n' + text : ''), name = line(t.text, 160);
       this.sql.exec('INSERT INTO offer VALUES (?,?,?,?,?,?,?,?,?,?,?)', id, c.id, name, price, days, b.half === true ? 1 : 0, link, '', 'sent', 0, Date.now());
       return json({ m: this.answered(c, x.text, { o: id, title: 'Offer: ' + name }, k, mine) });
