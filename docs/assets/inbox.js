@@ -194,7 +194,7 @@
     const f = el('form', 'say'), pick = el('input'), s = el('button', 'btn', 'Bhejo'); s.type = 'submit'; pick.type = 'file'; pick.hidden = true;
     box = el('textarea'); box.rows = 1; box.maxLength = 4000; box.placeholder = 'Jawab likho'; box.setAttribute('aria-label', 'Jawab likho'); box.dir = 'auto';
     const grow = () => { box.style.height = 'auto'; box.style.height = Math.min(box.scrollHeight + 3, 150) + 'px'; };
-    const tools = el('div', 'tools'); tools.append(btn('File', 'chip', () => pick.click()), btn('Tayyar jawab', 'chip', () => { quick.hidden = !quick.hidden; }), btn('Offer bhejo', 'chip', () => offer(id)), btn(settings.tr ? 'Tarjuma: on' : 'Tarjuma: band', 'chip', b => call('/set', { tr: !settings.tr }).then(() => { settings.tr = !settings.tr; b.textContent = settings.tr ? 'Tarjuma: on' : 'Tarjuma: band'; hint(); }).catch(e => note(why(e)))));
+    const tools = el('div', 'tools'); tools.append(btn('File', 'chip', () => pick.click()), btn('Tayyar jawab', 'chip', () => { quick.hidden = !quick.hidden; }), btn('Offer', 'chip', () => offer(id)), btn(settings.tr ? 'Tarjuma: on' : 'Tarjuma: band', 'chip', b => call('/set', { tr: !settings.tr }).then(() => { settings.tr = !settings.tr; b.textContent = settings.tr ? 'Tarjuma: on' : 'Tarjuma: band'; hint(); }).catch(e => note(why(e)))));
     const hint = () => { box.placeholder = settings.tr ? 'Roman Urdu mein likho' : 'Jawab likho'; }; hint();
     pick.onchange = () => { file(id, pick.files[0]); pick.value = ''; };
     f.append(pick, box, s); main.append(quick, tools, f);
