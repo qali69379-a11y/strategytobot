@@ -45,10 +45,15 @@
   // ---- live connection ----
   const push = d => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(d)); };
   const shown = () => document.visibilityState === 'visible';
+  // "online" means that Qadir is really there: the page is in front and was touched in the last three minutes
+  let touched = Date.now(), told = null;
+  const present = () => shown() && Date.now() - touched < 180000;
+  const tellHere = () => { told = present(); push({ here: told }); };
+  ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'].forEach(e => addEventListener(e, () => { touched = Date.now(); if (told === false && shown()) { tellHere(); seen(); } }, { passive: true, capture: true }));
   function live() {
     if (ws) return;
     const mine = ws = new WebSocket(location.origin.replace(/^http/, 'ws') + API + '/live'); let beat;
-    mine.onopen = () => { if (tries) refresh(); tries = 0; push({ here: shown() }); beat = setInterval(() => shown() ? push({ here: true }) : mine.send('ping'), 60000); document.body.classList.remove('cut'); };
+    mine.onopen = () => { if (tries) refresh(); tries = 0; tellHere(); beat = setInterval(() => present() || told ? tellHere() : mine.send('ping'), 30000); document.body.classList.remove('cut'); };
     mine.onmessage = e => {
       if (e.data === 'pong') return;
       const d = JSON.parse(e.data);
@@ -126,7 +131,7 @@
     if (last) nodes.get(last).querySelector('time').after(el('span', 'tick', last <= seenBy ? 'Dekh liya' : 'Bheja'));
   }
   function typing(on) { if (!dots) return; dots.hidden = !on; clearTimeout(dotTimer); if (on) { down(); dotTimer = setTimeout(() => typing(false), 5000); } }
-  function seen() { if (!current || !shown()) return; let top = 0; nodes.forEach((n, i) => { if (typeof i === 'number') top = Math.max(top, i); }); const c = convs.get(current); if (top && c && c.unread) { push({ c: current, seen: top }); if (c.snipw === 'o') { c.unread = 0; rows(); call('/conv', { c: current, read: true }).catch(() => {}); } } }
+  function seen() { if (!current || !present()) return; let top = 0; nodes.forEach((n, i) => { if (typeof i === 'number') top = Math.max(top, i); }); const c = convs.get(current); if (top && c && c.unread) { push({ c: current, seen: top }); if (c.snipw === 'o') { c.unread = 0; rows(); call('/conv', { c: current, read: true }).catch(() => {}); } } }
   function note(text) { const n = el('div', 'msg assistant fail', text); log.insertBefore(n, dots); down(); setTimeout(() => n.remove(), 9000); }
 
   const STATE = { sent: 'Customer ke jawab ka intezar', accepted: 'Customer ne ACCEPT kar liya', claimed: 'Customer kehta hai payment kar di. Apne account mein dekh kar hi neeche dabao.', paid: 'Payment aa gayi. Kaam shuru karo.', delivered: 'Deliver ho gaya', claimed2: 'Customer kehta hai baqi payment kar di. Apne account mein dekh kar hi neeche dabao.', done: 'Mukammal', declined: 'Customer ne mana kar diya', off: 'Offer band' };
@@ -253,7 +258,7 @@
   function start() { side = null; current = ''; call('').then(d => { settings = d; frame(); convs.clear(); d.list.forEach(c => convs.set(c.id, c)); rows(); route(); live(); }).catch(e => { if (e.message !== 'login') { app.replaceChildren(el('p', 'empty', why(e)), btn('Dobara', 'btn', start)); } }); }
   addEventListener('hashchange', route);
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; });
-  document.addEventListener('visibilitychange', () => { push({ here: shown() }); if (shown() && side) { if (!ws) live(); refresh().catch(() => {}); seen(); } });
+  document.addEventListener('visibilitychange', () => { if (shown()) touched = Date.now(); tellHere(); if (shown() && side) { if (!ws) live(); refresh().catch(() => {}); seen(); } });
   if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data && /^#c=/.test(e.data.go || '')) location.hash = e.data.go; });
   start();
 })();
