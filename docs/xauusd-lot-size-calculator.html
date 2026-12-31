@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is 1 pip on gold?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the broker's definition of a pip. In dollars it is simple: with 100 oz per lot, a $1 move is $100 on 1.00 lot and $1 on 0.01 lot."}}, {"@type": "Question", "name": "What lot size should I use on a $100 account?", "acceptedAnswer": {"@type": "Answer", "text": "At 1% risk you can lose $1 per trade. That allows a $1 stop on 0.01 lot. Wider stops need more risk or no trade."}}, {"@type": "Question", "name": "Is the contract size always 100 oz?", "acceptedAnswer": {"@type": "Answer", "text": "Most brokers use 100 oz per standard lot on XAUUSD, but some accounts differ. Check the symbol's Specification window in MT5."}}, {"@type": "Question", "name": "Why is the lot rounded down?", "acceptedAnswer": {"@type": "Answer", "text": "So the loss at your stop never exceeds the risk you chose. Rounding up would quietly risk more."}}, {"@type": "Question", "name": "Does this work for silver or other symbols?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you change the ounces or units per lot to the symbol's contract size."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is 1 pip on gold?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the broker's definition of a pip. In dollars it is simple: with 100 oz per lot, a $1 move is $100 on 1.00 lot and $1 on 0.01 lot."}}, {"@type": "Question", "name": "What lot size should I use on a $100 account?", "acceptedAnswer": {"@type": "Answer", "text": "At 1% risk you can lose $1 per trade. That allows a $1 stop on 0.01 lot. Wider stops need more risk or no trade."}}, {"@type": "Question", "name": "What gold lot size fits a $1,000 account?", "acceptedAnswer": {"@type": "Answer", "text": "At 1% risk you can lose $10 per trade. With 100 oz per lot that is 0.03 lot for a $3 stop, 0.02 lot for a $5 stop and 0.01 lot for a $10 stop."}}, {"@type": "Question", "name": "Is the contract size always 100 oz?", "acceptedAnswer": {"@type": "Answer", "text": "Most brokers use 100 oz per standard lot on XAUUSD, but some accounts differ. Check the symbol's Specification window in MT5."}}, {"@type": "Question", "name": "Why is the lot rounded down?", "acceptedAnswer": {"@type": "Answer", "text": "So the loss at your stop never exceeds the risk you chose. Rounding up would quietly risk more."}}, {"@type": "Question", "name": "Does this work for silver or other symbols?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you change the ounces or units per lot to the symbol's contract size."}}]}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -39,8 +39,8 @@
 <div style="display:flex;gap:8px"><input id="risk" type="number" inputmode="decimal" min="0" step="any" value="1" style="flex:1"><div class="seg" style="flex:none"><button type="button" id="m-pct" aria-pressed="true" style="padding:0 14px">%</button><button type="button" id="m-usd" aria-pressed="false" style="padding:0 14px">$</button></div></div></div>
 </div>
 <div class="row2">
-<div class="field"><label for="entry">Entry price</label><input id="entry" type="number" inputmode="decimal" step="any" value="4150.00"></div>
-<div class="field"><label for="sl">Stop loss price</label><input id="sl" type="number" inputmode="decimal" step="any" value="4145.00"></div>
+<div class="field"><label for="entry">Entry price</label><input id="entry" type="number" inputmode="decimal" step="any" value="3570.00"></div>
+<div class="field"><label for="sl">Stop loss price</label><input id="sl" type="number" inputmode="decimal" step="any" value="3565.00"></div>
 </div>
 <div class="row2">
 <div class="field"><label for="rr">Reward : risk for TP</label><input id="rr" type="number" inputmode="decimal" min="0" step="0.5" value="2"></div>
@@ -63,19 +63,31 @@
 <div class="ur" lang="ur-Latn">
 <h2>Gold lot size kaise nikalein</h2>
 <p>Pehle tay karein ke ek trade mein kitna nuqsan bardasht kar sakte hain, jaise balance ka 1%. 1000 dollar balance par yeh 10 dollar banta hai.</p>
-<p>Phir dekhein ke entry se stop loss kitne dollar door hai. Entry 4150 aur SL 4145 ho to faasla 5 dollar hai.</p>
+<p>Phir dekhein ke entry se stop loss kitne dollar door hai. Entry 3570 aur SL 3565 ho to faasla 5 dollar hai.</p>
 <p>Formula: lot = 10 &divide; (5 &times; 100) = 0.02 lot. Yani 0.02 lot par SL lagne se sirf 10 dollar jayenge.</p>
 <p>Chhote account par agar 0.01 lot bhi zyada risk de raha ho to stop chhota karein ya trade chhor dein. Lot size barha kar recovery ki koshish account khatam karti hai.</p>
 </div>
 </div></section>
 
-<section class="band"><div class="wrap">
+<section class="band"><div class="wrap prose">
+<h2>Gold lot size table: 1% risk, 100 oz per lot</h2>
+<p>Find your balance on the left and your stop distance at the top. The stop is the distance from entry to stop loss in dollars, so 3570 to 3565 is $5.</p>
+<div class="scroll"><table><thead><tr><th>Balance</th><th class="n">$2 stop</th><th class="n">$3 stop</th><th class="n">$5 stop</th><th class="n">$10 stop</th><th class="n">$20 stop</th></tr></thead><tbody><tr><td>$100</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">&ndash;</td></tr><tr><td>$200</td><td class="n">0.01</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="n">&ndash;</td></tr><tr><td>$500</td><td class="n">0.02</td><td class="n">0.01</td><td class="n">0.01</td><td class="n">&ndash;</td><td class="n">&ndash;</td></tr><tr><td>$1,000</td><td class="n">0.05</td><td class="n">0.03</td><td class="n">0.02</td><td class="n">0.01</td><td class="n">&ndash;</td></tr><tr><td>$2,000</td><td class="n">0.10</td><td class="n">0.06</td><td class="n">0.04</td><td class="n">0.02</td><td class="n">0.01</td></tr><tr><td>$5,000</td><td class="n">0.25</td><td class="n">0.16</td><td class="n">0.10</td><td class="n">0.05</td><td class="n">0.02</td></tr><tr><td>$10,000</td><td class="n">0.50</td><td class="n">0.33</td><td class="n">0.20</td><td class="n">0.10</td><td class="n">0.05</td></tr></tbody></table></div>
+<p class="small" style="margin-top:12px">A dash means that even 0.01 lot loses more than 1% of the balance at that stop. For 2% risk, use the row with double your balance: $500 at 2% is the $1,000 row.</p>
+<h2>What 0.01 lot of gold can lose</h2>
+<p>On a symbol with 100 oz per lot, 0.01 lot is one ounce. A stop of $5 loses $5, a stop of $10 loses $10. On a $100 account that is 5% and 10% of the money in one trade, which is why gold is hard to trade on a very small dollar account.</p>
+<h2>Cent accounts</h2>
+<p>Some brokers offer cent accounts, where $10 shows as 1,000 cents and one lot of gold is much smaller. On such an account the contract size in MT5 can read 1 instead of 100. Type the number from your symbol's Specification window into the "Ounces per lot" box, and enter balance and risk in dollars. If you are not sure what your symbol means, the <a href="xauusdm-contract-size">XAUUSDm contract size page</a> shows the value of a $1 move for it.</p>
+</div></section>
+
+<section class="band zone"><div class="wrap">
 <div class="panel" style="margin-bottom:18px"><h3>Practice on a free demo account first</h3><p>Try these numbers on an Exness demo account before risking real money.</p><a class="btn" href="https://one.toexness.com/a/wpzfpj1h5m" rel="sponsored noopener">Open a free Exness account</a><p class="small" style="margin:8px 0 0">Affiliate link: we may earn a commission if you sign up. It costs you nothing extra. Trading involves risk.</p></div>
 <p class="small">Related: <a href="xauusdm-contract-size">XAUUSDm contract size</a> &middot; <a href="forex-lot-size-calculator">Forex lot size calculator</a> &middot; <a href="mt5-ea-kaise-banwayein">MT5 EA guide (Roman Urdu)</a></p>
 <div class="prose">
 <h2>Questions about gold lot size</h2>
 <details><summary>How much is 1 pip on gold?</summary><p>It depends on the broker&#x27;s definition of a pip. In dollars it is simple: with 100 oz per lot, a $1 move is $100 on 1.00 lot and $1 on 0.01 lot.</p></details>
 <details><summary>What lot size should I use on a $100 account?</summary><p>At 1% risk you can lose $1 per trade. That allows a $1 stop on 0.01 lot. Wider stops need more risk or no trade.</p></details>
+<details><summary>What gold lot size fits a $1,000 account?</summary><p>At 1% risk you can lose $10 per trade. With 100 oz per lot that is 0.03 lot for a $3 stop, 0.02 lot for a $5 stop and 0.01 lot for a $10 stop.</p></details>
 <details><summary>Is the contract size always 100 oz?</summary><p>Most brokers use 100 oz per standard lot on XAUUSD, but some accounts differ. Check the symbol&#x27;s Specification window in MT5.</p></details>
 <details><summary>Why is the lot rounded down?</summary><p>So the loss at your stop never exceeds the risk you chose. Rounding up would quietly risk more.</p></details>
 <details><summary>Does this work for silver or other symbols?</summary><p>Yes, if you change the ounces or units per lot to the symbol&#x27;s contract size.</p></details>

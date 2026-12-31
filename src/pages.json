@@ -222,6 +222,7 @@
     "What lot size should I use on a $100 account?",
     "At 1% risk you can lose $1 per trade. That allows a $1 stop on 0.01 lot. Wider stops need more risk or no trade."
    ],
+   ["What gold lot size fits a $1,000 account?", "At 1% risk you can lose $10 per trade. With 100 oz per lot that is 0.03 lot for a $3 stop, 0.02 lot for a $5 stop and 0.01 lot for a $10 stop."],
    [
     "Is the contract size always 100 oz?",
     "Most brokers use 100 oz per standard lot on XAUUSD, but some accounts differ. Check the symbol's Specification window in MT5."
