@@ -70,6 +70,7 @@ html:not(.story) .stage:has(.night) .say{position:relative;top:0;translate:none;
 .card.bot img{display:block;width:170px;height:auto;margin:4px auto 16px}
 
 html:not(.story) body:has(.langbar) .stage:not(:has(.night)){height:calc(100svh - 72px)}
+html:not(.story) body:has(.langbar) .stage:not(:has(.night)) .moon{margin-top:72px}
 
 /* paper sections */
 .duel{background:var(--bg);padding-top:clamp(64px,8vw,120px)}
