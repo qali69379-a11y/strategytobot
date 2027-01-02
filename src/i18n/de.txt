@@ -1,5 +1,6 @@
 name: Deutsch
 tag: Trading-Bots nach Maß
+menu: Menü
 bar: Diese Seite gibt es auch auf Deutsch.
 go: Auf Deutsch lesen
 n_bot: Krypto-Bots

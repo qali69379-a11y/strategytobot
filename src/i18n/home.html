@@ -1,26 +1,16 @@
-<section class="hero">
-<div class="wrap">
-<div class="hero-text">
+<section class="sky" id="top">
+<div class="stage">
+<div class="frame" aria-hidden="true">
+<picture class="lay bg"><source media="(max-aspect-ratio:1/1)" srcset="assets/sky/night-m-bg.webp" width="1000" height="1900"><img src="assets/sky/night-d-bg.webp" width="2200" height="1237" alt="" fetchpriority="high"></picture>
+<img class="moon" src="assets/sky/moon.webp" width="360" height="360" alt="">
+<div class="lay front"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/sky/night-m-fg.webp" width="1000" height="1900"><img src="assets/sky/night-d-fg.webp" width="2200" height="1237" alt="" fetchpriority="high"></picture>
+<span class="look d" id="look-d"></span><span class="look m" id="look-m"></span></div>
+</div>
+<div class="say" id="open">
 <h1>[[h_h1]]</h1>
-<p class="lead">[[h_lead]]</p>
-<div class="btns"><a class="btn" href="custom-crypto-trading-bot.html">[[h_b1]]</a><a class="btn alt" href="#hire">[[n_price]]</a></div>
+<p>[[h_lead]]</p>
+<div class="btns"><a class="btn sun" href="custom-crypto-trading-bot.html">[[h_b1]]</a><a class="btn glass" href="#hire">[[n_price]]</a></div>
 </div>
-<div class="scene" dir="ltr" id="scene">
-<svg id="chart" aria-hidden="true"></svg>
-<div class="pine-card" aria-hidden="true"><span class="fname">strategy.pine</span>
-<code><i>fast</i> = ta.ema(close, 50)
-<i>slow</i> = ta.ema(close, 200)
-<b>if</b> ta.crossover(fast, slow)
-    strategy.entry(<s>"L"</s>, strategy.long)</code></div>
-<div class="ticket" role="img" aria-label="MT5 order: buy XAUUSD 0.02 lots with stop loss and take profit">
-<div class="t-head"><span>MT5 order</span><span class="live" id="live">4150.00</span></div>
-<div class="t-row"><span>Symbol</span><b>XAUUSD</b></div>
-<div class="t-row"><span>Type</span><b class="buyc">Buy 0.02</b></div>
-<div class="t-row"><span>Stop loss</span><b>4142.00</b></div>
-<div class="t-row"><span>Take profit</span><b>4166.00</b></div>
-</div>
-</div>
-<p class="scene-note">[[h_note]]</p>
 </div>
 </section>
 
@@ -36,9 +26,9 @@
 <h2>[[g_h]]</h2>
 <p class="lead">[[g_lead]]</p>
 <div class="grid3" style="margin-top:20px">
-<div class="card bot"><h3>TrendBreak Gold</h3><p>[[g1]]</p><p class="two-p"><span>[[p_dir]] <b>{D500}</b></span><span>MQL5 [[g_or|$500|$49]]</span></p><div class="btns"><a class="btn" href="order.html?i=trend">[[o_d]]</a><a class="btn alt" href="https://www.mql5.com/en/market/product/216817" rel="noopener">[[g_go]]</a></div></div>
-<div class="card bot"><h3>GoldStride Intraday</h3><p>[[g2]]</p><p class="two-p"><span>[[p_dir]] <b>{D500}</b></span><span>MQL5 [[g_or|$500|$59]]</span></p><div class="btns"><a class="btn" href="order.html?i=stride">[[o_d]]</a><a class="btn alt" href="https://www.mql5.com/en/market/product/216824" rel="noopener">[[g_go]]</a></div></div>
-<div class="card bot"><h3>Gold Triad Fast</h3><p>[[g3]]</p><p class="two-p"><span>[[p_dir]] <b>{D1000}</b></span><span>MQL5 [[g_or|$1,000|$100]]</span></p><div class="btns"><a class="btn" href="order.html?i=triad">[[o_d]]</a><a class="btn alt" href="https://www.mql5.com/en/market/product/217744" rel="noopener">[[g_go]]</a></div></div>
+<div class="card bot"><img src="assets/sky/bot-trend.webp" width="620" height="1080" alt="" loading="lazy"><h3>TrendBreak Gold</h3><p>[[g1]]</p><p class="two-p"><span>[[p_dir]] <b>{D500}</b></span><span>MQL5 [[g_or|$500|$49]]</span></p><div class="btns"><a class="btn" href="order.html?i=trend">[[o_d]]</a><a class="btn alt" href="https://www.mql5.com/en/market/product/216817" rel="noopener">[[g_go]]</a></div></div>
+<div class="card bot"><img src="assets/sky/bot-stride.webp" width="620" height="1080" alt="" loading="lazy"><h3>GoldStride Intraday</h3><p>[[g2]]</p><p class="two-p"><span>[[p_dir]] <b>{D500}</b></span><span>MQL5 [[g_or|$500|$59]]</span></p><div class="btns"><a class="btn" href="order.html?i=stride">[[o_d]]</a><a class="btn alt" href="https://www.mql5.com/en/market/product/216824" rel="noopener">[[g_go]]</a></div></div>
+<div class="card bot"><img src="assets/sky/bot-triad.webp" width="620" height="1080" alt="" loading="lazy"><h3>Gold Triad Fast</h3><p>[[g3]]</p><p class="two-p"><span>[[p_dir]] <b>{D1000}</b></span><span>MQL5 [[g_or|$1,000|$100]]</span></p><div class="btns"><a class="btn" href="order.html?i=triad">[[o_d]]</a><a class="btn alt" href="https://www.mql5.com/en/market/product/217744" rel="noopener">[[g_go]]</a></div></div>
 </div>
 <p class="small" style="margin-top:14px">[[g_n]]</p>
 </div></section>

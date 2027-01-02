@@ -25,21 +25,12 @@ BOTS = [('trend', 500, 'TrendBreak Gold', 'TrendBreak Gold (MT5)', 'MQL5', MQL +
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'docs')
 
-NAV = [
-    ('order.html', 'Order'),
-    ('contact.html', 'Contact'),
+NAV = [   # the five that matter; every other page is linked from the home page and the footer
     ('index.html#bots', 'Gold bots'),
     ('custom-crypto-trading-bot.html', 'Crypto bots'),
-    ('crypto-arbitrage-bot.html', 'Arbitrage bot'),
-    ('crypto-arbitrage-calculator.html', 'Arbitrage calculator'),
-    ('pine-script-to-mt5.html', 'Pine to MT5'),
-    ('xauusd-lot-size-calculator.html', 'Gold lot size'),
-    ('forex-lot-size-calculator.html', 'Forex lot size'),
-    ('pip-value-calculator.html', 'Pip value'),
-    ('telegram-signal-copier-mt5.html', 'Signal copier'),
-    ('tradingview-alerts-to-mt5.html', 'Alerts to MT5'),
-    ('mt5-ea-guide.html', 'EA guide'),
-    ('mt5-ea-kaise-banwayein.html', 'Urdu'),
+    ('index.html#tools', 'Free tools'),
+    ('index.html#hire', 'Prices'),
+    ('contact.html', 'Contact'),
 ]
 
 # ---- money settings: fill these in to switch each one on. Empty = hidden. ----
@@ -141,24 +132,28 @@ HEAD = '''<!DOCTYPE html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
-<meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#1240e0">
+<meta property="og:image" content="%s/assets/sky/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10174a">
 <meta name="google-site-verification" content="8qqaK3TCgr9NzYvJz9P9WUsTXbviXWaueoZxMj81qQY" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/gabarito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 {adsense}{extra_head}
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header class="top"><div class="wrap">
-<a class="brand" href="index.html">Bot<span>rada</span></a><span class="tagline">{tag}</span>
-{lang}<nav class="nav" aria-label="Main">{nav}</nav>
+<header class="top{over}"><div class="wrap">
+<a class="brand" href="index.html">Bot<span>rada</span></a>
+<nav class="nav" aria-label="Main">{nav}</nav>{lang}
+<details class="more"><summary>{menu}</summary><nav>{nav}</nav></details>
 </div></header>
 <main>
-'''
+'''.replace('%s/assets', SITE + '/assets', 1)
+ARABIC = '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">\n'
+HOME_CSS = '<link rel="stylesheet" href="assets/home.css">\n'
 
 CTA = '''<section class="band cta" id="order"><div class="wrap">
 <div><h2>{h}</h2><p class="lead">{p}</p></div>
@@ -246,8 +241,8 @@ def page(slug, title, desc, body, faqs=None, cta=None, scripts='', extra_head=''
     nav = ''.join('<a href="{}"{}>{}</a>'.format(h, ' aria-current="page"' if h == slug else '', t) for h, t in NAV)
     data = ld or (faq_ld(faqs) if faqs else {"@context": "https://schema.org", "@type": "WebPage", "name": title})
     ads = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" crossorigin="anonymous"></script>\n' % ADSENSE_CLIENT) if ADSENSE_CLIENT else ''
-    out = HEAD.format(title=html.escape(title), desc=html.escape(desc), url=url, brand=BRAND, nav=nav, alts=alternates(slug), lang=switcher('en', slug), tag=W['en']['tag'],
-                      adsense=ads, extra_head=extra_head, ld=json.dumps(data, ensure_ascii=False))
+    out = HEAD.format(title=html.escape(title), desc=html.escape(desc), url=url, brand=BRAND, nav=nav, alts=alternates(slug), lang=switcher('en', slug), menu='Menu', over=' over' if slug == 'index.html' else '',
+                      adsense=ads, extra_head=extra_head + (HOME_CSS if slug == 'index.html' else ''), ld=json.dumps(data, ensure_ascii=False))
     b = body.replace('{FIVERR_EA}', FIVERR_EA).replace('{FIVERR_ARB}', FIVERR_ARB).replace('{FIVERR}', FIVERR).replace('{UPWORK}', UPWORK).replace('{CONTRA}', CONTRA).replace('{YOUTUBE}', YOUTUBE).replace('{TIKTOK}', TIKTOK).replace('{GITHUB}', GITHUB)
     for k, v in AFF.items():
         b = b.replace(k, v)
@@ -295,11 +290,9 @@ def loc_page(code, slug):
     nav = ''.join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == slug else '', w[k]) for h, k in (
         ('custom-crypto-trading-bot.html', 'n_bot'), ('crypto-arbitrage-calculator.html', 'n_calc'), ('index.html#bots', 'n_gold'), ('order.html', 'd_h1'), ('contact.html', 'q_n')))
     head = HEAD.format(title=html.escape(w[t + '_t']), desc=html.escape(w[t + '_d']), url=full(code, slug), brand=BRAND, nav=nav, alts=alternates(slug),
-                       lang=switcher(code, slug), tag=w['tag'], adsense='', extra_head='', ld=json.dumps(faq_ld(faqs) if faqs and slug != 'index.html' else
+                       lang=switcher(code, slug), menu=w['menu'], over=' over' if slug == 'index.html' else '', adsense='', extra_head=(ARABIC if code == 'ar' else '') + (HOME_CSS if slug == 'index.html' else ''), ld=json.dumps(faq_ld(faqs) if faqs and slug != 'index.html' else
                        {"@context": "https://schema.org", "@type": "ContactPage" if slug == 'contact.html' else "WebPage", "name": w[t + '_t'], "inLanguage": code}, ensure_ascii=False))
     head = head.replace('<html lang="en">', '<html lang="%s"%s>' % (code, ' dir="rtl"' if code == 'ar' else ''), 1)
-    if code == 'ar':
-        head = head.replace('family=Space+Grotesk:wght@600;700', 'family=Space+Grotesk:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700')
     cta = CTA.format(h='[[x_h]]', p='[[x_p]]', fiverr=gig, upwork=UPWORK).replace('Order direct', '[[o_d]]').replace('Order on Fiverr', '[[o_f]]').replace('Hire on Upwork', '[[o_u]]')
     out = read('i18n/' + src).replace('{FAQ}', faq_html(faqs)) + ('' if slug in ('order.html', 'contact.html') else cta) + LOC_FOOT + ask(code, slug)
     out = tpl(out, code)
@@ -309,7 +302,7 @@ def loc_page(code, slug):
     out += '<script>window.L = %s;</script>\n' % json.dumps(strings, ensure_ascii=False).replace('</', '<\\/')
     out += read(js) + '\n<script src="assets/lang.js"></script>\n'
     if GOATCOUNTER: out += '<script data-goatcounter="https://%s.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n' % GOATCOUNTER
-    out = (head + out + '</body>\n</html>\n').replace('href="assets/', 'href="../assets/').replace('src="assets/', 'src="../assets/')
+    out = (head + out + '</body>\n</html>\n').replace('href="assets/', 'href="../assets/').replace('src="assets/', 'src="../assets/').replace('srcset="assets/', 'srcset="../assets/')
     os.makedirs(os.path.join(OUT, code), exist_ok=True)
     with open(os.path.join(OUT, code, slug), 'w', encoding='utf-8') as f:
         f.write(fill(out))
@@ -326,16 +319,16 @@ def bot_page(b):
             '<tr><td>%s</td><td class="n">%s</td></tr>' % tuple(r) for r in t['rows']))
     body = '''<section class="band"><div class="wrap cols">
 <div class="prose"><h1>%s</h1><p class="lead">%s</p>%s</div>
-<div class="result" style="align-self:start"><div class="prices"><div><div class="k">Direct</div><div class="fig-num">{D%d}</div><p class="k">You save $%s</p></div>
+<div class="with-bot"><img src="assets/sky/bot-%s.webp" width="620" height="1080" alt=""><div class="result"><div class="prices"><div><div class="k">Direct</div><div class="fig-num">{D%d}</div><p class="k">You save $%s</p></div>
 <div class="alt-price"><div class="k">On MQL5</div><div class="fig-num">%s</div><p class="k">%s</p></div></div>
 <div class="btns" style="margin-top:0"><a class="btn" href="order.html?i=%s">Order direct</a><a class="btn alt" href="%s" rel="noopener">Free demo on MQL5</a></div>
-<p class="small k" style="margin:0">Run the free demo in your own strategy tester before you buy. A direct order is a licence for one MT5 account number.</p></div>
+<p class="small k" style="margin:0">Run the free demo in your own strategy tester before you buy. A direct order is a licence for one MT5 account number.</p></div></div>
 </div></section>
 <section class="band zone"><div class="wrap"><h2>The backtest, good and bad years</h2><div class="grid2" style="margin-top:18px">%s</div>
 <p class="small" style="margin-top:14px">%s Past results do not guarantee future results.</p></div></section>
 <section class="band"><div class="wrap cols"><div class="prose"><h2>How it trades</h2><ul>%s</ul></div><div class="prose"><h2>Before you buy</h2><ul>%s</ul></div></div></section>
 <section class="band zone"><div class="wrap prose"><h2>Questions about %s</h2>{FAQ}
-<p class="small" style="margin-top:18px">%s</p></div></section>''' % (b['h1'], b['lead'], ''.join('<p>%s</p>' % x for x in b['intro']), price, '{:,}'.format(price - direct(price)), usd,
+<p class="small" style="margin-top:18px">%s</p></div></section>''' % (b['h1'], b['lead'], ''.join('<p>%s</p>' % x for x in b['intro']), key, price, '{:,}'.format(price - direct(price)), usd,
         ('or %s a month' % rent) if rent else 'one-time price', key, url, tests, b['note'], ''.join('<li>%s</li>' % x for x in b['how']), ''.join('<li>%s</li>' % x for x in b['before']), name,
         ' &middot; '.join('<a href="%s">%s</a>' % x for x in [('trendbreak-gold.html', 'TrendBreak Gold'), ('goldstride-intraday.html', 'GoldStride Intraday'), ('gold-triad-fast.html', 'Gold Triad Fast'), ('xauusd-lot-size-calculator.html', 'XAUUSD lot size calculator')] if x[1] != name))
     faqs = [tuple(x) for x in b['faqs']]

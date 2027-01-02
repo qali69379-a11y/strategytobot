@@ -1,86 +1,109 @@
-<section class="hero">
-<div class="wrap">
-<div class="hero-text">
-<h1>Your TradingView strategy, trading by itself on MT5</h1>
-<p class="lead">Free tools to check your Pine Script, test Telegram signal formats and size gold trades. When you are ready, order the bot direct or on Fiverr, with the full source code in your hands.</p>
-<div class="btns"><a class="btn" href="pine-script-to-mt5.html">Check my Pine Script</a><a class="btn alt" href="#hire">See prices</a></div>
+<section class="sky" id="top">
+<div class="stage">
+<div class="frame" aria-hidden="true">
+<picture class="lay bg"><source media="(max-aspect-ratio:1/1)" srcset="assets/sky/night-m-bg.webp" width="1000" height="1900"><img src="assets/sky/night-d-bg.webp" width="2200" height="1237" alt="" fetchpriority="high"></picture>
+<picture class="lay bg dawn"><source media="(max-aspect-ratio:1/1)" srcset="assets/sky/dawn-m-bg.webp" width="1000" height="1900"><img src="assets/sky/dawn-d-bg.webp" width="2200" height="1237" alt="" loading="lazy"></picture>
+<img class="moon" src="assets/sky/moon.webp" width="360" height="360" alt="">
+<div class="lay front"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/sky/night-m-fg.webp" width="1000" height="1900"><img src="assets/sky/night-d-fg.webp" width="2200" height="1237" alt="" fetchpriority="high"></picture>
+<picture class="dawn"><source media="(max-aspect-ratio:1/1)" srcset="assets/sky/dawn-m-fg.webp" width="1000" height="1900"><img src="assets/sky/dawn-d-fg.webp" width="2200" height="1237" alt="" loading="lazy"></picture>
+<span class="look d" id="look-d"></span><span class="look m" id="look-m"></span></div>
 </div>
-<div class="scene" id="scene">
-<svg id="chart" aria-hidden="true"></svg>
-<div class="pine-card" aria-hidden="true"><span class="fname">strategy.pine</span>
-<code><i>fast</i> = ta.ema(close, 50)
-<i>slow</i> = ta.ema(close, 200)
-<b>if</b> ta.crossover(fast, slow)
-    strategy.entry(<s>"L"</s>, strategy.long)</code></div>
-<div class="ticket" role="img" aria-label="MT5 order: buy XAUUSD 0.02 lots with stop loss and take profit">
-<div class="t-head"><span>MT5 order</span><span class="live" id="live">4150.00</span></div>
-<div class="t-row"><span>Symbol</span><b>XAUUSD</b></div>
-<div class="t-row"><span>Type</span><b class="buyc">Buy 0.02</b></div>
-<div class="t-row"><span>Stop loss</span><b>4142.00</b></div>
-<div class="t-row"><span>Take profit</span><b>4166.00</b></div>
+<div class="say open" id="open">
+<h1>You sleep.<br>Your rules stay awake.</h1>
+<p>I turn your trading rules or TradingView strategy into a bot for MT5 or a crypto exchange. You get the full source code.</p>
+<div class="btns"><a class="btn sun" href="order.html">Send me your rules</a><a class="btn glass" href="#hire">See prices</a></div>
 </div>
-</div>
-<p class="scene-note">Illustration: a Pine Script rule placing a buy with stop loss and take profit on MT5.</p>
+<ol class="night" id="night" aria-label="An example night">
+<li data-t="11:40 PM"><b>Price touches your level</b><span>Your rule needs one more condition, so the bot waits. No guessing.</span></li>
+<li data-t="1:15 AM"><b>The rule is complete</b><span>It buys 0.02 lots and sends the stop loss in the same order.</span></li>
+<li data-t="3:07 AM"><b>Gold drops</b><span>This is where people move the stop. The bot leaves it alone.</span></li>
+<li data-t="3:52 AM"><b>The stop is hit</b><span>You lose what you planned to lose. Bots have losing trades too.</span></li>
+<li data-t="6:30 AM"><b>Good morning</b><span>Every step is written down. You read it with your coffee.</span></li>
+</ol>
+<p class="clock" id="clock" aria-hidden="true"></p>
+<p class="nudge" id="nudge" aria-hidden="true">Scroll<span> through the night</span></p>
 </div>
 </section>
 
-<section class="band"><div class="wrap">
-<h2>Free tools for crypto, MT5 and TradingView traders</h2>
-<p class="lead">Each tool answers one job in seconds and shows what a bot would need to do the same thing.</p>
-<div class="grid3" style="margin-top:20px">
-<a class="card" href="crypto-arbitrage-calculator.html"><h3>Crypto arbitrage calculator</h3><p>What a price gap is worth after fees and slippage, on two exchanges or in a triangle, and the gap you need to break even.</p><span class="go">Check a gap &rarr;</span></a>
-<a class="card" href="pine-script-to-mt5.html"><h3>Pine Script to MT5 check</h3><p>Paste a TradingView script. See which of 33 features need special care in MQL5 and how big the job is.</p><span class="go">Check a script &rarr;</span></a>
-<a class="card" href="telegram-signal-copier-mt5.html"><h3>Telegram signal tester</h3><p>Paste a signal from your channel. See what a copier reads: side, symbol, entry, SL, every TP and its risk-to-reward.</p><span class="go">Test a signal &rarr;</span></a>
-<a class="card" href="xauusd-lot-size-calculator.html"><h3>XAUUSD lot size calculator</h3><p>Balance, risk and stop in, gold lot size out, with a table for other stop sizes. Roman Urdu guide included.</p><span class="go">Size a trade &rarr;</span></a>
-<a class="card" href="tradingview-alerts-to-mt5.html"><h3>TradingView alerts to MT5</h3><p>Build the JSON alert message for a webhook bridge and see each link from alert to broker.</p><span class="go">Build an alert &rarr;</span></a>
-<a class="card" href="forex-lot-size-calculator.html"><h3>Forex lot size calculator</h3><p>Lot size for 15 pairs, JPY pairs and crosses included, with a table for other stop sizes.</p><span class="go">Size a forex trade &rarr;</span></a>
-<a class="card" href="pip-value-calculator.html"><h3>Pip value calculator</h3><p>What one pip is worth in dollars on any lot size, and what a full move pays or costs.</p><span class="go">Check pip value &rarr;</span></a>
-<a class="card" href="xauusdm-contract-size.html"><h3>XAUUSDm contract size</h3><p>Value of a $1 move and of each point on your gold symbol, for 2 or 3 digit prices and cent accounts.</p><span class="go">Check your gold symbol &rarr;</span></a>
-<a class="card" href="mt5-ea-kaise-banwayein.html" lang="ur-Latn"><h3>MT5 EA kaise banwayein</h3><p>Roman Urdu guide: EA kya hai, kharcha kitna, dhoke se kaise bachein, aur rules ka message tayyar karo.</p><span class="go">Guide parho &rarr;</span></a>
+<section class="band duel"><div class="wrap">
+<div class="duel-head"><h2>One bad trade, two ways to take it</h2><p class="lead">Drag the handle and watch the same gold trade with your stop loss moved by hand, and with a bot that leaves it where you put it.</p></div>
+<div class="duel-box">
+<div class="tally"><div class="you"><span>You, by hand</span><b id="d-you">$0</b><em id="d-yq"></em></div><div class="it"><span>The bot</span><b id="d-bot">$0</b><em id="d-bq"></em></div></div>
+<svg id="d-svg" viewBox="0 0 1000 380" preserveAspectRatio="none" role="img" aria-label="Gold price falling through two stop losses"></svg>
+<label class="vh" for="d-r">Time in the trade</label><input id="d-r" type="range" min="0" max="1000" value="580">
+</div>
+<p class="small">Made-up prices, to show the idea. A real stop can fill a little past its level when price jumps.</p>
+</div></section>
+
+<section class="band tools" id="tools"><div class="wrap">
+<h2>Use these free, right now</h2>
+<div class="bench">
+<form class="calc" id="calc">
+<h3>How many lots of gold?</h3>
+<div class="knob"><label for="k-b">Account balance</label><output id="o-b" for="k-b"></output><input id="k-b" type="range" min="0" max="100" value="45"></div>
+<div class="knob"><label for="k-r">Risk on this trade</label><output id="o-r" for="k-r"></output><input id="k-r" type="range" min="1" max="20" value="4"></div>
+<div class="knob"><label for="k-s">Stop loss distance</label><output id="o-s" for="k-s"></output><input id="k-s" type="range" min="1" max="40" value="8"></div>
+<p class="lots"><b id="o-l">0.02</b> <span>lots of XAUUSD</span></p>
+<p class="risk" id="o-n"></p>
+<a href="xauusd-lot-size-calculator.html">Open the full gold calculator</a>
+</form>
+<div class="shelf">
+<div><h3>Before you place a trade</h3><ul>
+<li><a href="forex-lot-size-calculator.html">Forex lot size calculator</a><span>15 pairs, JPY pairs and crosses included</span></li>
+<li><a href="pip-value-calculator.html">Pip value calculator</a><span>What one pip is worth on any lot size</span></li>
+<li><a href="xauusdm-contract-size.html">XAUUSDm contract size</a><span>What a $1 move is worth on your gold symbol</span></li></ul></div>
+<div><h3>Before you order a bot</h3><ul>
+<li><a href="pine-script-to-mt5.html">Pine Script to MT5 check</a><span>Which of 33 features need care in MQL5</span></li>
+<li><a href="telegram-signal-copier-mt5.html">Telegram signal tester</a><span>See what a copier reads in your channel</span></li>
+<li><a href="tradingview-alerts-to-mt5.html">TradingView alerts to MT5</a><span>Build the alert message for a webhook bridge</span></li></ul></div>
+<div><h3>Crypto</h3><ul>
+<li><a href="crypto-arbitrage-calculator.html">Crypto arbitrage calculator</a><span>What a price gap is worth after fees</span></li>
+<li><a href="crypto-arbitrage-bot.html">Free arbitrage scanner</a><span>Live gaps between five exchanges</span></li></ul></div>
+<div><h3>Read first</h3><ul>
+<li><a href="mt5-ea-guide.html">How to get an MT5 EA built</a><span>Costs, steps and how to avoid scams</span></li>
+<li><a href="mt5-ea-kaise-banwayein.html" lang="ur-Latn">MT5 EA kaise banwayein</a><span lang="ur-Latn">Wohi guide, Roman Urdu mein</span></li></ul></div>
+</div>
 </div>
 </div></section>
 
-<section class="band zone"><div class="wrap">
-<h2>From your rules to a running bot</h2>
-<div class="grid3" style="margin-top:18px">
-<div class="panel"><h3>Check it free</h3><p>Run your script or signal through the tools. You see the tricky parts before anyone quotes a price.</p></div>
-<div class="panel"><h3>Send your file first</h3><p>Send your Pine Script, EA or rules by email, or on Fiverr or Upwork. Scope and price are confirmed before you order.</p></div>
-<div class="panel"><h3>Get tested source code</h3><p>The EA is tested in the MT5 Strategy Tester before delivery. You get the full .mq5 source with adjustable inputs.</p></div>
+<section class="band crew" id="bots"><div class="wrap">
+<h2>Three gold bots, ready to run on MT5</h2>
+<p class="lead">Each has a free demo on the official MQL5 Market. Buy it there, or order direct for 10% less.</p>
+<div class="line">
+<article><img src="assets/sky/bot-trend.webp" width="620" height="1080" alt="Gold robot sitting calmly with half-closed eyes" loading="lazy">
+<h3><a href="trendbreak-gold.html">TrendBreak Gold</a></h3><p class="mood">The patient one</p>
+<p>Follows slow trends on the 4-hour chart. About 1 in 3 backtest trades won, with small losing years in 2022 and 2024.</p>
+<p class="cost"><b>{D500}</b> direct <span>MQL5 $500, or $49 a month</span></p>
+<div class="btns"><a class="btn" href="order.html?i=trend">Order direct</a><a class="btn alt" href="trendbreak-gold.html">Read the test</a></div></article>
+<article><img src="assets/sky/bot-stride.webp" width="620" height="1080" alt="Copper robot in mid-run" loading="lazy">
+<h3><a href="goldstride-intraday.html">GoldStride Intraday</a></h3><p class="mood">The sprinter</p>
+<p>Catches 15-minute breakouts with a trailing stop. About 4 in 10 backtest trades won, and 2022 was a losing year.</p>
+<p class="cost"><b>{D500}</b> direct <span>MQL5 $500, or $59 a month</span></p>
+<div class="btns"><a class="btn" href="order.html?i=stride">Order direct</a><a class="btn alt" href="goldstride-intraday.html">Read the test</a></div></article>
+<article><img src="assets/sky/bot-triad.webp" width="620" height="1080" alt="Champagne-coloured robot with three eyes" loading="lazy">
+<h3><a href="gold-triad-fast.html">Gold Triad Fast</a></h3><p class="mood">The one with three eyes</p>
+<p>Reads the 1, 3 and 5-minute charts, 8 to 9 trades a day in the 2026 test. Needs $3,000 or more: a $1,000 backtest was down 60% at its worst point.</p>
+<p class="cost"><b>{D1000}</b> direct <span>MQL5 $1,000, or $100 a month</span></p>
+<div class="btns"><a class="btn" href="order.html?i=triad">Order direct</a><a class="btn alt" href="gold-triad-fast.html">Read the test</a></div></article>
 </div>
+<p class="small">No martingale and no grid in any of them. Prices from December 2026; MQL5 shows the current one. Backtests are not a promise of future results.</p>
 </div></section>
 
-<section class="band" id="bots"><div class="wrap">
-<h2>Ready-made gold bots for MT5</h2>
-<p class="lead">Each one has a free demo on the official MQL5 Market. Buy it there, or order direct for 10% less.</p>
-<div class="grid3" style="margin-top:20px">
-<div class="card bot"><h3><a href="trendbreak-gold.html">TrendBreak Gold</a></h3><p>Slow trend bot for the 4-hour gold chart, no martingale and no grid. About 1 in 3 backtest trades won, with small losing years in 2022 and 2024.</p><p class="two-p"><span>Direct <b>{D500}</b></span><span>MQL5 $500 or $49 a month</span></p><div class="btns"><a class="btn" href="order.html?i=trend">Order direct</a><a class="btn alt" href="trendbreak-gold.html">Read the test</a></div></div>
-<div class="card bot"><h3><a href="goldstride-intraday.html">GoldStride Intraday</a></h3><p>15-minute gold breakouts with a trailing stop, no martingale and no grid. About 4 in 10 backtest trades won, and 2022 was a losing year.</p><p class="two-p"><span>Direct <b>{D500}</b></span><span>MQL5 $500 or $59 a month</span></p><div class="btns"><a class="btn" href="order.html?i=stride">Order direct</a><a class="btn alt" href="goldstride-intraday.html">Read the test</a></div></div>
-<div class="card bot"><h3><a href="gold-triad-fast.html">Gold Triad Fast</a></h3><p>A pullback strategy on the 1, 3 and 5-minute charts, no martingale and no grid, about 8 to 9 trades a day in the 2026 test. Needs $3,000 or more: a $1,000 backtest was down 60% at its worst point.</p><p class="two-p"><span>Direct <b>{D1000}</b></span><span>MQL5 $1,000 or $100 a month</span></p><div class="btns"><a class="btn" href="order.html?i=triad">Order direct</a><a class="btn alt" href="gold-triad-fast.html">Read the test</a></div></div>
-</div>
-<p class="small" style="margin-top:14px">Prices from December 2026; MQL5 shows the current one. Backtests are not a promise of future results.</p>
+<section class="band menu-card" id="hire"><div class="wrap">
+<div class="intro"><h2>What a custom bot costs</h2>
+<p>I am Qadir Ali. I have been building Python and MT5 bots since 2024. Send the rules first: you get the scope and a fixed price before you pay anything.</p>
+<p class="small">On Fiverr and Upwork the platform holds your money until you accept the delivery. Ordering direct is 10% less. Starting prices from December 2026.</p>
+<div class="btns"><a class="btn sun" href="order.html">Send me your rules</a><a class="btn glass" href="{FIVERR_EA}" rel="noopener">MT5 gig on Fiverr</a><a class="btn glass" href="{CONTRA}" rel="noopener">Contra portfolio</a></div></div>
+<ul class="rates">
+<li><a href="order.html?i=fix"><span>Fix or small change to an MT5 bot</span><b>{D50}</b><em>$50 on Fiverr</em></a></li>
+<li><a href="order.html?i=ea"><span>MT5 bot from your rules or Pine Script</span><b>{D120}</b><em>$120 on Fiverr</em></a></li>
+<li><a href="order.html?i=ea2"><span>Advanced MT5 bot: several symbols, panel, Telegram alerts</span><b>{D250}</b><em>$250 on Fiverr</em></a></li>
+<li><a href="order.html?i=tri"><span>Crypto arbitrage bot with kill switch and testnet mode</span><b>{D100}</b><em>$100 on Fiverr</em></a></li>
+<li><a href="{UPWORK}" rel="noopener"><span>Signal copiers, webhook bridges, Python bots by the hour</span><b>$25</b><em>an hour on Upwork</em></a></li>
+</ul>
 </div></section>
 
-<section class="band" id="hire"><div class="wrap">
-<div class="cols">
-<div>
-<h2>Services and starting prices</h2>
-<p>Built by Qadir Ali, a Python and MT5 bot developer working since 2024. Order direct for 10% less, or on Fiverr or Upwork, where the platform holds your money until you accept the delivery.</p>
-<p class="small">Prices as listed on Fiverr and Upwork in December 2026. The final price is confirmed after your rules or script are reviewed.</p>
-<div class="btns"><a class="btn" href="order.html">Order direct</a><a class="btn alt" href="{FIVERR_EA}" rel="noopener">MT5 EA gig on Fiverr</a><a class="btn alt" href="{UPWORK}" rel="noopener">Upwork profile</a><a class="btn alt" href="{CONTRA}" rel="noopener">Contra portfolio</a></div>
-</div>
-<div class="scroll"><table class="stack">
-<thead><tr><th>Service</th><th>Platform</th><th class="n">Direct, from</th><th class="n">Fiverr, from</th></tr></thead>
-<tbody>
-<tr><td data-l="Service">EA fix or small change</td><td data-l="Platform">MT5</td><td class="n" data-l="Direct, from"><a href="order.html?i=fix">{D50}</a></td><td class="n" data-l="Fiverr, from"><a href="{FIVERR_EA}" rel="noopener">$50</a></td></tr>
-<tr><td data-l="Service">Custom EA from your rules or Pine Script</td><td data-l="Platform">MT5</td><td class="n" data-l="Direct, from"><a href="order.html?i=ea">{D120}</a></td><td class="n" data-l="Fiverr, from"><a href="{FIVERR_EA}" rel="noopener">$120</a></td></tr>
-<tr><td data-l="Service">Advanced EA: multi-symbol, on-chart panel, Telegram alerts</td><td data-l="Platform">MT5</td><td class="n" data-l="Direct, from"><a href="order.html?i=ea2">{D250}</a></td><td class="n" data-l="Fiverr, from"><a href="{FIVERR_EA}" rel="noopener">$250</a></td></tr>
-<tr><td data-l="Service"><a href="custom-crypto-trading-bot.html">Crypto arbitrage bot</a> with kill switch and testnet mode</td><td data-l="Platform">Binance, OKX, Bybit</td><td class="n" data-l="Direct, from"><a href="order.html?i=tri">{D100}</a></td><td class="n" data-l="Fiverr, from"><a href="{FIVERR_ARB}" rel="noopener">$100</a></td></tr>
-<tr><td data-l="Service">Hourly work: signal copiers, webhook bridges, Python bots</td><td data-l="Platform">Any</td><td class="n" data-l="Upwork" colspan="2"><a href="{UPWORK}" rel="noopener">Upwork $25/hr</a></td></tr>
-</tbody></table></div>
-</div>
-</div></section>
-
-<section class="band zone"><div class="wrap prose">
+<section class="band ask-first"><div class="wrap prose">
 <h2>Questions before you order</h2>
 {FAQ}
 </div></section>

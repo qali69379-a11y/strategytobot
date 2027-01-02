@@ -7,11 +7,11 @@
 .one .side{display:none}
 .one .main{display:flex}
 .bar{flex:none;display:flex;align-items:center;gap:10px;min-height:60px;padding:6px 8px 6px 16px;background:var(--strip);color:#fff}
-.bar>b{flex:1;font:700 20px/1.2 "Space Grotesk",Inter,sans-serif}
+.bar>b{flex:1;font:700 20px/1.2 Gabarito,Onest,sans-serif}
 .bar .who{flex:1;min-width:0}
-.bar .who b{display:block;font:600 17px/1.3 "Space Grotesk",Inter,sans-serif}
+.bar .who b{display:block;font:600 17px/1.3 Gabarito,Onest,sans-serif}
 .bar .who span{display:block;font-size:13px;line-height:1.35;color:#dfe6ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:8px;background:none;color:#fff;font:400 24px/1 Inter,sans-serif;text-decoration:none;cursor:pointer}
+.ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:8px;background:none;color:#fff;font:400 24px/1 Onest,sans-serif;text-decoration:none;cursor:pointer}
 .back{font-size:36px;margin-inline-start:-10px}
 .net{display:none;font-size:13px;background:#c8283a;border-radius:10px;padding:3px 9px}
 .cut .net{display:block}
@@ -28,7 +28,7 @@
 .item time,.item .g{font-size:13px;line-height:1.35;color:var(--mute)}
 .item .s{font-size:14.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item.new .s,.item.new .l b{color:var(--ink);font-weight:700}
-.item .n{flex:none;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:#d8243c;color:#fff;font:700 13px/24px Inter,sans-serif;text-align:center}
+.item .n{flex:none;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:#d8243c;color:#fff;font:700 13px/24px Onest,sans-serif;text-align:center}
 .empty{margin:auto;padding:28px 24px;max-width:34ch;text-align:center;color:var(--mute)}
 .more{flex:none;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--zone)}
 .more .small{white-space:pre-line;overflow-wrap:anywhere;margin:0 0 10px}
@@ -42,7 +42,7 @@
 .quick{flex:none;display:grid;gap:8px;max-height:40%;overflow-y:auto;padding:10px 12px 2px;border-top:1px solid var(--line)}
 .quick .chip{border-radius:10px;text-align:start;line-height:1.4;padding:9px 12px}
 .say{flex:none;display:flex;align-items:flex-end;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
-.say textarea{flex:1;min-width:0;min-height:46px;max-height:150px;height:46px;padding:10px 12px;resize:none;white-space:pre-wrap;overflow-x:hidden;font:16px/1.4 Inter,system-ui,sans-serif}
+.say textarea{flex:1;min-width:0;min-height:46px;max-height:150px;height:46px;padding:10px 12px;resize:none;white-space:pre-wrap;overflow-x:hidden;font:16px/1.4 Onest,system-ui,sans-serif}
 .warn{display:block;font-size:13.5px;line-height:1.4;color:var(--warn);font-weight:600;margin:4px 0 0}
 .warn[hidden]{display:none}
 .pay{display:grid;gap:8px;margin-top:4px}
@@ -59,7 +59,7 @@
 .offer::backdrop{background:rgba(3,10,50,.55)}
 .offer form{display:grid;gap:12px}
 .offer h2,.offer p,.offer label{margin:0}
-.offer textarea{min-height:100px;white-space:pre-wrap;font:16px/1.4 Inter,system-ui,sans-serif}
+.offer textarea{min-height:100px;white-space:pre-wrap;font:16px/1.4 Onest,system-ui,sans-serif}
 @media(min-width:860px){.side,.one .side{display:flex;flex:0 0 340px;border-inline-end:1px solid var(--line)}.main{display:flex}.back{display:none}}
 .orig{margin-top:7px;padding-top:7px;border-top:1px solid rgba(128,140,180,.45);font-size:13.5px;line-height:1.45;opacity:.85}
 .orig span{display:block;font-size:12px;font-weight:600}
@@ -69,3 +69,4 @@
 .ask-him .sense{padding:8px 12px;border-inline-start:3px solid var(--co);background:var(--bg);font-weight:600}
 .msg .acts{margin-top:10px}
 .msg.user.ai.wide{padding:12px;background:var(--zone)}
+#app>.btn{align-self:center;margin-inline-end:20px}

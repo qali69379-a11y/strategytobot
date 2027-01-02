@@ -1,5 +1,6 @@
 name: Português
 tag: Robôs de trading sob medida
+menu: Menu
 bar: Esta página está disponível em português.
 go: Ler em português
 n_bot: Robôs de cripto

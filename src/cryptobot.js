@@ -22,7 +22,7 @@
     $('price').textContent = p; $('inc').textContent = inc; $('msg').textContent = text();
     $('fp').textContent = at ? t('p_on', 'On {p}').replace('{p}', 'Fiverr') + ': ' + at : '';
     $('mail').href = 'mailto:{EMAIL}?subject=' + encodeURIComponent('Order: crypto trading bot') + '&body=' + encodeURIComponent(text() + (at ? '\n\nDirect price on the site: ' + p : ''));
-    for (const b of $('ex').children) { const s = on.has(b.dataset.e); b.setAttribute('aria-pressed', s); b.style.cssText = s ? 'background:var(--co);border-color:var(--co);color:#fff' : ''; }
+    for (const b of $('ex').children) { const s = on.has(b.dataset.e); b.setAttribute('aria-pressed', s); b.style.cssText = s ? 'background:var(--co);border-color:var(--co);color:var(--bg)' : ''; }
     $('said').textContent = '';
   };
   $('ex').addEventListener('click', e => { const k = e.target.dataset.e; if (!k) return; on.has(k) ? on.delete(k) : on.add(k); render(); });

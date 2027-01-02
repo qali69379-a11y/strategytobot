@@ -1,5 +1,6 @@
 name: English
 tag: Custom trading bots
+menu: Menu
 bar: This page is available in English.
 go: Read in English
 n_bot: Crypto bots

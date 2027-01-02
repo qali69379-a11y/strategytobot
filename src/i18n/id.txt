@@ -1,5 +1,6 @@
 name: Bahasa Indonesia
 tag: Bot trading khusus
+menu: Menu
 bar: Halaman ini tersedia dalam bahasa Indonesia.
 go: Baca dalam bahasa Indonesia
 n_bot: Bot kripto

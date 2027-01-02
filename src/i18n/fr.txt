@@ -1,5 +1,6 @@
 name: Français
 tag: Bots de trading sur mesure
+menu: Menu
 bar: Cette page existe en français.
 go: Lire en français
 n_bot: Bots crypto

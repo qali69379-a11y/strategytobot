@@ -1,5 +1,6 @@
 name: Español
 tag: Bots de trading a medida
+menu: Menú
 bar: Esta página está disponible en español.
 go: Leer en español
 n_bot: Bots de cripto
